@@ -12,16 +12,9 @@ permissions:
   contents: read
 
 jobs:
-  # Generator changes (templates, transformer, generator version, spec) are
-  # intentionally merged without regenerating admin/ to keep PRs reviewable;
-  # the next APIBot PR picks up the regenerated code and drives the release.
-  # For those changes we regenerate in CI and test against the regenerated code
-  # instead of failing on the expected diff.
-  #
-  # While admin/ is waiting for that APIBot regeneration, change sets that touch
-  # neither generator inputs nor admin/ skip the drift check too, so unrelated
-  # PRs and main pushes don't fail on the inherited diff. Hand edits to admin/
-  # are still checked.
+  # Generator changes merge without regenerating admin/ (APIBot regenerates on
+  # the next release), so CI regenerates them before testing and skips the drift
+  # check unless admin/ itself changed.
   changes:
     runs-on: ubuntu-latest
     outputs:
@@ -53,7 +46,7 @@ jobs:
           if [ -n "${base}" ] && git cat-file -e "${base}^{commit}" 2>/dev/null; then
             echo "Files changed since ${base}:"
             git diff --name-only "${base}" HEAD | tee changed.txt
-            if grep -qE '^(openapi/|tools/(config|transformer|scripts)/|tools/(package\.json|package-lock\.json|openapitools\.json|Makefile)$)' changed.txt; then
+            if grep -qE '^(openapi/|tools/(config|transformer|scripts)/|tools/(package\.json|package-lock\.json|openapitools\.json|Makefile)$|package(-lock)?\.json$)' changed.txt; then
               generator=true
               drift=false
             elif ! grep -qE '^admin/' changed.txt; then
@@ -113,7 +106,9 @@ jobs:
           npm ci
           npm run ci
       - run: make install-goimports
+        if: needs.changes.outputs.generator != 'true' # code-health already regenerated and tested
       - working-directory: ./tools
+        if: needs.changes.outputs.generator != 'true'
         run: |
           PATH="${PATH}:$(go env GOPATH)/bin"; export PATH
           make clean_and_generate
