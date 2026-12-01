@@ -22,7 +22,7 @@ jobs:
         working-directory: ./tools
         run: ./releaser/scripts/setghenv.sh
       - name: Create Release
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3
         with:
           body: ${{ env.RELEASE_NOTES }}
           tag_name: ${{ env.RELEASE_TAG }}
@@ -49,7 +49,7 @@ jobs:
         with:
           ref: ${{ env.RELEASE_TAG }}
       - name: Configure AWS credentials for DevProd Platforms ECR
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5
         with:
           role-to-assume: ${{ env.ECR_ROLE_ARN }}
           aws-region: us-east-1
@@ -67,7 +67,7 @@ jobs:
           KONDUKTO_REPO: ${{ vars.KONDUKTO_REPO }}
           KONDUKTO_BRANCH_PREFIX: ${{ vars.KONDUKTO_BRANCH_PREFIX }}
       - name: Upload SBOM as release artifact
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3
         with:
           files: compliance/sbom.json
           tag_name: ${{ env.RELEASE_TAG }}
