@@ -20,6 +20,7 @@ func TestFormatErrorMessageWithDetails(t *testing.T) {
 	)
 
 	params := []any{"64b0c7f9e4b0a1b2c3d4e5f6"}
+	emptyPolicies := []admin.ResourcePolicyReference{}
 	policies := []admin.ResourcePolicyReference{
 		*admin.NewResourcePolicyReference("64b0c7f9e4b0a1b2c3d4e5f7", "No production deletes"),
 	}
@@ -32,6 +33,11 @@ func TestFormatErrorMessageWithDetails(t *testing.T) {
 		{
 			name:     "without policiesCausingDecision",
 			expected: baseMessage,
+		},
+		{
+			name:                    "with empty policiesCausingDecision",
+			policiesCausingDecision: &emptyPolicies,
+			expected:                baseMessage,
 		},
 		{
 			name:                    "with policiesCausingDecision",

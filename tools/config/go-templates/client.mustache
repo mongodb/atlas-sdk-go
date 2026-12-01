@@ -597,9 +597,9 @@ func FormatErrorMessageWithDetails(status, path, method string, v ApiError) stri
 		badRequestDetailString = string(badRequestDetail)
 	}
 	policiesCausingDecisionString := ""
-	if v.PoliciesCausingDecision != nil {
-		policiesCausingDecision, _ := json.Marshal(v.GetPoliciesCausingDecision())
-		policiesCausingDecisionString = fmt.Sprintf(", PoliciesCausingDecision: %s", policiesCausingDecision)
+	if policiesCausingDecision := v.GetPoliciesCausingDecision(); len(policiesCausingDecision) > 0 {
+		policiesCausingDecisionJSON, _ := json.Marshal(policiesCausingDecision)
+		policiesCausingDecisionString = fmt.Sprintf(", PoliciesCausingDecision: %s", policiesCausingDecisionJSON)
 	}
 
 	return fmt.Sprintf("%v %v: HTTP %v (Error code: %q) Detail: %v Reason: %v. Params: %v, BadRequestDetail: %v%s",
