@@ -733,10 +733,15 @@ func FormatErrorMessageWithDetails(status, path, method string, v ApiError) stri
 		badRequestDetail, _ := json.Marshal(v.GetBadRequestDetail())
 		badRequestDetailString = string(badRequestDetail)
 	}
+	policiesCausingDecisionString := ""
+	if policiesCausingDecision := v.GetPoliciesCausingDecision(); len(policiesCausingDecision) > 0 {
+		policiesCausingDecisionJSON, _ := json.Marshal(policiesCausingDecision)
+		policiesCausingDecisionString = fmt.Sprintf(", PoliciesCausingDecision: %s", policiesCausingDecisionJSON)
+	}
 
-	return fmt.Sprintf("%v %v: HTTP %v (Error code: %q) Detail: %v Reason: %v. Params: %v, BadRequestDetail: %v",
+	return fmt.Sprintf("%v %v: HTTP %v (Error code: %q) Detail: %v Reason: %v. Params: %v, BadRequestDetail: %v%s",
 		method, path, status, v.GetErrorCode(),
-		v.GetDetail(), v.GetReason(), v.GetParameters(), badRequestDetailString)
+		v.GetDetail(), v.GetReason(), v.GetParameters(), badRequestDetailString, policiesCausingDecisionString)
 }
 
 type UntypedClient struct {
