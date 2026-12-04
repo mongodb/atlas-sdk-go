@@ -4,11 +4,11 @@ package admin
 
 // ClusterSearchIndex struct for ClusterSearchIndex
 type ClusterSearchIndex struct {
-	// Human-readable label that identifies the collection that contains one or more Atlas Search indexes.
+	// Human-readable label that identifies the collection that contains one or more MongoDB Search indexes.
 	CollectionName string `json:"collectionName"`
-	// Human-readable label that identifies the database that contains the collection with one or more Atlas Search indexes.
+	// Human-readable label that identifies the database that contains the collection with one or more MongoDB Search indexes.
 	Database string `json:"database"`
-	// Unique 24-hexadecimal digit string that identifies this Atlas Search index.
+	// Unique 24-hexadecimal digit string that identifies this MongoDB Search index.
 	// Read only field.
 	IndexID *string `json:"indexID,omitempty"`
 	// Human-readable label that identifies this index. Within each namespace, names of all indexes in the namespace must be unique.
@@ -18,11 +18,11 @@ type ClusterSearchIndex struct {
 	// Condition of the search index when you made this request.  - `IN_PROGRESS`: Atlas is building or re-building the index after an edit. - `STEADY`: You can use this search index. - `FAILED`: Atlas could not build the index. - `MIGRATING`: Atlas is upgrading the underlying cluster tier and migrating indexes. - `PAUSED`: The cluster is paused.
 	// Read only field.
 	Status *string `json:"status,omitempty"`
-	// Flag that indicates whether to store all fields (true) on Atlas Search. By default, Atlas doesn't store (false) the fields on Atlas Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on Atlas Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see documentation.
+	// Flag that indicates whether to store all fields (true) on MongoDB Search. By default, Atlas doesn't store (false) the fields on MongoDB Search.  Alternatively, you can specify an object that only contains the list of fields to store (include) or not store (exclude) on MongoDB Search. Note that storing all fields (true) is not allowed for vector search indexes. To learn more, see documentation.
 	StoredSource any `json:"storedSource,omitempty"`
 	// Type of the index. Default type is search.
 	Type *string `json:"type,omitempty"`
-	// Specific pre-defined method chosen to convert database field text into searchable words. This conversion reduces the text of fields into the smallest units of text. These units are called a **term** or **token**. This process, known as tokenization, involves a variety of changes made to the text in fields:  - extracting words - removing punctuation - removing accents - changing to lowercase - removing common words - reducing words to their root form (stemming) - changing words to their base form (lemmatization)  MongoDB Cloud uses the selected process to build the Atlas Search index.
+	// Specific pre-defined method chosen to convert database field text into searchable words. This conversion reduces the text of fields into the smallest units of text. These units are called a **term** or **token**. This process, known as tokenization, involves a variety of changes made to the text in fields:  - extracting words - removing punctuation - removing accents - changing to lowercase - removing common words - reducing words to their root form (stemming) - changing words to their base form (lemmatization)  MongoDB Cloud uses the selected process to build the MongoDB Search index.
 	Analyzer *string `json:"analyzer,omitempty"`
 	// List of user-defined methods to convert database field text into searchable words.
 	Analyzers *[]ApiAtlasFTSAnalyzers `json:"analyzers,omitempty"`
