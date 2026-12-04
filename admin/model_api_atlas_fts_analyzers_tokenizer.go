@@ -2,11 +2,11 @@
 
 package admin
 
-// ApiAtlasFTSAnalyzersTokenizer Tokenizer that you want to use to create tokens. Tokens determine how Atlas Search splits up text into discrete chunks for indexing.
+// ApiAtlasFTSAnalyzersTokenizer Tokenizer that you want to use to create tokens. Tokens determine how MongoDB Search splits up text into discrete chunks for indexing.
 type ApiAtlasFTSAnalyzersTokenizer struct {
-	// Characters to include in the longest token that Atlas Search creates.
+	// Characters to include in the longest token that MongoDB Search creates.
 	MaxGram *int `json:"maxGram,omitempty"`
-	// Characters to include in the shortest token that Atlas Search creates.
+	// Characters to include in the shortest token that MongoDB Search creates.
 	MinGram *int `json:"minGram,omitempty"`
 	// Human-readable label that identifies this tokenizer type.
 	Type *string `json:"type,omitempty"`
