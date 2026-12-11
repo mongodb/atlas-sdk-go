@@ -23,10 +23,10 @@ type MeasurementsIndexes struct {
 	// Unique 24-hexadecimal digit string that identifies the project. The project contains MongoDB processes that you want to return. The MongoDB process can be either the `mongod` or `mongos`.
 	// Read only field.
 	GroupId *string `json:"groupId,omitempty"`
-	// List that contains the Atlas Search index identifiers.
+	// List that contains the MongoDB Search index identifiers.
 	// Read only field.
 	IndexIds *[]string `json:"indexIds,omitempty"`
-	// List that contains the Atlas Search index stats measurements.
+	// List that contains the MongoDB Search index stats measurements.
 	// Read only field.
 	IndexStatsMeasurements *[]MetricsMeasurement `json:"indexStatsMeasurements,omitempty"`
 	// List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.
