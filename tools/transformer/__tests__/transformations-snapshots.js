@@ -140,6 +140,10 @@ module.exports = {
   },
   "instanceSize": {
     "enum": [
+      "M10",
+      "M20",
+      "M30",
+      "M40",
       "M0",
       "M2",
       "M5",
@@ -295,6 +299,7 @@ module.exports = {
       "type": "object",
     },
     "versions": {
+      "description": "Possible values are \`4.0\` and \`4.2\`.",
       "items": {
         "description": "Possible values are \`4.0\` and \`4.2\`.",
         "type": "string",

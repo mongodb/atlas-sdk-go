@@ -53,6 +53,65 @@ test("Transform nested anyOf preserves inline allOf properties", () => {
   ).toMatchInlineSnapshot(cases.NestedAnyOfInlineAllOfProperties);
 });
 
+test("Transform oneOf model unions the enum values of duplicate properties", () => {
+  const api = {
+    components: {
+      schemas: {
+        ThirdPartyIntegration: {
+          oneOf: [
+            {
+              title: "AwsLogIntegration",
+              properties: {
+                type: { type: "string", enum: ["AWS_S3", "GCS"] },
+              },
+            },
+            {
+              title: "AzureLogIntegration",
+              properties: {
+                type: { type: "string", enum: ["AZURE_LOG_EXPORT"] },
+              },
+            },
+          ],
+        },
+      },
+    },
+  };
+  applyOneOfTransformations(api);
+  expect(
+    api.components.schemas.ThirdPartyIntegration.properties.type.enum,
+  ).toEqual(["AWS_S3", "GCS", "AZURE_LOG_EXPORT"]);
+});
+
+test("Transform anyOf model unions the enum values of duplicate properties", () => {
+  const api = {
+    components: {
+      schemas: {
+        Tokenizer: {
+          anyOf: [
+            {
+              title: "WhitespaceTokenizer",
+              properties: {
+                type: { type: "string", enum: ["WHITESPACE"] },
+              },
+            },
+            {
+              title: "NgramTokenizer",
+              properties: {
+                type: { type: "string", enum: ["NGRAM"] },
+              },
+            },
+          ],
+        },
+      },
+    },
+  };
+  applyAnyOfTransformations(api);
+  expect(api.components.schemas.Tokenizer.properties.type.enum).toEqual([
+    "WHITESPACE",
+    "NGRAM",
+  ]);
+});
+
 test("Transform oneOf model with discriminator emits x-xgen-discriminator extension", () => {
   transformOneOf(".components.schemas.ApiAtlasRegionConfigView", api);
   const result = api.components.schemas.ApiAtlasRegionConfigView;
@@ -251,6 +310,28 @@ describe("applyRemoveEnumsTransformations", () => {
       components: { schemas: { Schema: schema } },
     });
     expect(schema).toMatchInlineSnapshot(cases.NestedEnumDescriptions);
+  });
+
+  test("annotates the array property with the enum values of its items", () => {
+    const schema = {
+      type: "object",
+      properties: {
+        logTypes: {
+          description: "Array of log types exported by this integration.",
+          type: "array",
+          items: { type: "string", enum: ["MONGOD", "MONGOS"] },
+        },
+      },
+    };
+    applyRemoveEnumsTransformations({
+      components: { schemas: { Schema: schema } },
+    });
+    expect(schema.properties.logTypes.description).toEqual(
+      "Array of log types exported by this integration. Possible values are `MONGOD` and `MONGOS`.",
+    );
+    expect(schema.properties.logTypes.items.description).toEqual(
+      "Possible values are `MONGOD` and `MONGOS`.",
+    );
   });
 
   test("handles non-string enum values", () => {

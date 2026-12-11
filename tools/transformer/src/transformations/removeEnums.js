@@ -26,8 +26,7 @@ function enumValuesToSentence(values) {
  * document the possible values are left untouched.
  * @param {*} obj schema object holding an enum
  */
-function appendEnumValuesToDescription(obj) {
-  const enumValues = obj.enum;
+function appendEnumValuesToDescription(obj, enumValues = obj.enum) {
   if (!Array.isArray(enumValues) || enumValues.length === 0) {
     return;
   }
@@ -67,6 +66,12 @@ function applyRemoveEnumsTransformations(api) {
     }
     if (obj.hasOwnProperty("enum")) {
       appendEnumValuesToDescription(obj);
+    }
+    // Array properties hold the enum on their items schema, but the model
+    // templates render the containing property's description, so the allowed
+    // element values must be annotated there as well.
+    if (obj.items && Array.isArray(obj.items.enum)) {
+      appendEnumValuesToDescription(obj, obj.items.enum);
     }
     for (const prop in obj) {
       if (obj.hasOwnProperty(prop)) {
