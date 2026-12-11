@@ -2,12 +2,12 @@
 
 package admin
 
-// FTSMetric Measurement of one Atlas Search status when MongoDB Atlas received this request.
+// FTSMetric Measurement of one MongoDB Search status when MongoDB Atlas received this request.
 type FTSMetric struct {
-	// Human-readable label that identifies this Atlas Search hardware, status, or index measurement.
+	// Human-readable label that identifies this MongoDB Search hardware, status, or index measurement.
 	// Read only field.
 	MetricName string `json:"metricName"`
-	// Unit of measurement that applies to this Atlas Search metric.
+	// Unit of measurement that applies to this MongoDB Search metric.
 	// Read only field.
 	Units string `json:"units"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

@@ -354,7 +354,7 @@ type FederatedAuthenticationAPI interface {
 	/*
 			RevokeIdentityProviderJwks Revoke JWKS from One OIDC Identity Provider
 
-			Revokes the JWKS tokens from the requested OIDC identity provider. To use this resource, the requesting Service Account or API Key must have the Organization Owner role in one of the connected organizations.
+			Revokes the JWKS tokens from the requested OIDC identity provider. To use this resource, the requesting Service Account or API Key must have the Organization Owner role in every organization connected to the identity provider. If the identity provider has no connected organizations, the caller must have this role in at least one organization connected to the federation.
 
 		**Note**: Revoking your JWKS tokens immediately refreshes your IdP public keys from all your Atlas clusters, invalidating previously signed access tokens and logging out all users. You may need to restart your MongoDB clients. All organizations connected to the identity provider will be affected.
 
@@ -413,7 +413,7 @@ type FederatedAuthenticationAPI interface {
 	/*
 			UpdateIdentityProvider Update One Identity Provider
 
-			Updates one identity provider in the specified federation. To use this resource, the requesting Service Account or API Key must have the Organization Owner role in one of the connected organizations.
+			Updates one identity provider in the specified federation. The requesting Service Account or API Key must have the Organization Owner role in every organization connected to the identity provider. If the identity provider has no connected organizations, the caller must have this role in at least one organization connected to the federation.
 
 		**Note**: Changing authorization types and/or updating authorization claims can prevent current users and/or groups from accessing the database.
 
@@ -2317,7 +2317,7 @@ func (r RevokeIdentityProviderJwksApiRequest) Execute() (*http.Response, error) 
 /*
 RevokeIdentityProviderJwks Revoke JWKS from One OIDC Identity Provider
 
-Revokes the JWKS tokens from the requested OIDC identity provider. To use this resource, the requesting Service Account or API Key must have the Organization Owner role in one of the connected organizations.
+Revokes the JWKS tokens from the requested OIDC identity provider. To use this resource, the requesting Service Account or API Key must have the Organization Owner role in every organization connected to the identity provider. If the identity provider has no connected organizations, the caller must have this role in at least one organization connected to the federation.
 
 **Note**: Revoking your JWKS tokens immediately refreshes your IdP public keys from all your Atlas clusters, invalidating previously signed access tokens and logging out all users. You may need to restart your MongoDB clients. All organizations connected to the identity provider will be affected.
 
@@ -2580,7 +2580,7 @@ func (r UpdateIdentityProviderApiRequest) Execute() (*FederationIdentityProvider
 /*
 UpdateIdentityProvider Update One Identity Provider
 
-Updates one identity provider in the specified federation. To use this resource, the requesting Service Account or API Key must have the Organization Owner role in one of the connected organizations.
+Updates one identity provider in the specified federation. The requesting Service Account or API Key must have the Organization Owner role in every organization connected to the identity provider. If the identity provider has no connected organizations, the caller must have this role in at least one organization connected to the federation.
 
 **Note**: Changing authorization types and/or updating authorization claims can prevent current users and/or groups from accessing the database.
 

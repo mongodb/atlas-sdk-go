@@ -10,7 +10,7 @@ type PrivateNetworkEndpointIdEntry struct {
 	Comment *string `json:"comment,omitempty"`
 	// Human-readable label to identify customer's VPC endpoint DNS name. If defined, you must also specify a value for `region`.
 	CustomerEndpointDNSName *string `json:"customerEndpointDNSName,omitempty"`
-	// IP address used to connect to the Azure private endpoint.
+	// IP address used to connect to the Azure private endpoint. Required for Azure private endpoints.
 	CustomerEndpointIPAddress *string `json:"customerEndpointIPAddress,omitempty"`
 	// Unique string that identifies the private endpoint. For AWS, this is a 22-character alphanumeric string in the format `vpce-<17 hex characters>`. For Azure, this is the full resource ID in the format `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateEndpoints/{endpointName}`.
 	EndpointId string `json:"endpointId"`
@@ -18,9 +18,9 @@ type PrivateNetworkEndpointIdEntry struct {
 	ErrorMessage *string `json:"errorMessage,omitempty"`
 	// Human-readable label that identifies the cloud service provider. Atlas Data Lake supports Amazon Web Services and Azure.
 	Provider *string `json:"provider,omitempty"`
-	// Human-readable label to identify the region of customer's VPC endpoint. If defined, you must also specify a value for `customerEndpointDNSName`.
+	// Human-readable label to identify the region of customer's VPC endpoint. For AWS, if defined, you must also specify a value for `customerEndpointDNSName`. Required for Azure private endpoints.
 	Region *string `json:"region,omitempty"`
-	// Status of the private endpoint connection request.
+	// Status of the private endpoint connection request. Azure private endpoints are created in the `PENDING` status, then move to `OK`, or to `FAILED` with an `errorMessage`.
 	Status *string `json:"status,omitempty"`
 	// Human-readable label that identifies the resource type associated with this private endpoint.
 	Type *string `json:"type,omitempty"`

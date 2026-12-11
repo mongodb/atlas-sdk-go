@@ -4,11 +4,14 @@ package admin
 
 // SearchIndexResponse struct for SearchIndexResponse
 type SearchIndexResponse struct {
-	// Label that identifies the collection that contains one or more Atlas Search indexes.
+	// Label that identifies the collection that contains one or more MongoDB Search indexes.
 	CollectionName *string `json:"collectionName,omitempty"`
-	// Label that identifies the database that contains the collection with one or more Atlas Search indexes.
+	// Label that identifies the database that contains the collection with one or more MongoDB Search indexes.
 	Database *string `json:"database,omitempty"`
-	// Unique 24-hexadecimal digit string that identifies this Atlas Search index.
+	// Number of partitions the index is configured to use.
+	// Read only field.
+	EffectiveNumPartitions int `json:"effectiveNumPartitions"`
+	// Unique 24-hexadecimal digit string that identifies this MongoDB Search index.
 	IndexID                 *string                                  `json:"indexID,omitempty"`
 	LatestDefinition        *BaseSearchIndexResponseLatestDefinition `json:"latestDefinition,omitempty"`
 	LatestDefinitionVersion *SearchIndexDefinitionVersion            `json:"latestDefinitionVersion,omitempty"`
@@ -42,8 +45,9 @@ func (o SearchIndexResponse) MarshalJSON() ([]byte, error) {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSearchIndexResponse() *SearchIndexResponse {
+func NewSearchIndexResponse(effectiveNumPartitions int) *SearchIndexResponse {
 	this := SearchIndexResponse{}
+	this.EffectiveNumPartitions = effectiveNumPartitions
 	return &this
 }
 
@@ -133,6 +137,30 @@ func (o *SearchIndexResponse) SetDatabase(v string) {
 func (o *SearchIndexResponse) SetDatabaseNil() {
 	o.Database = nil
 	o.NullFields = addNullField(o.NullFields, "Database")
+}
+
+// GetEffectiveNumPartitions returns the EffectiveNumPartitions field value
+func (o *SearchIndexResponse) GetEffectiveNumPartitions() int {
+	if o == nil {
+		var ret int
+		return ret
+	}
+
+	return o.EffectiveNumPartitions
+}
+
+// GetEffectiveNumPartitionsOk returns a tuple with the EffectiveNumPartitions field value
+// and a boolean to check if the value has been set.
+func (o *SearchIndexResponse) GetEffectiveNumPartitionsOk() (*int, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.EffectiveNumPartitions, true
+}
+
+// SetEffectiveNumPartitions sets field value
+func (o *SearchIndexResponse) SetEffectiveNumPartitions(v int) {
+	o.EffectiveNumPartitions = v
 }
 
 // GetIndexID returns the IndexID field value if set, zero value otherwise
