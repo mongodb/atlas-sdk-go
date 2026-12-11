@@ -10,7 +10,7 @@ type CloudCluster struct {
 	// Flag that indicates whether authentication is required to access the nodes in this cluster.
 	// Read only field.
 	AuthEnabled *bool `json:"authEnabled,omitempty"`
-	// Term that expresses how many nodes of the cluster can be accessed when MongoDB Cloud receives this request. This parameter returns `available` when all nodes are accessible, `warning` only when some nodes in the cluster can be accessed, `unavailable` when the cluster can't be accessed, or `dead` when the cluster has been deactivated. Possible values are `available`, `dead`, `unavailable`, and `warning`.
+	// Term that expresses how many nodes of the cluster can be accessed when MongoDB Cloud receives this request. This parameter returns `available` when all nodes are accessible, `warning` only when some nodes in the cluster can be accessed, `unavailable` when the cluster can't be accessed, or `dead` when the cluster has been deactivated.
 	// Read only field.
 	Availability *string `json:"availability,omitempty"`
 	// Flag that indicates whether the cluster can perform backups. If set to `true`, the cluster can perform backups. You must set this value to `true` for NVMe clusters. Backup uses Cloud Backups for dedicated clusters and Shared Cluster Backups for tenant clusters. If set to `false`, the cluster doesn't use MongoDB Cloud backups.
@@ -31,7 +31,7 @@ type CloudCluster struct {
 	// Flag that indicates whether TLS authentication is required to access the nodes in this cluster.
 	// Read only field.
 	SslEnabled *bool `json:"sslEnabled,omitempty"`
-	// Human-readable label that indicates the cluster type. Possible values are `REPLICA_SET` and `SHARDED_CLUSTER`.
+	// Human-readable label that indicates the cluster type.
 	// Read only field.
 	Type *string `json:"type,omitempty"`
 	// List that contains the versions of MongoDB that each node in the cluster runs.

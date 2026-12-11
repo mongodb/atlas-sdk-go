@@ -4,7 +4,7 @@ package admin
 
 // StreamsTenantUpdateRequest Details to update a stream tenant, optionally accompanied by a processor status change (for example, triggering bulk regional failover).
 type StreamsTenantUpdateRequest struct {
-	// Human-readable label that identifies the cloud provider. Possible values are `AWS`, `GCP`, `AZURE`, `TENANT`, and `SERVERLESS`.
+	// Human-readable label that identifies the cloud provider.
 	CloudProvider *string `json:"cloudProvider,omitempty"`
 	// Failover regions for the stream workspace.
 	FailoverRegions *[]StreamsDataProcessRegion `json:"failoverRegions,omitempty"`
@@ -12,7 +12,7 @@ type StreamsTenantUpdateRequest struct {
 	// Read only field.
 	Links           *[]Link                 `json:"links,omitempty"`
 	ProcessorStatus *StreamsProcessorStatus `json:"processorStatus,omitempty"`
-	// Name of the cloud provider region hosting Atlas Stream Processing. Possible values are `SYDNEY_AUS`, `MUMBAI_IND`, `FRANKFURT_DEU`, `DUBLIN_IRL`, `LONDON_GBR`, `VIRGINIA_USA`, `OHIO_USA`, `OREGON_USA`, `SAOPAULO_BRA`, `MONTREAL_CAN`, `TOKYO_JPN`, `SINGAPORE_SGP`, `PARIS_FRA`, `SEOUL_KOR`, `eastus`, `westus`, `eastus2`, `westeurope`, `brazilsouth`, `australiaeast`, `northeurope`, `eastasia`, `southeastasia`, `US_CENTRAL1`, `EUROPE_WEST1`, `US_EAST4`, `US_WEST1`, and `ASIA_SOUTH1`.
+	// Name of the cloud provider region hosting Atlas Stream Processing.
 	Region       *string       `json:"region,omitempty"`
 	StreamConfig *StreamConfig `json:"streamConfig,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

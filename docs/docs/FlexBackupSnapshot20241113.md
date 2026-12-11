@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **MongoDBVersion** | Pointer to **string** | MongoDB host version that the snapshot runs. | [optional] [readonly] 
 **ScheduledTime** | Pointer to **time.Time** | Date and time when MongoDB Cloud will take the snapshot. This parameter expresses its value in the ISO 8601 timestamp format in UTC. | [optional] [readonly] 
 **StartTime** | Pointer to **time.Time** | Date and time when MongoDB Cloud began taking the snapshot. This parameter expresses its value in the ISO 8601 timestamp format in UTC. | [optional] [readonly] 
-**Status** | Pointer to **string** | Phase of the workflow for this snapshot at the time this resource made this request. Possible values are &#x60;PENDING&#x60;, &#x60;QUEUED&#x60;, &#x60;RUNNING&#x60;, &#x60;FAILED&#x60;, and &#x60;COMPLETED&#x60;. | [optional] [readonly] 
+**Status** | Pointer to **string** | Phase of the workflow for this snapshot at the time this resource made this request. | [optional] [readonly] 
 
 ## Methods
 

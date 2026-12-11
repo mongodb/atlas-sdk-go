@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** | Identifier of the monitored condition that fired. | [readonly] 
 **Target** | Pointer to **string** | Entity the condition was observed on: a namespace in &#x60;&lt;database&gt;.&lt;collection&gt;&#x60; form, a host name, or a replica set (shard) name, as identified by &#x60;targetType&#x60;. Present if and only if &#x60;targetType&#x60; is present; both are absent for cluster-wide conditions, such as &#x60;UNSHARDED_COLLECTION_COUNT&#x60;, which are not tied to a single entity. The cluster is already identified in the request path. | [optional] [readonly] 
-**TargetType** | Pointer to **string** | Kind of entity that &#x60;target&#x60; identifies. Present if and only if &#x60;target&#x60; is present; both are absent for cluster-wide conditions. Possible values are &#x60;REPLICA_SET&#x60;, &#x60;HOST&#x60;, and &#x60;NAMESPACE&#x60;. | [optional] [readonly] 
-**Unit** | **string** | Unit of the measured trigger value. Possible values are &#x60;BYTES&#x60;, &#x60;PERCENT&#x60;, &#x60;SCALAR&#x60;, and &#x60;MICROSECONDS&#x60;. | [readonly] 
+**TargetType** | Pointer to **string** | Kind of entity that &#x60;target&#x60; identifies. Present if and only if &#x60;target&#x60; is present; both are absent for cluster-wide conditions. | [optional] [readonly] 
+**Unit** | **string** | Unit of the measured trigger value. | [readonly] 
 **Value** | Pointer to **float64** | Measured value of the trigger metric for this entity. This parameter is absent when no finite measurement was available. | [optional] [readonly] 
 
 ## Methods

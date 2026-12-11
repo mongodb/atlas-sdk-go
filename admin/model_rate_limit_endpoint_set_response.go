@@ -13,7 +13,7 @@ type RateLimitEndpointSetResponse struct {
 	Endpoints             *[]RateLimitEndpointSetEndpoint            `json:"endpoints,omitempty"`
 	RefillDurationSeconds *RateLimitEndpointSetRefillDurationSeconds `json:"refillDurationSeconds,omitempty"`
 	RefillRate            *RateLimitEndpointSetRefillRate            `json:"refillRate,omitempty"`
-	// The scope of the endpoint set. Possible values are `IP`, `GROUP`, `ORGANIZATION`, and `USER`.
+	// The scope of the endpoint set.
 	Scope *string `json:"scope,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

@@ -5,7 +5,7 @@ package admin
 // SystemStatus struct for SystemStatus
 type SystemStatus struct {
 	ApiKey *ApiKey `json:"apiKey,omitempty"`
-	// Human-readable label that identifies the service from which you requested this response. Possible values are `MongoDB Atlas`.
+	// Human-readable label that identifies the service from which you requested this response.
 	// Read only field.
 	AppName string `json:"appName"`
 	// Unique 40-hexadecimal digit hash that identifies the latest git commit merged for this application.

@@ -4,9 +4,9 @@ package admin
 
 // FreeComputeAutoScalingRules Collection of settings that configures how a cluster might scale its cluster tier and whether the cluster can scale down.
 type FreeComputeAutoScalingRules struct {
-	// Maximum instance size to which your cluster can automatically scale. Possible values are `M0`, `M2`, and `M5`.
+	// Maximum instance size to which your cluster can automatically scale.
 	MaxInstanceSize *string `json:"maxInstanceSize,omitempty"`
-	// Minimum instance size to which your cluster can automatically scale. Possible values are `M0`, `M2`, and `M5`.
+	// Minimum instance size to which your cluster can automatically scale.
 	MinInstanceSize *string `json:"minInstanceSize,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

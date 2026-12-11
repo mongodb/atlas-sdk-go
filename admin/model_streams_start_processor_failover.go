@@ -8,7 +8,7 @@ type StreamsStartProcessorFailover struct {
 	ClearCheckpoint *bool `json:"clearCheckpoint,omitempty"`
 	// If true, simulates the operation without making any changes.
 	DryRun *bool `json:"dryRun,omitempty"`
-	// Strategy for the processor: GRACEFUL - attempt to stop the processor, error if processor cannot be stopped. if stop was successful, start the processor in the new region with the latest checkpoint.  FORCED - attempt to stop the processor, proceed to starting the processor in the new region with checkpoints disabled regardless of whether or not the stop succeeds. Possible values are `GRACEFUL` and `FORCED`.
+	// Strategy for the processor: GRACEFUL - attempt to stop the processor, error if processor cannot be stopped. if stop was successful, start the processor in the new region with the latest checkpoint.  FORCED - attempt to stop the processor, proceed to starting the processor in the new region with checkpoints disabled regardless of whether or not the stop succeeds.
 	Mode *string `json:"mode,omitempty"`
 	// Cloud provider region where the stream processor should be started in failover mode. The region must be a valid region for the stream processor's cloud provider and must be included in the tenant's configured failover regions, or it may be the tenant's default (primary) region.
 	Region string `json:"region"`

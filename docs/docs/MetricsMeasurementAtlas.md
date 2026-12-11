@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DataPoints** | Pointer to [**[]MetricDataPointAtlas**](MetricDataPointAtlas.md) | List that contains the value of, and metadata provided for, one data point generated at a particular moment in time. If no data point exists for a particular moment in time, the &#x60;value&#x60; parameter returns &#x60;null&#x60;. | [optional] [readonly] 
 **Name** | Pointer to **string** | Human-readable label of the measurement that this data point covers. | [optional] [readonly] 
-**Units** | Pointer to **string** | Element used to quantify the measurement. The resource returns units of throughput, storage, and time. Possible values are &#x60;BYTES&#x60;, &#x60;BYTES_PER_SECOND&#x60;, &#x60;GIGABYTES&#x60;, &#x60;GIGABYTES_PER_HOUR&#x60;, &#x60;MEGABYTES_PER_SECOND&#x60;, &#x60;MICROSECONDS&#x60;, &#x60;MILLISECONDS&#x60;, &#x60;PERCENT&#x60;, &#x60;SCALAR&#x60;, and &#x60;SCALAR_PER_SECOND&#x60;. | [optional] [readonly] 
+**Units** | Pointer to **string** | Element used to quantify the measurement. The resource returns units of throughput, storage, and time. | [optional] [readonly] 
 
 ## Methods
 

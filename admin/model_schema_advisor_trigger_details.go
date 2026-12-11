@@ -7,7 +7,7 @@ type SchemaAdvisorTriggerDetails struct {
 	// Description of the trigger type.
 	// Read only field.
 	Description *string `json:"description,omitempty"`
-	// Type of trigger. Possible values are `PERCENT_QUERIES_USE_LOOKUP`, `NUMBER_OF_QUERIES_USE_LOOKUP`, `DOCS_CONTAIN_UNBOUNDED_ARRAY`, `NUMBER_OF_NAMESPACES`, `DOC_SIZE_TOO_LARGE`, `NUM_INDEXES`, and `QUERIES_CONTAIN_CASE_INSENSITIVE_REGEX`.
+	// Type of trigger.
 	// Read only field.
 	TriggerType *string `json:"triggerType,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

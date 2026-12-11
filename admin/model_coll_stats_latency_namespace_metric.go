@@ -4,10 +4,10 @@ package admin
 
 // CollStatsLatencyNamespaceMetric Coll Stats Latency metric name and its unit of measurement.
 type CollStatsLatencyNamespaceMetric struct {
-	// Human-readable label that identifies this metric. Possible values are `READS_OPS`, `READS_LATENCY`, `AVERAGE_READS_LATENCY`, `READS_P50_VALUE`, `READS_P95_VALUE`, `READS_P99_VALUE`, `WRITES_OPS`, `WRITES_LATENCY`, `AVERAGE_WRITES_LATENCY`, `WRITES_P50_VALUE`, `WRITES_P95_VALUE`, `WRITES_P99_VALUE`, `COMMANDS_OPS`, `COMMANDS_LATENCY`, `AVERAGE_COMMANDS_LATENCY`, `COMMANDS_P50_VALUE`, `COMMANDS_P95_VALUE`, `COMMANDS_P99_VALUE`, `TOTAL_OPS`, `TOTAL_LATENCY`, `AVERAGE_TOTAL_OPS_LATENCY`, `TOTAL_OPS_P50_VALUE`, `TOTAL_OPS_P95_VALUE`, and `TOTAL_OPS_P99_VALUE`.
+	// Human-readable label that identifies this metric.
 	// Read only field.
 	MetricName string `json:"metricName"`
-	// Unit of measurement that applies to this metric. Possible values are `MILLISECONDS`.
+	// Unit of measurement that applies to this metric.
 	// Read only field.
 	Units string `json:"units"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

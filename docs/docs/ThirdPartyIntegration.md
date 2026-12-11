@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | Integration id. | [optional] 
-**Type** | Pointer to **string** | Human-readable label that identifies the service to which you want to integrate with MongoDB Cloud. The value must match the third-party service integration type. Possible values are &#x60;MICROSOFT_TEAMS&#x60;. | [optional] 
-**Region** | Pointer to **string** | Two-letter code that indicates which regional URL MongoDB uses to access the OpsGenie API. Possible values are &#x60;US&#x60; and &#x60;EU&#x60;. | [optional] [default to "US"]
+**Type** | Pointer to **string** | Human-readable label that identifies the service to which you want to integrate with MongoDB Cloud. The value must match the third-party service integration type. | [optional] 
+**Region** | Pointer to **string** | Two-letter code that indicates which regional URL MongoDB uses to access the OpsGenie API. | [optional] [default to "US"]
 **ServiceKey** | Pointer to **string** | Service key associated with your PagerDuty account.  **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you:  * View or edit the alert through the Atlas UI.  * Query the alert for the notification through the Atlas Administration API. | [optional] 
 **ApiToken** | Pointer to **string** | Key that allows MongoDB Cloud to access your Slack account.  **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you:  * View or edit the alert through the Atlas UI.  * Query the alert for the notification through the Atlas Administration API.  **IMPORTANT**: Slack integrations now use the OAuth2 verification method and must  be initially configured, or updated from a legacy integration, through the Atlas  third-party service integrations page. Legacy tokens will soon no longer be  supported. | [optional] 
 **ChannelName** | Pointer to **string** | Name of the Slack channel to which MongoDB Cloud sends alert notifications. | [optional] 
@@ -29,7 +29,7 @@ Name | Type | Description | Notes
 **Enabled** | Pointer to **bool** | Flag that indicates whether someone has activated the Prometheus integration. | [optional] 
 **Password** | Pointer to **string** | Password needed to allow MongoDB Cloud to access your Prometheus account. | [optional] 
 **SendUserProvidedResourceTagsEnabled** | Pointer to **bool** | Toggle sending user provided group and cluster resource tags with the Prometheus metrics. | [optional] [default to false]
-**ServiceDiscovery** | Pointer to **string** | Desired method to discover the Prometheus service. Possible values are &#x60;http&#x60; and &#x60;file&#x60;. | [optional] 
+**ServiceDiscovery** | Pointer to **string** | Desired method to discover the Prometheus service. | [optional] 
 **Username** | Pointer to **string** | Human-readable label that identifies your Prometheus incoming webhook. | [optional] 
 **MicrosoftTeamsWebhookUrl** | Pointer to **string** | Endpoint web address of the Microsoft Teams webhook to which MongoDB Cloud sends notifications.  **NOTE**: When you view or edit the alert for a Microsoft Teams notification, the URL appears partially redacted. | [optional] 
 

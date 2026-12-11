@@ -7,7 +7,7 @@ type ClusterDescriptionConnectionStringsPrivateEndpointEndpoint struct {
 	// Unique string that the cloud provider uses to identify the private endpoint.
 	// Read only field.
 	EndpointId *string `json:"endpointId,omitempty"`
-	// Cloud provider in which MongoDB Cloud deploys the private endpoint. Possible values are `AWS`, `AZURE`, and `GCP`.
+	// Cloud provider in which MongoDB Cloud deploys the private endpoint.
 	// Read only field.
 	ProviderName *string `json:"providerName,omitempty"`
 	// Region where the private endpoint is deployed.

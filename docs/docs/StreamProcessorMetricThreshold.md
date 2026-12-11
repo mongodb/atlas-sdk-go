@@ -5,10 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **MetricName** | Pointer to **string** | Human-readable label that identifies the metric against which MongoDB Cloud checks the configured &#x60;metricThreshold.threshold&#x60;. | [optional] 
-**Mode** | Pointer to **string** | MongoDB Cloud computes the current metric value as an average. Possible values are &#x60;AVERAGE&#x60;. | [optional] 
-**Operator** | Pointer to **string** | Comparison operator to apply when checking the current metric value. Possible values are &#x60;LESS_THAN&#x60; and &#x60;GREATER_THAN&#x60;. | [optional] 
+**Mode** | Pointer to **string** | MongoDB Cloud computes the current metric value as an average. | [optional] 
+**Operator** | Pointer to **string** | Comparison operator to apply when checking the current metric value. | [optional] 
 **Threshold** | Pointer to **float64** | Value of metric that, when exceeded, triggers an alert. | [optional] 
-**Units** | Pointer to **string** | Element used to express the quantity. This can be an element of time, storage capacity, and the like. Possible values are &#x60;RAW&#x60;. | [optional] [default to "RAW"]
+**Units** | Pointer to **string** | Element used to express the quantity. This can be an element of time, storage capacity, and the like. | [optional] [default to "RAW"]
 
 ## Methods
 

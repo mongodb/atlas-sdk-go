@@ -13,17 +13,17 @@ Name | Type | Description | Notes
 **FinishedAt** | Pointer to **time.Time** | Date and time when the restore job finished (ISO 8601 format in UTC). | [optional] [readonly] 
 **Id** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies the collection restore job. | [optional] [readonly] 
 **IndexStatus** | Pointer to [**ApiAtlasCollectionRestoreJobIndexStatus**](ApiAtlasCollectionRestoreJobIndexStatus.md) |  | [optional] 
-**IndexStrategy** | Pointer to **string** | Strategy for restoring indexes (all, none, or all except TTL). Possible values are &#x60;ALL&#x60;, &#x60;NONE&#x60;, and &#x60;ALL_EXCEPT_TTL&#x60;. | [optional] 
+**IndexStrategy** | Pointer to **string** | Strategy for restoring indexes (all, none, or all except TTL). | [optional] 
 **OplogInc** | Pointer to **int** | Oplog increment for point-in-time restore. | [optional] 
 **OplogTs** | Pointer to **int** | Oplog timestamp (seconds part) for point-in-time restore. | [optional] 
 **PointInTimeUtcSeconds** | Pointer to **int** | Point-in-time restore time in seconds since UNIX epoch. | [optional] 
 **RestoredDocuments** | Pointer to **int64** | Number of documents restored so far across all supported collections. | [optional] [readonly] 
 **SnapshotId** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies the snapshot being restored. | [optional] 
-**State** | Pointer to **string** | Current state of the collection restore job. A &#x60;SUCCESSFUL&#x60; job can include individual &#x60;UNSUPPORTED&#x60; collection restores. Use the restore job collections endpoint to get per-collection detailed states. Possible values are &#x60;INITIALIZING&#x60;, &#x60;IN_PROGRESS&#x60;, &#x60;FINALIZING&#x60;, &#x60;SUCCESSFUL&#x60;, &#x60;CANCELED&#x60;, and &#x60;FAILED&#x60;. | [optional] [readonly] 
+**State** | Pointer to **string** | Current state of the collection restore job. A &#x60;SUCCESSFUL&#x60; job can include individual &#x60;UNSUPPORTED&#x60; collection restores. Use the restore job collections endpoint to get per-collection detailed states. | [optional] [readonly] 
 **TargetClusterName** | Pointer to **string** | Human-readable label that identifies the target cluster. | [optional] 
 **TargetGroupId** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies the target group. | [optional] 
 **TotalDocuments** | Pointer to **int64** | Total number of documents across all supported collections in the restore job. This value may initially reflect an estimate based on collection metadata and can change as accurate document counts become available during the restore. | [optional] [readonly] 
-**WriteStrategy** | Pointer to **string** | Strategy for writing data on the target (create as new or overwrite existing). With &#x60;OVERWRITE_EXISTING&#x60;, any writes to the affected databases or collections during the restore will be lost when the existing namespaces are dropped and replaced. To avoid data loss, stop writes to the affected namespaces before starting the restore. Possible values are &#x60;CREATE_NEW&#x60; and &#x60;OVERWRITE_EXISTING&#x60;. | [optional] 
+**WriteStrategy** | Pointer to **string** | Strategy for writing data on the target (create as new or overwrite existing). With &#x60;OVERWRITE_EXISTING&#x60;, any writes to the affected databases or collections during the restore will be lost when the existing namespaces are dropped and replaced. To avoid data loss, stop writes to the affected namespaces before starting the restore. | [optional] 
 
 ## Methods
 

@@ -10,7 +10,7 @@ type ShardingInsightsBalancingWindow struct {
 	// Time of day at which the balancing window starts, in 24-hour `HH:MM` format as configured on the cluster. Present only when `status` is `CONFIGURED`.
 	// Read only field.
 	StartTime *string `json:"startTime,omitempty"`
-	// State of the balancing window. `CONFIGURED` means the cluster restricts balancing to the interval between `startTime` and `endTime`. `NOT_CONFIGURED` means the balancer may run at any time. `FAILED_INITIAL_METRIC_PENDING` means MongoDB Cloud has not yet collected balancer metrics for a recently created or converted cluster. `FAILED_TO_DETERMINE` means the window could not be resolved. Possible values are `CONFIGURED`, `NOT_CONFIGURED`, `FAILED_TO_DETERMINE`, and `FAILED_INITIAL_METRIC_PENDING`.
+	// State of the balancing window. `CONFIGURED` means the cluster restricts balancing to the interval between `startTime` and `endTime`. `NOT_CONFIGURED` means the balancer may run at any time. `FAILED_INITIAL_METRIC_PENDING` means MongoDB Cloud has not yet collected balancer metrics for a recently created or converted cluster. `FAILED_TO_DETERMINE` means the window could not be resolved.
 	// Read only field.
 	Status string `json:"status"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

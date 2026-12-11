@@ -9,7 +9,7 @@ type StreamsPrivateLinkConnection struct {
 	Id *string `json:"_id,omitempty"`
 	// Amazon Resource Name (ARN). Required for AWS Provider and MSK vendor.
 	Arn *string `json:"arn,omitempty"`
-	// Authentication mechanism to use with this private networking connection. Possible values are `TLS`, `SASL_SCRAM`, and `IAM`.
+	// Authentication mechanism to use with this private networking connection.
 	AuthenticationScheme *string `json:"authenticationScheme,omitempty"`
 	// Azure Resource IDs of each availability zone for the Azure Confluent cluster.
 	AzureResourceIds *[]string `json:"azureResourceIds,omitempty"`

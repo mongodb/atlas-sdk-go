@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Filters** | Pointer to [**UsageDetailsFilterRequest**](UsageDetailsFilterRequest.md) |  | [optional] 
-**SortField** | Pointer to **string** | Specify the field used to specify how to sort query results. Default to bill date. Possible values are &#x60;USAGE_DATES&#x60;, &#x60;BILL_DATES&#x60;, and &#x60;TOTAL_PRICE_CENTS&#x60;. | [optional] 
-**SortOrder** | Pointer to **string** | Specify the sort order (ascending / descending) used to specify how to sort query results. Defaults to descending. Possible values are &#x60;ASCENDING&#x60; and &#x60;DESCENDING&#x60;. | [optional] 
+**SortField** | Pointer to **string** | Specify the field used to specify how to sort query results. Default to bill date. | [optional] 
+**SortOrder** | Pointer to **string** | Specify the sort order (ascending / descending) used to specify how to sort query results. Defaults to descending. | [optional] 
 
 ## Methods
 

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ClientAuthMethod** | **string** | How the client authenticates to the token endpoint. Possible values are &#x60;CLIENT_SECRET&#x60; and &#x60;PRIVATE_KEY_JWT&#x60;. | 
+**ClientAuthMethod** | **string** | How the client authenticates to the token endpoint. | 
 **ClientId** | **string** | OAuth 2.0 client identifier registered with the token endpoint. | 
 **Scopes** | Pointer to **[]string** | OAuth 2.0 scopes requested on the token. | [optional] 
 **SigningKeyInfo** | Pointer to [**OAuthSigningKeyInfo**](OAuthSigningKeyInfo.md) |  | [optional] 

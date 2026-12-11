@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MetricName** | **string** | Human-readable label that identifies this metric. Possible values are &#x60;READS_OPS&#x60;, &#x60;READS_LATENCY&#x60;, &#x60;AVERAGE_READS_LATENCY&#x60;, &#x60;READS_P50_VALUE&#x60;, &#x60;READS_P95_VALUE&#x60;, &#x60;READS_P99_VALUE&#x60;, &#x60;WRITES_OPS&#x60;, &#x60;WRITES_LATENCY&#x60;, &#x60;AVERAGE_WRITES_LATENCY&#x60;, &#x60;WRITES_P50_VALUE&#x60;, &#x60;WRITES_P95_VALUE&#x60;, &#x60;WRITES_P99_VALUE&#x60;, &#x60;COMMANDS_OPS&#x60;, &#x60;COMMANDS_LATENCY&#x60;, &#x60;AVERAGE_COMMANDS_LATENCY&#x60;, &#x60;COMMANDS_P50_VALUE&#x60;, &#x60;COMMANDS_P95_VALUE&#x60;, &#x60;COMMANDS_P99_VALUE&#x60;, &#x60;TOTAL_OPS&#x60;, &#x60;TOTAL_LATENCY&#x60;, &#x60;AVERAGE_TOTAL_OPS_LATENCY&#x60;, &#x60;TOTAL_OPS_P50_VALUE&#x60;, &#x60;TOTAL_OPS_P95_VALUE&#x60;, and &#x60;TOTAL_OPS_P99_VALUE&#x60;. | [readonly] 
-**Units** | **string** | Unit of measurement that applies to this metric. Possible values are &#x60;MILLISECONDS&#x60;. | [readonly] 
+**MetricName** | **string** | Human-readable label that identifies this metric. | [readonly] 
+**Units** | **string** | Unit of measurement that applies to this metric. | [readonly] 
 
 ## Methods
 

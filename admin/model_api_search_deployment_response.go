@@ -13,7 +13,7 @@ type ApiSearchDeploymentResponse struct {
 	// List of settings that configure the Search Nodes for your cluster. Each entry describes one region or, when `shardId` is present, one shard in one region.
 	// Read only field.
 	EffectiveSpecs *[]ApiSearchDeploymentEffectiveSpec `json:"effectiveSpecs,omitempty"`
-	// Cloud service provider that manages your customer keys to provide an additional layer of Encryption At Rest for the cluster. Possible values are `NONE`, `AWS`, `AZURE`, and `GCP`.
+	// Cloud service provider that manages your customer keys to provide an additional layer of Encryption At Rest for the cluster.
 	// Read only field.
 	EncryptionAtRestProvider *string `json:"encryptionAtRestProvider,omitempty"`
 	// Unique 24-hexadecimal character string that identifies the project.
@@ -26,7 +26,7 @@ type ApiSearchDeploymentResponse struct {
 	// Read only field.
 	// Deprecated
 	Specs *[]ApiSearchDeploymentSpec `json:"specs,omitempty"`
-	// Human-readable label that indicates the current operating condition of this search deployment. Possible values are `IDLE`, `PAUSED`, and `UPDATING`.
+	// Human-readable label that indicates the current operating condition of this search deployment.
 	// Read only field.
 	StateName *string `json:"stateName,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

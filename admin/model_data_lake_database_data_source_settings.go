@@ -18,7 +18,7 @@ type DataLakeDatabaseDataSourceSettings struct {
 	DatasetName *string `json:"datasetName,omitempty"`
 	// Human-readable label that matches against the dataset names for ingestion pipeline runs or Online Archives.
 	DatasetPrefix *string `json:"datasetPrefix,omitempty"`
-	// File format that MongoDB Cloud uses if it encounters a file without a file extension while searching **storeName**. Possible values are `.avro`, `.avro.bz2`, `.avro.gz`, `.bson`, `.bson.bz2`, `.bson.gz`, `.bsonx`, `.csv`, `.csv.bz2`, `.csv.gz`, `.json`, `.json.bz2`, `.json.gz`, `.orc`, `.parquet`, `.tsv`, `.tsv.bz2`, and `.tsv.gz`.
+	// File format that MongoDB Cloud uses if it encounters a file without a file extension while searching **storeName**.
 	DefaultFormat *string `json:"defaultFormat,omitempty"`
 	// File path that controls how MongoDB Cloud searches for and parses files in the **storeName** before mapping them to a collection.Specify ``/`` to capture all files and folders from the ``prefix`` path.
 	Path *string `json:"path,omitempty"`

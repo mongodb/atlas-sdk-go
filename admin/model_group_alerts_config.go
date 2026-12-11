@@ -13,7 +13,7 @@ type GroupAlertsConfig struct {
 	Created *time.Time `json:"created,omitempty"`
 	// Flag that indicates whether someone enabled this alert configuration for the specified project.
 	Enabled *bool `json:"enabled,omitempty"`
-	// Event type that triggers an alert. Possible values are `STREAMS_PRIVATE_LINK_ENDPOINT_UNUSED_FIRST_WARNING`, `STREAMS_PRIVATE_LINK_ENDPOINT_UNUSED_SECOND_WARNING`, and `STREAMS_PRIVATE_LINK_ENDPOINT_UNUSED_DELETED`.
+	// Event type that triggers an alert.
 	EventTypeName *string `json:"eventTypeName,omitempty"`
 	// Unique 24-hexadecimal digit string that identifies the project that owns this alert configuration.
 	// Read only field.
@@ -28,7 +28,7 @@ type GroupAlertsConfig struct {
 	Matchers *[]StreamsPrivateLinkEndpointMatcher `json:"matchers,omitempty"`
 	// List that contains the targets that MongoDB Cloud sends notifications.
 	Notifications *[]AlertsNotificationRootForGroup `json:"notifications,omitempty"`
-	// Severity of the event. Possible values are `INFO`, `WARNING`, `ERROR`, and `CRITICAL`.
+	// Severity of the event.
 	SeverityOverride *string `json:"severityOverride,omitempty"`
 	// Date and time when someone last updated this alert configuration. This parameter expresses its value in the ISO 8601 timestamp format in UTC.
 	// Read only field.

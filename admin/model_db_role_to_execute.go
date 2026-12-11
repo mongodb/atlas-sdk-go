@@ -9,7 +9,7 @@ type DBRoleToExecute struct {
 	Links *[]Link `json:"links,omitempty"`
 	// The name of the role to use. Can be a built in role or a custom role.
 	Role *string `json:"role,omitempty"`
-	// Type of the DB role. Can be either Built In or Custom. Possible values are `BUILT_IN` and `CUSTOM`.
+	// Type of the DB role. Can be either Built In or Custom.
 	Type *string `json:"type,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

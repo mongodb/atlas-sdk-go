@@ -4,7 +4,7 @@ package admin
 
 // ExtraRetentionSetting Extra retention setting item in the desired backup policy.
 type ExtraRetentionSetting struct {
-	// The frequency type for the extra retention settings for the cluster. Possible values are `HOURLY`, `DAILY`, `WEEKLY`, `MONTHLY`, `YEARLY`, and `ON_DEMAND`.
+	// The frequency type for the extra retention settings for the cluster.
 	FrequencyType *string `json:"frequencyType,omitempty"`
 	// The number of extra retention days for the cluster.
 	RetentionDays *int `json:"retentionDays,omitempty"`

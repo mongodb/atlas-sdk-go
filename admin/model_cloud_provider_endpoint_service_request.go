@@ -7,7 +7,7 @@ type CloudProviderEndpointServiceRequest struct {
 	// Flag that indicates whether this endpoint service uses PSC port-mapping. This is only applicable for GCP Private Endpoint Services.
 	// Write only field.
 	PortMappingEnabled *bool `json:"portMappingEnabled,omitempty"`
-	// Human-readable label that identifies the cloud service provider for which you want to create the private endpoint service. Possible values are `AWS`, `AZURE`, and `GCP`.
+	// Human-readable label that identifies the cloud service provider for which you want to create the private endpoint service.
 	// Write only field.
 	ProviderName string `json:"providerName"`
 	// Cloud provider region in which you want to create the private endpoint service. Regions accepted as values differ for [Amazon Web Services](https://docs.atlas.mongodb.com/reference/amazon-aws/), [Google Cloud Platform](https://docs.atlas.mongodb.com/reference/google-gcp/), and [Microsoft Azure](https://docs.atlas.mongodb.com/reference/microsoft-azure/).

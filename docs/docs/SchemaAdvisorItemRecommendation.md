@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AffectedNamespaces** | Pointer to [**[]SchemaAdvisorNamespaceTriggers**](SchemaAdvisorNamespaceTriggers.md) | List that contains the namespaces and information on why those namespaces triggered the recommendation. | [optional] [readonly] 
 **Description** | Pointer to **string** | Description of the specified recommendation. | [optional] [readonly] 
-**Recommendation** | Pointer to **string** | Type of recommendation. Possible values are &#x60;REDUCE_LOOKUP_OPS&#x60;, &#x60;AVOID_UNBOUNDED_ARRAY&#x60;, &#x60;REDUCE_DOCUMENT_SIZE&#x60;, &#x60;REMOVE_UNNECESSARY_INDEXES&#x60;, &#x60;REDUCE_NUMBER_OF_NAMESPACES&#x60;, &#x60;OPTIMIZE_CASE_INSENSITIVE_REGEX_QUERIES&#x60;, and &#x60;OPTIMIZE_TEXT_QUERIES&#x60;. | [optional] [readonly] 
+**Recommendation** | Pointer to **string** | Type of recommendation. | [optional] [readonly] 
 
 ## Methods
 

@@ -20,7 +20,7 @@ type PushBasedLogExportProject struct {
 	Links *[]Link `json:"links,omitempty"`
 	// S3 directory in which vector will write to in order to store the logs. An empty string denotes the root directory.
 	PrefixPath *string `json:"prefixPath,omitempty"`
-	// Describes whether or not the feature is enabled and what status it is in. Possible values are `UNCONFIGURED`, `INITIATING`, `BUCKET_VERIFIED`, `BUCKET_VERIFICATION_FAILED`, `ASSUME_ROLE_FAILED`, and `ACTIVE`.
+	// Describes whether or not the feature is enabled and what status it is in.
 	// Read only field.
 	State *string `json:"state,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

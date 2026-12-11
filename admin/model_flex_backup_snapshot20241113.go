@@ -29,7 +29,7 @@ type FlexBackupSnapshot20241113 struct {
 	// Date and time when MongoDB Cloud began taking the snapshot. This parameter expresses its value in the ISO 8601 timestamp format in UTC.
 	// Read only field.
 	StartTime *time.Time `json:"startTime,omitempty"`
-	// Phase of the workflow for this snapshot at the time this resource made this request. Possible values are `PENDING`, `QUEUED`, `RUNNING`, `FAILED`, and `COMPLETED`.
+	// Phase of the workflow for this snapshot at the time this resource made this request.
 	// Read only field.
 	Status *string `json:"status,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

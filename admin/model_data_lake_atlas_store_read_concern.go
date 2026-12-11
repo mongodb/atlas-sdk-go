@@ -4,7 +4,7 @@ package admin
 
 // DataLakeAtlasStoreReadConcern MongoDB Cloud cluster read concern, which determines the consistency and isolation properties of the data read from an Atlas cluster.
 type DataLakeAtlasStoreReadConcern struct {
-	// Read Concern level that specifies the consistency and availability of the data read. Possible values are `LOCAL`, `MAJORITY`, `LINEARIZABLE`, `SNAPSHOT`, and `AVAILABLE`.
+	// Read Concern level that specifies the consistency and availability of the data read.
 	Level *string `json:"level,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

@@ -4,7 +4,7 @@ package admin
 
 // ClusterDescriptionAutoScalingModeConfiguration Contains the internal configuration of AutoScaling on sharded clusters.
 type ClusterDescriptionAutoScalingModeConfiguration struct {
-	// Describes whether cluster nodes scale together across all shards or independently. Possible values are `INDEPENDENT_SHARD_SCALING` and `CLUSTER_WIDE_SCALING`.
+	// Describes whether cluster nodes scale together across all shards or independently.
 	AutoScalingMode *string `json:"autoScalingMode,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BalancerState** | **string** | State of the cluster balancer. &#x60;BALANCING&#x60; means a balancer round is in progress. &#x60;IDLE&#x60; means the balancer is enabled and no round is in progress. &#x60;DISABLED&#x60; means the balancer is turned off. &#x60;FAILED_TO_DETERMINE&#x60; means the balancer state could not be resolved. Possible values are &#x60;BALANCING&#x60;, &#x60;IDLE&#x60;, &#x60;DISABLED&#x60;, and &#x60;FAILED_TO_DETERMINE&#x60;. | [readonly] 
+**BalancerState** | **string** | State of the cluster balancer. &#x60;BALANCING&#x60; means a balancer round is in progress. &#x60;IDLE&#x60; means the balancer is enabled and no round is in progress. &#x60;DISABLED&#x60; means the balancer is turned off. &#x60;FAILED_TO_DETERMINE&#x60; means the balancer state could not be resolved. | [readonly] 
 **BalancingWindow** | [**ShardingInsightsBalancingWindow**](ShardingInsightsBalancingWindow.md) |  | 
-**ConfigServerStatus** | **string** | Availability of the cluster&#39;s config servers. &#x60;AVAILABLE&#x60; means at least one config server reported recently. &#x60;UNAVAILABLE&#x60; means config servers exist but none has reported recently. &#x60;FAILED_TO_DETERMINE&#x60; means availability could not be resolved. Possible values are &#x60;AVAILABLE&#x60;, &#x60;UNAVAILABLE&#x60;, and &#x60;FAILED_TO_DETERMINE&#x60;. | [readonly] 
+**ConfigServerStatus** | **string** | Availability of the cluster&#39;s config servers. &#x60;AVAILABLE&#x60; means at least one config server reported recently. &#x60;UNAVAILABLE&#x60; means config servers exist but none has reported recently. &#x60;FAILED_TO_DETERMINE&#x60; means availability could not be resolved. | [readonly] 
 **TotalShards** | **int** | Number of shards in the cluster. | [readonly] 
 
 ## Methods

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AzureEnvironment** | Pointer to **string** | Azure environment in which your account credentials reside. Possible values are &#x60;AZURE&#x60;, &#x60;AZURE_CHINA&#x60;, and &#x60;AZURE_US_GOVERNMENT&#x60;. | [optional] 
+**AzureEnvironment** | Pointer to **string** | Azure environment in which your account credentials reside. | [optional] 
 **ClientID** | Pointer to **string** | Unique 36-hexadecimal character string that identifies an Azure application associated with your Azure Active Directory tenant. | [optional] 
 **Enabled** | Pointer to **bool** | Flag that indicates whether someone enabled encryption at rest for the specified  project. To disable encryption at rest using customer key management and remove the configuration details, pass only this parameter with a value of &#x60;false&#x60;. | [optional] 
 **KeyIdentifier** | Pointer to **string** | Web address with a unique key that identifies for your Azure Key Vault. | [optional] 

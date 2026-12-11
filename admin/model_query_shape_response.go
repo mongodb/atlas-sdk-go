@@ -4,7 +4,7 @@ package admin
 
 // QueryShapeResponse Response containing the details and status of a query shape. The query shape field may be null if the user lacks PII view access.
 type QueryShapeResponse struct {
-	// The MongoDB command type issued for a query shape. The INSERT, UPDATE, and DELETE commands appear only for clusters running MongoDB 9.0 or later. Possible values are `FIND`, `DISTINCT`, `AGGREGATE`, `COUNT`, `INSERT`, `UPDATE`, and `DELETE`.
+	// The MongoDB command type issued for a query shape. The INSERT, UPDATE, and DELETE commands appear only for clusters running MongoDB 9.0 or later.
 	// Read only field.
 	Command *string `json:"command,omitempty"`
 	// Human-readable label that identifies the namespace on the specified host. The resource expresses this parameter value as `<database>.<collection>`.
@@ -16,7 +16,7 @@ type QueryShapeResponse struct {
 	// A hexadecimal string that represents the hash of a MongoDB query shape.
 	// Read only field.
 	QueryShapeHash string `json:"queryShapeHash"`
-	// The rejection status of a query shape. Use REJECTED to prevent the query shape from executing on the cluster, or UNREJECTED to allow it to execute. Possible values are `REJECTED` and `UNREJECTED`.
+	// The rejection status of a query shape. Use REJECTED to prevent the query shape from executing on the cluster, or UNREJECTED to allow it to execute.
 	Status string `json:"status"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

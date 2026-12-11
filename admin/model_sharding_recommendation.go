@@ -7,7 +7,7 @@ type ShardingRecommendation struct {
 	// Monitored conditions that fired and produced this recommendation.
 	// Read only field.
 	Triggers []ShardingRecommendationTrigger `json:"triggers"`
-	// Recommendation type that produced this recommendation. Possible values are `SHARD_CLUSTER`.
+	// Recommendation type that produced this recommendation.
 	// Read only field.
 	Type string `json:"type"`
 	// Recommended total number of shards for the cluster.

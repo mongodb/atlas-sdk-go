@@ -17,10 +17,10 @@ type StreamsConnection struct {
 	Name *string `json:"name,omitempty"`
 	// Connection region.
 	Region *string `json:"region,omitempty"`
-	// Connection state. Possible values are `PENDING`, `READY`, `DELETING`, and `FAILED`.
+	// Connection state.
 	// Read only field.
 	State *string `json:"state,omitempty"`
-	// Connection type. Possible values are `Kafka`, `Cluster`, `Sample`, `Https`, `AzureBlobStorage`, `AWSLambda`, `AWSKinesisDataStreams`, `SchemaRegistry`, `GCPPubSub`, and `DataCatalog`.
+	// Connection type.
 	Type *string `json:"type,omitempty"`
 	// Unique 24-hexadecimal digit string that identifies the project that contains the configured cluster. Required if the ID does not match the project containing the streams workspace. You must first enable the organization setting.
 	ClusterGroupId *string `json:"clusterGroupId,omitempty"`
@@ -40,14 +40,14 @@ type StreamsConnection struct {
 	Url                     *string                             `json:"url,omitempty"`
 	Aws                     *StreamsAWSConnectionConfig         `json:"aws,omitempty"`
 	PublicPrivateNetworking *StreamsPublicPrivateLinkNetworking `json:"publicPrivateNetworking,omitempty"`
-	// The Schema Registry provider. Possible values are `CONFLUENT`.
+	// The Schema Registry provider.
 	Provider                     *string                       `json:"provider,omitempty"`
 	SchemaRegistryAuthentication *SchemaRegistryAuthentication `json:"schemaRegistryAuthentication,omitempty"`
 	// List of Schema Registry endpoint URLs used by this connection. Each URL must use the http or https scheme and specify a valid host and optional port.
 	SchemaRegistryUrls *[]string                   `json:"schemaRegistryUrls,omitempty"`
 	Azure              *AzureConnection            `json:"azure,omitempty"`
 	Gcp                *StreamsGCPConnectionConfig `json:"gcp,omitempty"`
-	// Catalog system the connection points at. Cannot be changed after creation. Possible values are `SNOWFLAKE_HORIZON`.
+	// Catalog system the connection points at. Cannot be changed after creation.
 	CatalogProvider *string                            `json:"catalogProvider,omitempty"`
 	Databricks      *StreamsDatabricksConnectionConfig `json:"databricks,omitempty"`
 	Snowflake       *StreamsSnowflakeConnectionConfig  `json:"snowflake,omitempty"`

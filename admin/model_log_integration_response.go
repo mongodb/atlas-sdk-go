@@ -8,7 +8,7 @@ type LogIntegrationResponse struct {
 	Id string `json:"id"`
 	// Array of log types exported by this integration.
 	LogTypes []string `json:"logTypes"`
-	// Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created. Possible values are `AZURE_LOG_EXPORT`.
+	// Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created.
 	Type string `json:"type"`
 	// Name of the bucket to store log files.
 	BucketName *string `json:"bucketName,omitempty"`
@@ -22,7 +22,7 @@ type LogIntegrationResponse struct {
 	UseLegacyPathStructure *bool `json:"useLegacyPathStructure,omitempty"`
 	// API key for authentication.
 	ApiKey *string `json:"apiKey,omitempty"`
-	// Datadog site/region for log ingestion. Valid values: US1, US3, US5, EU, AP1, AP2, US1_FED. Possible values are `US1`, `US3`, `US5`, `EU`, `AP1`, `AP2`, and `US1_FED`.
+	// Datadog site/region for log ingestion. Valid values: US1, US3, US5, EU, AP1, AP2, US1_FED.
 	Region *string `json:"region,omitempty"`
 	// Unique 24-character hexadecimal string that identifies the Atlas Cloud Provider Access role.
 	RoleId *string `json:"roleId,omitempty"`

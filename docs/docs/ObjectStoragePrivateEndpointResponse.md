@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CloudProvider** | Pointer to **string** | Human-readable label that identifies the cloud provider. Possible values are &#x60;AWS&#x60;. | [optional] 
+**CloudProvider** | Pointer to **string** | Human-readable label that identifies the cloud provider. | [optional] 
 **ErrorMessage** | Pointer to **string** | Error message for failures associated with the Object Storage private endpoint. | [optional] [readonly] 
 **Id** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies the Private Endpoint Service. | [optional] [readonly] 
 **PrivateEndpointConnectionName** | Pointer to **string** | Connection name of the Private Endpoint. | [optional] [readonly] 
-**RegionName** | Pointer to **string** | Cloud provider region in which the Object Storage bucket is located. For cross-region endpoints, this differs from &#x60;vpcRegionName&#x60;, which is the region in which the VPC interface endpoint is deployed. Possible values are &#x60;US_GOV_WEST_1&#x60;, &#x60;US_GOV_EAST_1&#x60;, &#x60;US_EAST_1&#x60;, &#x60;US_EAST_2&#x60;, &#x60;US_WEST_1&#x60;, &#x60;US_WEST_2&#x60;, &#x60;CA_CENTRAL_1&#x60;, &#x60;EU_NORTH_1&#x60;, &#x60;EU_WEST_1&#x60;, &#x60;EU_WEST_2&#x60;, &#x60;EU_WEST_3&#x60;, &#x60;EU_CENTRAL_1&#x60;, &#x60;AP_EAST_1&#x60;, &#x60;AP_NORTHEAST_1&#x60;, &#x60;AP_NORTHEAST_2&#x60;, &#x60;AP_NORTHEAST_3&#x60;, &#x60;AP_SOUTHEAST_1&#x60;, &#x60;AP_SOUTHEAST_2&#x60;, &#x60;AP_SOUTHEAST_3&#x60;, &#x60;AP_SOUTH_1&#x60;, &#x60;SA_EAST_1&#x60;, &#x60;CN_NORTH_1&#x60;, &#x60;CN_NORTHWEST_1&#x60;, &#x60;ME_SOUTH_1&#x60;, &#x60;AF_SOUTH_1&#x60;, &#x60;EU_SOUTH_1&#x60;, and &#x60;GLOBAL&#x60;. | [optional] 
-**Status** | Pointer to **string** | State of the Object Storage private endpoint. Possible values are &#x60;INITIATING&#x60;, &#x60;PENDING_ACCEPTANCE&#x60;, &#x60;ACTIVE&#x60;, &#x60;FAILED&#x60;, &#x60;PENDING_RECREATION&#x60;, and &#x60;DELETING&#x60;. | [optional] [readonly] 
-**VpcRegionName** | Pointer to **string** | Cloud provider region in which the VPC interface endpoint is deployed. Echoes &#x60;regionName&#x60; for same-region endpoints. Possible values are &#x60;US_GOV_WEST_1&#x60;, &#x60;US_GOV_EAST_1&#x60;, &#x60;US_EAST_1&#x60;, &#x60;US_EAST_2&#x60;, &#x60;US_WEST_1&#x60;, &#x60;US_WEST_2&#x60;, &#x60;CA_CENTRAL_1&#x60;, &#x60;EU_NORTH_1&#x60;, &#x60;EU_WEST_1&#x60;, &#x60;EU_WEST_2&#x60;, &#x60;EU_WEST_3&#x60;, &#x60;EU_CENTRAL_1&#x60;, &#x60;AP_EAST_1&#x60;, &#x60;AP_NORTHEAST_1&#x60;, &#x60;AP_NORTHEAST_2&#x60;, &#x60;AP_NORTHEAST_3&#x60;, &#x60;AP_SOUTHEAST_1&#x60;, &#x60;AP_SOUTHEAST_2&#x60;, &#x60;AP_SOUTHEAST_3&#x60;, &#x60;AP_SOUTH_1&#x60;, &#x60;SA_EAST_1&#x60;, &#x60;CN_NORTH_1&#x60;, &#x60;CN_NORTHWEST_1&#x60;, &#x60;ME_SOUTH_1&#x60;, &#x60;AF_SOUTH_1&#x60;, &#x60;EU_SOUTH_1&#x60;, and &#x60;GLOBAL&#x60;. | [optional] 
+**RegionName** | Pointer to **string** | Cloud provider region in which the Object Storage bucket is located. For cross-region endpoints, this differs from &#x60;vpcRegionName&#x60;, which is the region in which the VPC interface endpoint is deployed. | [optional] 
+**Status** | Pointer to **string** | State of the Object Storage private endpoint. | [optional] [readonly] 
+**VpcRegionName** | Pointer to **string** | Cloud provider region in which the VPC interface endpoint is deployed. Echoes &#x60;regionName&#x60; for same-region endpoints. | [optional] 
 
 ## Methods
 

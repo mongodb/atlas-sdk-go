@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AuditAuthorizationSuccess** | Pointer to **bool** | Flag that indicates whether someone set auditing to track successful authentications. This only applies to the &#x60;\&quot;atype\&quot; : \&quot;authCheck\&quot;&#x60; audit filter. Setting this parameter to &#x60;true&#x60; degrades cluster performance. | [optional] [default to false]
 **AuditFilter** | Pointer to **string** | JSON document that specifies which events to record. Escape any characters that may prevent parsing, such as single or double quotes, using a backslash (&#x60;\\&#x60;). | [optional] 
-**ConfigurationType** | Pointer to **string** | Human-readable label that displays how to configure the audit filter. Possible values are &#x60;NONE&#x60;, &#x60;FILTER_BUILDER&#x60;, and &#x60;FILTER_JSON&#x60;. | [optional] [readonly] 
+**ConfigurationType** | Pointer to **string** | Human-readable label that displays how to configure the audit filter. | [optional] [readonly] 
 **Enabled** | Pointer to **bool** | Flag that indicates whether someone enabled database auditing for the specified project. | [optional] [default to false]
 
 ## Methods

@@ -7,10 +7,10 @@ type ShardMeasurementSeries struct {
 	// Data points of the measurement at `granularity` intervals, starting at `start` and not passing `end`, in ascending time order.
 	// Read only field.
 	DataPoints []ShardMeasurementDataPoint `json:"dataPoints"`
-	// Measurement that the data points quantify. Possible values are `SYSTEM_CPU`, `SYSTEM_MEMORY`, `SYSTEM_NETWORK`, `DISK_IOPS`, `DISK_LATENCY`, `DISK_THROUGHPUT`, `DISK_SPACE`, `CONNECTIONS`, `OPCOUNTERS`, `QUEUES`, and `REPLICATION_LAG`.
+	// Measurement that the data points quantify.
 	// Read only field.
 	Name string `json:"name"`
-	// Unit in which the data points express the measurement. Possible values are `BYTES`, `BYTES_PER_SECOND`, `GIGABYTES`, `GIGABYTES_PER_HOUR`, `MEGABYTES_PER_SECOND`, `MICROSECONDS`, `MILLISECONDS`, `PERCENT`, `SCALAR`, and `SCALAR_PER_SECOND`.
+	// Unit in which the data points express the measurement.
 	// Read only field.
 	Units string `json:"units"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

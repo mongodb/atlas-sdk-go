@@ -10,7 +10,7 @@ type QueryStatsSummary struct {
 	AvgWorkingMillis *float64 `json:"avgWorkingMillis,omitempty"`
 	// The number of bytes read by the given query shape from the disk to the cache.
 	BytesRead *float64 `json:"bytesRead,omitempty"`
-	// The MongoDB command issued for this query shape. The insert, update, and delete commands appear only for clusters running MongoDB 9.0 or later. Possible values are `find`, `distinct`, `aggregate`, `count`, `insert`, `update`, and `delete`.
+	// The MongoDB command issued for this query shape. The insert, update, and delete commands appear only for clusters running MongoDB 9.0 or later.
 	Command *string `json:"command,omitempty"`
 	// Total CPU time in nanoseconds consumed by queries with the given query shape. Available for MDB 8.2 and higher.
 	CpuTime *float64 `json:"cpuTime,omitempty"`

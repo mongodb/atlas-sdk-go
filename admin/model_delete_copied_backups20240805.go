@@ -4,7 +4,7 @@ package admin
 
 // DeleteCopiedBackups20240805 Deleted copy setting whose backup copies need to also be deleted.
 type DeleteCopiedBackups20240805 struct {
-	// Human-readable label that identifies the cloud provider for the deleted copy setting whose backup copies you want to delete. Possible values are `AWS`, `AZURE`, and `GCP`.
+	// Human-readable label that identifies the cloud provider for the deleted copy setting whose backup copies you want to delete.
 	// Write only field.
 	CloudProvider *string `json:"cloudProvider,omitempty"`
 	// Target region for the deleted copy setting whose backup copies you want to delete. Please supply the 'Atlas Region'.

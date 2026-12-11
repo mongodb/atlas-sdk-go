@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CloudProvider** | **string** | Name of the cloud service that hosts the Federated Database Instance&#39;s infrastructure. Possible values are &#x60;AWS&#x60;, &#x60;AZURE&#x60;, and &#x60;GCP&#x60;. | 
-**Region** | **string** | Name of the region to which the data lake routes client connections. Possible values are &#x60;SYDNEY_AUS&#x60;, &#x60;MUMBAI_IND&#x60;, &#x60;FRANKFURT_DEU&#x60;, &#x60;DUBLIN_IRL&#x60;, &#x60;LONDON_GBR&#x60;, &#x60;VIRGINIA_USA&#x60;, &#x60;OREGON_USA&#x60;, &#x60;SAOPAULO_BRA&#x60;, &#x60;MONTREAL_CAN&#x60;, &#x60;TOKYO_JPN&#x60;, &#x60;SEOUL_KOR&#x60;, &#x60;SINGAPORE_SGP&#x60;, &#x60;AMSTERDAM_NLD&#x60;, &#x60;IOWA_USA&#x60;, and &#x60;BELGIUM_EU&#x60;. | 
+**CloudProvider** | **string** | Name of the cloud service that hosts the Federated Database Instance&#39;s infrastructure. | 
+**Region** | **string** | Name of the region to which the data lake routes client connections. | 
 
 ## Methods
 

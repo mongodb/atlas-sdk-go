@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**FeatureType** | Pointer to **string** | Human-readable label that describes one MongoDB Cloud feature linked to this Amazon Web Services (AWS) Identity and Access Management (IAM) role. Possible values are &#x60;ATLAS_DATA_LAKE&#x60;, &#x60;ENCRYPTION_AT_REST&#x60;, &#x60;EXPORT_SNAPSHOT&#x60;, &#x60;PUSH_BASED_LOG_EXPORT&#x60;, &#x60;ATLAS_LOG_INTEGRATION&#x60;, and &#x60;OBJECT_STORAGE_PRIVATE_ENDPOINT&#x60;. | [optional] [readonly] 
+**FeatureType** | Pointer to **string** | Human-readable label that describes one MongoDB Cloud feature linked to this Amazon Web Services (AWS) Identity and Access Management (IAM) role. | [optional] [readonly] 
 **FeatureId** | Pointer to [**BaseCloudProviderAccessFeatureUsageFeatureId**](BaseCloudProviderAccessFeatureUsageFeatureId.md) |  | [optional] 
 
 ## Methods

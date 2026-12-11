@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **MaxStalenessSeconds** | Pointer to **int** | Maximum replication lag, or **staleness**, for reads from secondaries. | [optional] 
-**Mode** | Pointer to **string** | Read preference mode that specifies to which replica set member to route the read requests. Possible values are &#x60;primary&#x60;, &#x60;primaryPreferred&#x60;, &#x60;secondary&#x60;, &#x60;secondaryPreferred&#x60;, and &#x60;nearest&#x60;. | [optional] 
+**Mode** | Pointer to **string** | Read preference mode that specifies to which replica set member to route the read requests. | [optional] 
 **TagSets** | Pointer to [**[][]DataLakeAtlasStoreReadPreferenceTag**]([]DataLakeAtlasStoreReadPreferenceTag.md) | List that contains tag sets or tag specification documents. If specified, Atlas Data Lake routes read requests to replica set member or members that are associated with the specified tags. | [optional] 
 
 ## Methods

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CollectionName** | Pointer to **string** | Collection on which this role applies. | [optional] 
 **DatabaseName** | **string** | Database to which the user is granted access privileges. | 
-**RoleName** | **string** | Human-readable label that identifies a group of privileges assigned to a database user. This value can either be a built-in role or a custom role. Possible values are &#x60;atlasAdmin&#x60;, &#x60;backup&#x60;, &#x60;clusterMonitor&#x60;, &#x60;dbAdmin&#x60;, &#x60;dbAdminAnyDatabase&#x60;, &#x60;enableSharding&#x60;, &#x60;read&#x60;, &#x60;readAnyDatabase&#x60;, &#x60;readWrite&#x60;, &#x60;readWriteAnyDatabase&#x60;, and &#x60;&lt;a custom role name&gt;&#x60;. | 
+**RoleName** | **string** | Human-readable label that identifies a group of privileges assigned to a database user. This value can either be a built-in role or a custom role. | 
 
 ## Methods
 

@@ -8,7 +8,7 @@ import (
 
 // DiskBackupShardedClusterSnapshot Details of the sharded cluster snapshot that MongoDB Cloud created.
 type DiskBackupShardedClusterSnapshot struct {
-	// Describes a sharded cluster's config server type. Possible values are `EMBEDDED` and `DEDICATED`.
+	// Describes a sharded cluster's config server type.
 	// Read only field.
 	ConfigServerType *string `json:"configServerType,omitempty"`
 	// Date and time when MongoDB Cloud took the snapshot. This parameter expresses its value in the ISO 8601 timestamp format in UTC.
@@ -20,7 +20,7 @@ type DiskBackupShardedClusterSnapshot struct {
 	// Date and time when MongoDB Cloud deletes the snapshot. This parameter expresses its value in the ISO 8601 timestamp format in UTC.
 	// Read only field.
 	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
-	// Human-readable label that identifies how often this snapshot triggers. Possible values are `hourly`, `daily`, `weekly`, `monthly`, and `yearly`.
+	// Human-readable label that identifies how often this snapshot triggers.
 	// Read only field.
 	FrequencyType *string `json:"frequencyType,omitempty"`
 	// Unique 24-hexadecimal digit string that identifies the snapshot.
@@ -44,16 +44,16 @@ type DiskBackupShardedClusterSnapshot struct {
 	// List that contains the unique identifiers of the snapshots created for the shards and config host for a sharded cluster. The resource returns this parameter when `\"type\": \"SHARDED_CLUSTER\"`. These identifiers should match the ones specified in the **members[n].id** parameters. This allows you to map a snapshot to its shard or config host name.
 	// Read only field.
 	SnapshotIds *[]string `json:"snapshotIds,omitempty"`
-	// Human-readable label that identifies when this snapshot triggers. Possible values are `onDemand`, `scheduled`, and `fallback`.
+	// Human-readable label that identifies when this snapshot triggers.
 	// Read only field.
 	SnapshotType *string `json:"snapshotType,omitempty"`
-	// Human-readable label that indicates the stage of the backup process for this snapshot. Possible values are `queued`, `inProgress`, `completed`, and `failed`.
+	// Human-readable label that indicates the stage of the backup process for this snapshot.
 	// Read only field.
 	Status *string `json:"status,omitempty"`
 	// Number of bytes taken to store the backup at time of snapshot.
 	// Read only field.
 	StorageSizeBytes *int64 `json:"storageSizeBytes,omitempty"`
-	// Human-readable label that categorizes the cluster as a replica set or sharded cluster. Possible values are `replicaSet` and `shardedCluster`.
+	// Human-readable label that categorizes the cluster as a replica set or sharded cluster.
 	// Read only field.
 	Type *string `json:"type,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

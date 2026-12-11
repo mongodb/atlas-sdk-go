@@ -4,7 +4,7 @@ package admin
 
 // QueryShapeUpdateRequest Request body for modifying the rejection status of a query shape.
 type QueryShapeUpdateRequest struct {
-	// The rejection status of a query shape. Use REJECTED to prevent the query shape from executing on the cluster, or UNREJECTED to allow it to execute. Possible values are `REJECTED` and `UNREJECTED`.
+	// The rejection status of a query shape. Use REJECTED to prevent the query shape from executing on the cluster, or UNREJECTED to allow it to execute.
 	Status string `json:"status"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

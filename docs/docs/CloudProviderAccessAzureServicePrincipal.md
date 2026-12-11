@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ProviderName** | **string** | Human-readable label that identifies the cloud provider of the role. Possible values are &#x60;AWS&#x60;, &#x60;AZURE&#x60;, and &#x60;GCP&#x60;. | 
+**ProviderName** | **string** | Human-readable label that identifies the cloud provider of the role. | 
 **AtlasAWSAccountArn** | Pointer to **string** | Amazon Resource Name that identifies the Amazon Web Services (AWS) user account that MongoDB Cloud uses when it assumes the Identity and Access Management (IAM) role. | [optional] [readonly] 
 **AtlasAssumedRoleExternalId** | Pointer to **string** | Unique external ID that MongoDB Cloud uses when it assumes the IAM role in your Amazon Web Services (AWS) account. | [optional] [readonly] 
 **AuthorizedDate** | Pointer to **time.Time** | Date and time when someone authorized this role for the specified cloud service provider. This parameter expresses its value in the ISO 8601 timestamp format in UTC. | [optional] [readonly] 
@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **ServicePrincipalId** | Pointer to **string** | UUID string that identifies the Azure Service Principal. | [optional] 
 **TenantId** | Pointer to **string** | UUID String that identifies the Azure Active Directory Tenant ID. | [optional] 
 **GcpServiceAccountForAtlas** | Pointer to **string** | Email address for the Google Service Account created by Atlas. | [optional] 
-**Status** | Pointer to **string** | Provision status of the service account. Possible values are &#x60;IN_PROGRESS&#x60;, &#x60;COMPLETE&#x60;, &#x60;FAILED&#x60;, and &#x60;NOT_INITIATED&#x60;. | [optional] [readonly] 
+**Status** | Pointer to **string** | Provision status of the service account. | [optional] [readonly] 
 
 ## Methods
 

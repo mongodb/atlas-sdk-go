@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Links** | Pointer to [**[]Link**](Link.md) | List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships. | [optional] [readonly] 
 **Name** | Pointer to **string** | Reserved. Will be used by &#x60;PRIVATE_LINK&#x60; connection type. | [optional] 
 **TgwRouteId** | Pointer to **string** | Reserved. Will be used by &#x60;TRANSIT_GATEWAY&#x60; connection type. | [optional] 
-**Type** | Pointer to **string** | Selected networking type. Either &#x60;PUBLIC&#x60;, &#x60;VPC&#x60;, &#x60;PRIVATE_LINK&#x60;, or &#x60;TRANSIT_GATEWAY&#x60;. Defaults to &#x60;PUBLIC&#x60;. For VPC, ensure that VPC peering exists and connectivity has been established between Atlas VPC and the VPC where Kafka cluster is hosted for the connection to function properly. &#x60;TRANSIT_GATEWAY&#x60; support is coming soon. Possible values are &#x60;PUBLIC&#x60;, &#x60;VPC&#x60;, &#x60;PRIVATE_LINK&#x60;, and &#x60;TRANSIT_GATEWAY&#x60;. | [optional] 
+**Type** | Pointer to **string** | Selected networking type. Either &#x60;PUBLIC&#x60;, &#x60;VPC&#x60;, &#x60;PRIVATE_LINK&#x60;, or &#x60;TRANSIT_GATEWAY&#x60;. Defaults to &#x60;PUBLIC&#x60;. For VPC, ensure that VPC peering exists and connectivity has been established between Atlas VPC and the VPC where Kafka cluster is hosted for the connection to function properly. &#x60;TRANSIT_GATEWAY&#x60; support is coming soon. | [optional] 
 
 ## Methods
 

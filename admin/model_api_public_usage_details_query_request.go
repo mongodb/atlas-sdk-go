@@ -5,9 +5,9 @@ package admin
 // ApiPublicUsageDetailsQueryRequest Request body for an Invoice Usage Details query with filtering, pagination, and sort.
 type ApiPublicUsageDetailsQueryRequest struct {
 	Filters *UsageDetailsFilterRequest `json:"filters,omitempty"`
-	// Specify the field used to specify how to sort query results. Default to bill date. Possible values are `USAGE_DATES`, `BILL_DATES`, and `TOTAL_PRICE_CENTS`.
+	// Specify the field used to specify how to sort query results. Default to bill date.
 	SortField *string `json:"sortField,omitempty"`
-	// Specify the sort order (ascending / descending) used to specify how to sort query results. Defaults to descending. Possible values are `ASCENDING` and `DESCENDING`.
+	// Specify the sort order (ascending / descending) used to specify how to sort query results. Defaults to descending.
 	SortOrder *string `json:"sortOrder,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

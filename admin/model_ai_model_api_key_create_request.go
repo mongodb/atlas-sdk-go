@@ -4,10 +4,10 @@ package admin
 
 // AiModelApiKeyCreateRequest struct for AiModelApiKeyCreateRequest
 type AiModelApiKeyCreateRequest struct {
-	// Cloud provider scope for this API key. Use \"ANY\" for a cloud-agnostic scope. Additional cloud values will be supported in future API versions. Possible values are `ANY`.
+	// Cloud provider scope for this API key. Use \"ANY\" for a cloud-agnostic scope. Additional cloud values will be supported in future API versions.
 	// Write only field.
 	Cloud string `json:"cloud"`
-	// Geography scope for this API key. Use \"ANY\" for a geography-agnostic scope. Additional geography values will be supported in future API versions. Possible values are `ANY`, `EU`, and `US`.
+	// Geography scope for this API key. Use \"ANY\" for a geography-agnostic scope. Additional geography values will be supported in future API versions.
 	// Write only field.
 	Geography string `json:"geography"`
 	// A name for the new API key that will be created.

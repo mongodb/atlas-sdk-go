@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **ExpirationTime** | Pointer to **time.Time** | The time when the VPC Peering Connection request expires. This parameter expresses its value in the ISO 8601 timestamp format in UTC. | [optional] 
 **GroupId** | Pointer to **string** | The internal project ID. | [optional] 
 **Links** | Pointer to [**[]Link**](Link.md) | List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships. | [optional] [readonly] 
-**LocalStatus** | Pointer to **string** | The local status of the VPC Peering Connection. Possible values are &#x60;NONE&#x60;, &#x60;SCAN_FAILED&#x60;, &#x60;UPDATE_FAILED&#x60;, &#x60;REQUEST_ACCEPT&#x60;, &#x60;ACCEPT_REQUESTED&#x60;, &#x60;REQUEST_REJECT&#x60;, &#x60;REJECT_REQUESTED&#x60;, &#x60;REQUEST_DELETE&#x60;, &#x60;DELETE_REQUESTED&#x60;, and &#x60;ACTIVE&#x60;. | [optional] 
+**LocalStatus** | Pointer to **string** | The local status of the VPC Peering Connection. | [optional] 
 **Name** | Pointer to **string** | Unique VPC Peering Connection name. | [optional] 
 **RequesterAccountId** | Pointer to **string** | The account ID requesting the VPC Peering connection. | [optional] 
 **RequesterCidr** | Pointer to **string** | The CIDR block for the requesting VPC. | [optional] 

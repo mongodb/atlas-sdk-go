@@ -17,7 +17,7 @@ type DataLakeTenant struct {
 	// List that contains the sets of private endpoints and hostnames.
 	// Read only field.
 	PrivateEndpointHostnames *[]PrivateEndpointHostname `json:"privateEndpointHostnames,omitempty"`
-	// Label that indicates the status of the Federated Database Instance. Possible values are `UNVERIFIED`, `ACTIVE`, and `DELETED`.
+	// Label that indicates the status of the Federated Database Instance.
 	// Read only field.
 	State   *string          `json:"state,omitempty"`
 	Storage *DataLakeStorage `json:"storage,omitempty"`

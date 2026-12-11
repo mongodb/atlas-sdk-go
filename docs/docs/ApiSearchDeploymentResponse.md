@@ -7,11 +7,11 @@ Name | Type | Description | Notes
 **AutoScaling** | Pointer to [**ApiSearchAutoScaling**](ApiSearchAutoScaling.md) | Autoscaling settings configured for this Search deployment. | [optional] [readonly] 
 **BaselineSpecs** | Pointer to [**[]ApiSearchDeploymentEffectiveSpec**](ApiSearchDeploymentEffectiveSpec.md) | List of starting settings for the Search Nodes in each cluster region. | [optional] [readonly] 
 **EffectiveSpecs** | Pointer to [**[]ApiSearchDeploymentEffectiveSpec**](ApiSearchDeploymentEffectiveSpec.md) | List of settings that configure the Search Nodes for your cluster. Each entry describes one region or, when &#x60;shardId&#x60; is present, one shard in one region. | [optional] [readonly] 
-**EncryptionAtRestProvider** | Pointer to **string** | Cloud service provider that manages your customer keys to provide an additional layer of Encryption At Rest for the cluster. Possible values are &#x60;NONE&#x60;, &#x60;AWS&#x60;, &#x60;AZURE&#x60;, and &#x60;GCP&#x60;. | [optional] [readonly] 
+**EncryptionAtRestProvider** | Pointer to **string** | Cloud service provider that manages your customer keys to provide an additional layer of Encryption At Rest for the cluster. | [optional] [readonly] 
 **GroupId** | Pointer to **string** | Unique 24-hexadecimal character string that identifies the project. | [optional] [readonly] 
 **Id** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies the search deployment. | [optional] [readonly] 
 **Specs** | Pointer to [**[]ApiSearchDeploymentSpec**](ApiSearchDeploymentSpec.md) | Deprecated: &#x60;specs&#x60; will be removed in a future release. We strongly recommend that you use &#x60;effectiveSpecs&#x60; instead. | [optional] [readonly] 
-**StateName** | Pointer to **string** | Human-readable label that indicates the current operating condition of this search deployment. Possible values are &#x60;IDLE&#x60;, &#x60;PAUSED&#x60;, and &#x60;UPDATING&#x60;. | [optional] [readonly] 
+**StateName** | Pointer to **string** | Human-readable label that indicates the current operating condition of this search deployment. | [optional] [readonly] 
 
 ## Methods
 

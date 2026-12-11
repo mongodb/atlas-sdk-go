@@ -19,7 +19,7 @@ type DataLakeStoreSettings struct {
 	Prefix *string `json:"prefix,omitempty"`
 	// Flag that indicates whether the bucket is public. If set to `true`, MongoDB Cloud doesn't use the configured GCP service account to access the bucket. If set to `false`, the configured GCP service acccount must include permissions to access the bucket.
 	Public *bool `json:"public,omitempty"`
-	// Google Cloud Platform Regions. Possible values are `ASIA_EAST_2`, `ASIA_NORTHEAST_2`, `ASIA_NORTHEAST_3`, `ASIA_SOUTH_1`, `ASIA_SOUTH_2`, `ASIA_SOUTHEAST_2`, `AUSTRALIA_SOUTHEAST_1`, `AUSTRALIA_SOUTHEAST_2`, `CENTRAL_US`, `EASTERN_ASIA_PACIFIC`, `EASTERN_US`, `EUROPE_CENTRAL_2`, `EUROPE_NORTH_1`, `EUROPE_WEST_2`, `EUROPE_WEST_3`, `EUROPE_WEST_4`, `EUROPE_WEST_6`, `EUROPE_WEST_10`, `EUROPE_WEST_12`, `MIDDLE_EAST_CENTRAL_1`, `MIDDLE_EAST_CENTRAL_2`, `MIDDLE_EAST_WEST_1`, `NORTH_AMERICA_NORTHEAST_1`, `NORTH_AMERICA_NORTHEAST_2`, `NORTHEASTERN_ASIA_PACIFIC`, `SOUTH_AMERICA_EAST_1`, `SOUTH_AMERICA_WEST_1`, `SOUTHEASTERN_ASIA_PACIFIC`, `US_EAST_4`, `US_EAST_5`, `US_WEST_2`, `US_WEST_3`, `US_WEST_4`, `US_SOUTH_1`, `WESTERN_EUROPE`, and `WESTERN_US`.
+	// Google Cloud Platform Regions.
 	Region *string `json:"region,omitempty"`
 	// Human-readable label of the MongoDB Cloud cluster on which the store is based.
 	ClusterName *string `json:"clusterName,omitempty"`

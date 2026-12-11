@@ -4,13 +4,13 @@ package admin
 
 // FlexProviderSettings20241113 Group of cloud provider settings that configure the provisioned MongoDB flex cluster.
 type FlexProviderSettings20241113 struct {
-	// Cloud service provider on which MongoDB Cloud provisioned the flex cluster. Possible values are `AWS`, `AZURE`, and `GCP`.
+	// Cloud service provider on which MongoDB Cloud provisioned the flex cluster.
 	// Read only field.
 	BackingProviderName *string `json:"backingProviderName,omitempty"`
 	// Storage capacity available to the flex cluster expressed in gigabytes.
 	// Read only field.
 	DiskSizeGB *float64 `json:"diskSizeGB,omitempty"`
-	// Human-readable label that identifies the provider type. Possible values are `FLEX`.
+	// Human-readable label that identifies the provider type.
 	// Read only field.
 	ProviderName *string `json:"providerName,omitempty"`
 	// Human-readable label that identifies the geographic location of your MongoDB flex cluster. The region you choose can affect network latency for clients accessing your databases. For a complete list of region names, see [AWS](https://docs.atlas.mongodb.com/reference/amazon-aws/#std-label-amazon-aws), [GCP](https://docs.atlas.mongodb.com/reference/google-gcp/), and [Azure](https://docs.atlas.mongodb.com/reference/microsoft-azure/).

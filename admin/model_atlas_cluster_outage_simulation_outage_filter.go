@@ -4,11 +4,11 @@ package admin
 
 // AtlasClusterOutageSimulationOutageFilter struct for AtlasClusterOutageSimulationOutageFilter
 type AtlasClusterOutageSimulationOutageFilter struct {
-	// The cloud provider of the region that undergoes the outage simulation. Possible values are `AWS`, `GCP`, and `AZURE`.
+	// The cloud provider of the region that undergoes the outage simulation.
 	CloudProvider *string `json:"cloudProvider,omitempty"`
 	// The name of the region to undergo an outage simulation.
 	RegionName *string `json:"regionName,omitempty"`
-	// The type of cluster outage to simulate. `REGION` simulates a cluster outage for a region. Possible values are `REGION`.
+	// The type of cluster outage to simulate. `REGION` simulates a cluster outage for a region.
 	Type *string `json:"type,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

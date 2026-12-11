@@ -4,7 +4,7 @@ package admin
 
 // EndpointService struct for EndpointService
 type EndpointService struct {
-	// Cloud service provider that serves the requested endpoint service. Possible values are `AWS`, `AZURE`, and `GCP`.
+	// Cloud service provider that serves the requested endpoint service.
 	// Read only field.
 	CloudProvider string `json:"cloudProvider"`
 	// Error message returned when requesting private connection resource. The resource returns `null` if the request succeeded.
@@ -16,7 +16,7 @@ type EndpointService struct {
 	// Cloud provider region that manages this Private Endpoint Service.
 	// Read only field.
 	RegionName *string `json:"regionName,omitempty"`
-	// State of the Private Endpoint Service connection when MongoDB Cloud received this request. Possible values are `INITIATING`, `AVAILABLE`, `WAITING_FOR_USER`, `FAILED`, and `DELETING`.
+	// State of the Private Endpoint Service connection when MongoDB Cloud received this request.
 	// Read only field.
 	Status *string `json:"status,omitempty"`
 	// Unique string that identifies the Amazon Web Services (AWS) PrivateLink endpoint service. MongoDB Cloud returns null while it creates the endpoint service.

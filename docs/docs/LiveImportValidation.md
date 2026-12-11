@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **ErrorMessage** | Pointer to **string** | Reason why the validation job failed. | [optional] [readonly] 
 **GroupId** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies the project to validate. | [optional] [readonly] 
 **SourceGroupId** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies the source project. | [optional] 
-**Status** | Pointer to **string** | State of the specified validation job returned at the time of the request. Possible values are &#x60;PENDING&#x60;, &#x60;SUCCESS&#x60;, and &#x60;FAILED&#x60;. | [optional] [readonly] 
+**Status** | Pointer to **string** | State of the specified validation job returned at the time of the request. | [optional] [readonly] 
 
 ## Methods
 

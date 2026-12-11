@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Enabled** | Pointer to **bool** | Flag that indicates whether Atlas raises the Search Node tier when the nodes are under sustained load. If set to &#x60;true&#x60;, you must also set &#x60;maxInstanceTier&#x60;. | [optional] [default to false]
-**MaxInstanceTier** | Pointer to **string** | Highest Search Node tier that Atlas can scale up to. Required when &#x60;enabled&#x60; is &#x60;true&#x60;. Possible values are &#x60;S10&#x60;, &#x60;S20&#x60;, &#x60;S30&#x60;, &#x60;S40&#x60;, &#x60;S50&#x60;, &#x60;S60&#x60;, &#x60;S70&#x60;, &#x60;S80&#x60;, &#x60;S90&#x60;, &#x60;S100&#x60;, &#x60;S110&#x60;, &#x60;S120&#x60;, &#x60;S130&#x60;, &#x60;S135&#x60;, and &#x60;S140&#x60;. | [optional] 
-**MinInstanceTier** | Pointer to **string** | Lowest Search Node tier that Atlas can scale down to. Required when &#x60;scaleDownEnabled&#x60; is &#x60;true&#x60;. Scaling down is not supported yet, so setting this returns an error. Possible values are &#x60;S10&#x60;, &#x60;S20&#x60;, &#x60;S30&#x60;, &#x60;S40&#x60;, &#x60;S50&#x60;, &#x60;S60&#x60;, &#x60;S70&#x60;, &#x60;S80&#x60;, &#x60;S90&#x60;, &#x60;S100&#x60;, &#x60;S110&#x60;, &#x60;S120&#x60;, &#x60;S130&#x60;, &#x60;S135&#x60;, and &#x60;S140&#x60;. | [optional] 
+**MaxInstanceTier** | Pointer to **string** | Highest Search Node tier that Atlas can scale up to. Required when &#x60;enabled&#x60; is &#x60;true&#x60;. | [optional] 
+**MinInstanceTier** | Pointer to **string** | Lowest Search Node tier that Atlas can scale down to. Required when &#x60;scaleDownEnabled&#x60; is &#x60;true&#x60;. Scaling down is not supported yet, so setting this returns an error. | [optional] 
 **ScaleDownEnabled** | Pointer to **bool** | Flag that indicates whether Atlas lowers the Search Node tier when load drops. Takes effect only when &#x60;enabled&#x60; is &#x60;true&#x60;. If set to &#x60;true&#x60;, you must also set &#x60;minInstanceTier&#x60;. Scaling down is not supported yet, so setting this to &#x60;true&#x60; returns an error. | [optional] [default to false]
 
 ## Methods

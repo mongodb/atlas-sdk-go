@@ -6,13 +6,13 @@ package admin
 type StreamProcessorMetricThreshold struct {
 	// Human-readable label that identifies the metric against which MongoDB Cloud checks the configured `metricThreshold.threshold`.
 	MetricName *string `json:"metricName,omitempty"`
-	// MongoDB Cloud computes the current metric value as an average. Possible values are `AVERAGE`.
+	// MongoDB Cloud computes the current metric value as an average.
 	Mode *string `json:"mode,omitempty"`
-	// Comparison operator to apply when checking the current metric value. Possible values are `LESS_THAN` and `GREATER_THAN`.
+	// Comparison operator to apply when checking the current metric value.
 	Operator *string `json:"operator,omitempty"`
 	// Value of metric that, when exceeded, triggers an alert.
 	Threshold *float64 `json:"threshold,omitempty"`
-	// Element used to express the quantity. This can be an element of time, storage capacity, and the like. Possible values are `RAW`.
+	// Element used to express the quantity. This can be an element of time, storage capacity, and the like.
 	Units *string `json:"units,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

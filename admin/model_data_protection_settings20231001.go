@@ -30,7 +30,7 @@ type DataProtectionSettings20231001 struct {
 	RestoreWindowDays *int `json:"restoreWindowDays,omitempty"`
 	// List that contains the specifications for one scheduled policy.
 	ScheduledPolicyItems *[]BackupComplianceScheduledPolicyItem `json:"scheduledPolicyItems,omitempty"`
-	// Label that indicates the state of the Backup Compliance Policy settings. MongoDB Cloud ignores this setting when you enable or update the Backup Compliance Policy settings. Possible values are `ACTIVE`, `ENABLING`, `UPDATING`, and `DISABLING`.
+	// Label that indicates the state of the Backup Compliance Policy settings. MongoDB Cloud ignores this setting when you enable or update the Backup Compliance Policy settings.
 	// Read only field.
 	State *string `json:"state,omitempty"`
 	// ISO 8601 timestamp format in UTC that indicates when the user updated the Data Protection Policy settings. MongoDB Cloud ignores this setting when you enable or update the Backup Compliance Policy settings.

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **FileName** | Pointer to **string** | Human-readable label that identifies the hashed file. | [optional] [readonly] 
 **Hash** | Pointer to **string** | Hashed checksum that maps to the restore file. | [optional] [readonly] 
 **Links** | Pointer to [**[]Link**](Link.md) | List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships. | [optional] [readonly] 
-**TypeName** | Pointer to **string** | Human-readable label that identifies the hashing algorithm used to compute the hash value. Possible values are &#x60;SHA1&#x60;. | [optional] [readonly] 
+**TypeName** | Pointer to **string** | Human-readable label that identifies the hashing algorithm used to compute the hash value. | [optional] [readonly] 
 
 ## Methods
 

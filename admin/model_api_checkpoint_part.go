@@ -14,7 +14,7 @@ type ApiCheckpointPart struct {
 	// Read only field.
 	TokenDiscovered *bool             `json:"tokenDiscovered,omitempty"`
 	TokenTimestamp  *ApiBSONTimestamp `json:"tokenTimestamp,omitempty"`
-	// Human-readable label that identifies the type of host that the part represents. Possible values are `REPLICA_SET`, `CONFIG_SERVER`, and `CONFIG_SERVER_REPLICA_SET`.
+	// Human-readable label that identifies the type of host that the part represents.
 	// Read only field.
 	TypeName *string `json:"typeName,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

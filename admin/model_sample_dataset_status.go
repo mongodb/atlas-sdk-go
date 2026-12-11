@@ -23,7 +23,7 @@ type SampleDatasetStatus struct {
 	// Details of the error returned when MongoDB Cloud loads the sample dataset. This endpoint returns null if state has a value other than FAILED.
 	// Read only field.
 	ErrorMessage *string `json:"errorMessage,omitempty"`
-	// Status of the sample dataset load job. Possible values are `WORKING`, `FAILED`, and `COMPLETED`.
+	// Status of the sample dataset load job.
 	// Read only field.
 	State *string `json:"state,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

@@ -8,7 +8,7 @@ type DatabaseUserRole struct {
 	CollectionName *string `json:"collectionName,omitempty"`
 	// Database to which the user is granted access privileges.
 	DatabaseName string `json:"databaseName"`
-	// Human-readable label that identifies a group of privileges assigned to a database user. This value can either be a built-in role or a custom role. Possible values are `atlasAdmin`, `backup`, `clusterMonitor`, `dbAdmin`, `dbAdminAnyDatabase`, `enableSharding`, `read`, `readAnyDatabase`, `readWrite`, `readWriteAnyDatabase`, and `<a custom role name>`.
+	// Human-readable label that identifies a group of privileges assigned to a database user. This value can either be a built-in role or a custom role.
 	RoleName string `json:"roleName"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

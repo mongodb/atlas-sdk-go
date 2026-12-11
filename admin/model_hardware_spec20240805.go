@@ -11,13 +11,13 @@ type HardwareSpec20240805 struct {
 	// Throughput (in MiB/s) provisioned for storage attached to this hardware. Only returned for Gen 2 instance sizes.
 	// Read only field.
 	DiskThroughput *int `json:"diskThroughput,omitempty"`
-	// Type of storage you want to attach to your AWS-provisioned cluster.  - `STANDARD` volume types can't exceed the default input/output operations per second (IOPS) rate for the selected volume size.   - `PROVISIONED` volume types must fall within the allowable IOPS range for the selected volume size.  - `HIGH_PERFORMANCE` volume types use IO2 EBS volumes and must fall within the allowable IOPS range for the selected volume size.  NVMe clusters require either `PROVISIONED` or `HIGH_PERFORMANCE`. Possible values are `STANDARD`, `PROVISIONED`, and `HIGH_PERFORMANCE`.
+	// Type of storage you want to attach to your AWS-provisioned cluster.  - `STANDARD` volume types can't exceed the default input/output operations per second (IOPS) rate for the selected volume size.   - `PROVISIONED` volume types must fall within the allowable IOPS range for the selected volume size.  - `HIGH_PERFORMANCE` volume types use IO2 EBS volumes and must fall within the allowable IOPS range for the selected volume size.  NVMe clusters require either `PROVISIONED` or `HIGH_PERFORMANCE`.
 	EbsVolumeType *string `json:"ebsVolumeType,omitempty"`
-	// Hardware specification for the instances in this M0/M2/M5 tier cluster. Possible values are `M0`, `M2`, and `M5`.
+	// Hardware specification for the instances in this M0/M2/M5 tier cluster.
 	InstanceSize *string `json:"instanceSize,omitempty"`
 	// Number of nodes of the given type for MongoDB Cloud to deploy to the region.
 	NodeCount *int `json:"nodeCount,omitempty"`
-	// The true tenant instance size. This is present to support backwards compatibility for deprecated provider types and/or instance sizes. Possible values are `FLEX`, `M2`, `M5`, and `M0`.
+	// The true tenant instance size. This is present to support backwards compatibility for deprecated provider types and/or instance sizes.
 	// Read only field.
 	EffectiveInstanceSize *string `json:"effectiveInstanceSize,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

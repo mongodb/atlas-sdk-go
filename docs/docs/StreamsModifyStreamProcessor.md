@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Name** | Pointer to **string** | New name for the stream processor. | [optional] 
 **Options** | Pointer to [**StreamsModifyStreamProcessorOptions**](StreamsModifyStreamProcessorOptions.md) |  | [optional] 
 **Pipeline** | Pointer to [**[]any**](any.md) | New pipeline for the stream processor. | [optional] 
-**Tier** | Pointer to **string** | Baseline processing tier requested by the user. Possible values are &#x60;SP50&#x60;, &#x60;SP30&#x60;, &#x60;SP10&#x60;, &#x60;SP5&#x60;, and &#x60;SP2&#x60;. | [optional] 
+**Tier** | Pointer to **string** | Baseline processing tier requested by the user. | [optional] 
 
 ## Methods
 

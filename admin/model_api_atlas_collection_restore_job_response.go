@@ -29,7 +29,7 @@ type ApiAtlasCollectionRestoreJobResponse struct {
 	// Read only field.
 	Id          *string                                  `json:"id,omitempty"`
 	IndexStatus *ApiAtlasCollectionRestoreJobIndexStatus `json:"indexStatus,omitempty"`
-	// Strategy for restoring indexes (all, none, or all except TTL). Possible values are `ALL`, `NONE`, and `ALL_EXCEPT_TTL`.
+	// Strategy for restoring indexes (all, none, or all except TTL).
 	IndexStrategy *string `json:"indexStrategy,omitempty"`
 	// Oplog increment for point-in-time restore.
 	OplogInc *int `json:"oplogInc,omitempty"`
@@ -42,7 +42,7 @@ type ApiAtlasCollectionRestoreJobResponse struct {
 	RestoredDocuments *int64 `json:"restoredDocuments,omitempty"`
 	// Unique 24-hexadecimal digit string that identifies the snapshot being restored.
 	SnapshotId *string `json:"snapshotId,omitempty"`
-	// Current state of the collection restore job. A `SUCCESSFUL` job can include individual `UNSUPPORTED` collection restores. Use the restore job collections endpoint to get per-collection detailed states. Possible values are `INITIALIZING`, `IN_PROGRESS`, `FINALIZING`, `SUCCESSFUL`, `CANCELED`, and `FAILED`.
+	// Current state of the collection restore job. A `SUCCESSFUL` job can include individual `UNSUPPORTED` collection restores. Use the restore job collections endpoint to get per-collection detailed states.
 	// Read only field.
 	State *string `json:"state,omitempty"`
 	// Human-readable label that identifies the target cluster.
@@ -52,7 +52,7 @@ type ApiAtlasCollectionRestoreJobResponse struct {
 	// Total number of documents across all supported collections in the restore job. This value may initially reflect an estimate based on collection metadata and can change as accurate document counts become available during the restore.
 	// Read only field.
 	TotalDocuments *int64 `json:"totalDocuments,omitempty"`
-	// Strategy for writing data on the target (create as new or overwrite existing). With `OVERWRITE_EXISTING`, any writes to the affected databases or collections during the restore will be lost when the existing namespaces are dropped and replaced. To avoid data loss, stop writes to the affected namespaces before starting the restore. Possible values are `CREATE_NEW` and `OVERWRITE_EXISTING`.
+	// Strategy for writing data on the target (create as new or overwrite existing). With `OVERWRITE_EXISTING`, any writes to the affected databases or collections during the restore will be lost when the existing namespaces are dropped and replaced. To avoid data loss, stop writes to the affected namespaces before starting the restore.
 	WriteStrategy *string `json:"writeStrategy,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

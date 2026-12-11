@@ -15,7 +15,7 @@ type EventViewForNdsGroup struct {
 	// Read only field.
 	Created           *time.Time `json:"created,omitempty"`
 	DelegatePrincipal *Principal `json:"delegatePrincipal,omitempty"`
-	// Unique identifier of event type. Possible values are `RESOURCE_POLICY_VIOLATED`.
+	// Unique identifier of event type.
 	EventTypeName *string `json:"eventTypeName,omitempty"`
 	// Unique 24-hexadecimal digit string that identifies the project in which the event occurred. The `eventId` identifies the specific event.
 	// Read only field.

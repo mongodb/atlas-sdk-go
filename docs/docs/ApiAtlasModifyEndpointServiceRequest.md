@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CloudProvider** | **string** | Human-readable label that identifies the cloud service provider for the private endpoint service which you want to update. Possible values are &#x60;AWS&#x60;. | 
+**CloudProvider** | **string** | Human-readable label that identifies the cloud service provider for the private endpoint service which you want to update. | 
 **SupportedRemoteRegions** | Pointer to **[]string** | List of regions that the endpoint service supports. Native cross region support is implemented for AWS only. | [optional] 
 
 ## Methods

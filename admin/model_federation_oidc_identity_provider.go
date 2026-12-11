@@ -12,7 +12,7 @@ type FederationOidcIdentityProvider struct {
 	AssociatedOrgs *[]ConnectedOrgConfig `json:"associatedOrgs,omitempty"`
 	// Identifier of the intended recipient of the token.
 	Audience *string `json:"audience,omitempty"`
-	// Indicates whether authorization is granted based on group membership or user ID. Possible values are `GROUP` and `USER`.
+	// Indicates whether authorization is granted based on group membership or user ID.
 	AuthorizationType *string `json:"authorizationType,omitempty"`
 	// Date that the identity provider was created on. This parameter expresses its value in the ISO 8601 timestamp format in UTC.
 	// Read only field.
@@ -26,13 +26,13 @@ type FederationOidcIdentityProvider struct {
 	// Unique 24-hexadecimal digit string that identifies the identity provider.
 	// Read only field.
 	Id string `json:"id"`
-	// String enum that indicates the type of the identity provider. Default is WORKFORCE. Possible values are `WORKFORCE` and `WORKLOAD`.
+	// String enum that indicates the type of the identity provider. Default is WORKFORCE.
 	IdpType *string `json:"idpType,omitempty"`
 	// Unique string that identifies the issuer of the SAML Assertion or OIDC metadata/discovery document URL.
 	IssuerUri *string `json:"issuerUri,omitempty"`
 	// Legacy 20-hexadecimal digit string that identifies the identity provider.
 	OktaIdpId string `json:"oktaIdpId"`
-	// String enum that indicates the protocol of the identity provider. Either SAML or OIDC. Possible values are `SAML` and `OIDC`.
+	// String enum that indicates the protocol of the identity provider. Either SAML or OIDC.
 	Protocol *string `json:"protocol,omitempty"`
 	// Date that the identity provider was last updated on. This parameter expresses its value in the ISO 8601 timestamp format in UTC.
 	// Read only field.

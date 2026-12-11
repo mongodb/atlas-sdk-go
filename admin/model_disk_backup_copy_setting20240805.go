@@ -4,7 +4,7 @@ package admin
 
 // DiskBackupCopySetting20240805 Copy setting item in the desired backup policy.
 type DiskBackupCopySetting20240805 struct {
-	// Human-readable label that identifies the cloud provider that stores the snapshot copy. Possible values are `AWS`, `AZURE`, and `GCP`.
+	// Human-readable label that identifies the cloud provider that stores the snapshot copy.
 	CloudProvider *string `json:"cloudProvider,omitempty"`
 	// List that contains a document for each copy policy item. Allowed only when `copyPolicyItemsEnabled` is true. Responses omit this field when `copyPolicyItemsEnabled` is false or omitted.
 	CopyPolicyItems *[]DiskBackupCopyPolicyItem `json:"copyPolicyItems,omitempty"`

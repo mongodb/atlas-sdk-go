@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ClientAuthMethod** | **string** | How the client authenticates to the token endpoint. &#x60;CLIENT_SECRET&#x60; sends a shared secret. &#x60;PRIVATE_KEY_JWT&#x60; signs a client assertion with an Atlas-generated, Atlas-managed key. Register the returned JWKS URL with your identity provider. Possible values are &#x60;CLIENT_SECRET&#x60; and &#x60;PRIVATE_KEY_JWT&#x60;. | 
+**ClientAuthMethod** | **string** | How the client authenticates to the token endpoint. &#x60;CLIENT_SECRET&#x60; sends a shared secret. &#x60;PRIVATE_KEY_JWT&#x60; signs a client assertion with an Atlas-generated, Atlas-managed key. Register the returned JWKS URL with your identity provider. | 
 **ClientId** | **string** | OAuth 2.0 client identifier registered with the token endpoint. | 
 **ClientSecret** | Pointer to **string** | Shared client secret. Required when &#x60;clientAuthMethod&#x60; is &#x60;CLIENT_SECRET&#x60;, and rejected for &#x60;PRIVATE_KEY_JWT&#x60;. Encrypted at rest and never returned. | [optional] 
 **Scopes** | Pointer to **[]string** | Optional OAuth 2.0 scopes requested on the token, sent as a space delimited &#x60;scope&#x60; parameter. Applies to both client authentication methods. | [optional] 

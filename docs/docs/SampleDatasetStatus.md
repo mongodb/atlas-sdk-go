@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **CompleteDate** | Pointer to **time.Time** | Date and time when the sample dataset load job completed. MongoDB Cloud represents this timestamp in ISO 8601 format in UTC. | [optional] [readonly] 
 **CreateDate** | Pointer to **time.Time** | Date and time when you started the sample dataset load job. MongoDB Cloud represents this timestamp in ISO 8601 format in UTC. | [optional] [readonly] 
 **ErrorMessage** | Pointer to **string** | Details of the error returned when MongoDB Cloud loads the sample dataset. This endpoint returns null if state has a value other than FAILED. | [optional] [readonly] 
-**State** | Pointer to **string** | Status of the sample dataset load job. Possible values are &#x60;WORKING&#x60;, &#x60;FAILED&#x60;, and &#x60;COMPLETED&#x60;. | [optional] [readonly] 
+**State** | Pointer to **string** | Status of the sample dataset load job. | [optional] [readonly] 
 
 ## Methods
 

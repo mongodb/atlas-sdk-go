@@ -4,16 +4,16 @@ package admin
 
 // MetricIntegrationResponse Response schema for metric integration operations.
 type MetricIntegrationResponse struct {
-	// The temporality to send to the metric integration. Possible values are `DELTA` and `CUMULATIVE`.
+	// The temporality to send to the metric integration.
 	AggregationTemporality string `json:"aggregationTemporality"`
-	// Authentication method the integration uses when exporting metrics to the endpoint. Possible values are `HEADER` and `OAUTH2`.
+	// Authentication method the integration uses when exporting metrics to the endpoint.
 	AuthType string `json:"authType"`
 	// OpenTelemetry collector endpoint URL.
 	Endpoint string `json:"endpoint"`
 	// HTTP headers for authentication and configuration. Values are redacted and never returned in plaintext.
 	// Read only field.
 	HeadersRedacted *[]RedactedHeader `json:"headersRedacted,omitempty"`
-	// Type of metric integration. Identifies which protocol will be used for the integration. Possible values are `OTEL`.
+	// Type of metric integration. Identifies which protocol will be used for the integration.
 	IntegrationType string `json:"integrationType"`
 	// Unique identifier of the metric integration configuration.
 	// Read only field.
@@ -21,7 +21,7 @@ type MetricIntegrationResponse struct {
 	// Array of metric categories to export. Determines which types of metrics are sent to the integration.
 	MetricSelection []string             `json:"metricSelection"`
 	Oauth           *OAuthConfigResponse `json:"oauth,omitempty"`
-	// The provider type for the metric integration. Identifies the third-party service provider. Possible values are `CUSTOM`, `DATADOG`, `DYNATRACE`, and `NEW_RELIC`.
+	// The provider type for the metric integration. Identifies the third-party service provider.
 	ProviderType string `json:"providerType"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

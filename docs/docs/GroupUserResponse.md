@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** | Unique 24-hexadecimal digit string that identifies the MongoDB Cloud user. | [readonly] 
-**OrgMembershipStatus** | **string** | String enum that indicates the user&#39;s organization membership status: ACTIVE (member), PENDING (invited), &#x60;INVITATION_EXPIRED&#x60; (invitation expired), or &#x60;INVITATION_REJECTED&#x60; (invitation declined). Possible values are &#x60;PENDING&#x60;, &#x60;ACTIVE&#x60;, &#x60;INVITATION_EXPIRED&#x60;, and &#x60;INVITATION_REJECTED&#x60;. | [readonly] 
+**OrgMembershipStatus** | **string** | String enum that indicates the user&#39;s organization membership status: ACTIVE (member), PENDING (invited), &#x60;INVITATION_EXPIRED&#x60; (invitation expired), or &#x60;INVITATION_REJECTED&#x60; (invitation declined). | [readonly] 
 **Roles** | **[]string** | One or more project-level roles assigned to the MongoDB Cloud user. | [readonly] 
 **Username** | **string** | Email address that represents the username of the MongoDB Cloud user. | [readonly] 
 **InvitationCreatedAt** | Pointer to **time.Time** | Date and time when MongoDB Cloud sent the invitation. MongoDB Cloud represents this timestamp in ISO 8601 format in UTC. This field is absent for active users. | [optional] [readonly] 

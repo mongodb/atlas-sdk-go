@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Namespace** | Pointer to **string** | Human-readable label that identifies the namespace on the specified host. The resource expresses this parameter value as &#x60;&lt;database&gt;.&lt;collection&gt;&#x60;. | [optional] [readonly] 
-**Type** | Pointer to **string** | Human-readable label that identifies the type of namespace. Possible values are &#x60;collection&#x60;. | [optional] [readonly] [default to "collection"]
+**Type** | Pointer to **string** | Human-readable label that identifies the type of namespace. | [optional] [readonly] [default to "collection"]
 
 ## Methods
 

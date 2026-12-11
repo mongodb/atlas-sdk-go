@@ -4,7 +4,7 @@ package admin
 
 // DiskBackupShardedClusterSnapshotMember struct for DiskBackupShardedClusterSnapshotMember
 type DiskBackupShardedClusterSnapshotMember struct {
-	// Human-readable label that identifies the cloud provider. Possible values are `AWS`, `AZURE`, and `GCP`.
+	// Human-readable label that identifies the cloud provider.
 	// Read only field.
 	CloudProvider string `json:"cloudProvider"`
 	// Unique 24-hexadecimal digit string that identifies the snapshot.

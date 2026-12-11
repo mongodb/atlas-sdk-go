@@ -4,7 +4,7 @@ package admin
 
 // SearchSynonymMappingDefinition Synonyms used for this full text index.
 type SearchSynonymMappingDefinition struct {
-	// Specific pre-defined method chosen to apply to the synonyms to be searched. Possible values are `lucene.standard`, `lucene.simple`, `lucene.whitespace`, `lucene.keyword`, `lucene.arabic`, `lucene.armenian`, `lucene.basque`, `lucene.bengali`, `lucene.brazilian`, `lucene.bulgarian`, `lucene.catalan`, `lucene.chinese`, `lucene.cjk`, `lucene.czech`, `lucene.danish`, `lucene.dutch`, `lucene.english`, `lucene.finnish`, `lucene.french`, `lucene.galician`, `lucene.german`, `lucene.greek`, `lucene.hindi`, `lucene.hungarian`, `lucene.indonesian`, `lucene.irish`, `lucene.italian`, `lucene.japanese`, `lucene.korean`, `lucene.kuromoji`, `lucene.latvian`, `lucene.lithuanian`, `lucene.morfologik`, `lucene.nori`, `lucene.norwegian`, `lucene.persian`, `lucene.portuguese`, `lucene.romanian`, `lucene.russian`, `lucene.smartcn`, `lucene.sorani`, `lucene.spanish`, `lucene.swedish`, `lucene.thai`, `lucene.turkish`, and `lucene.ukrainian`.
+	// Specific pre-defined method chosen to apply to the synonyms to be searched.
 	Analyzer string `json:"analyzer"`
 	// Label that identifies the synonym definition. Each `synonym.name` must be unique within the same index definition.
 	Name   string        `json:"name"`

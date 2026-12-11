@@ -17,7 +17,7 @@ type DiskBackupSnapshot struct {
 	// Date and time when MongoDB Cloud deletes the snapshot. This parameter expresses its value in the ISO 8601 timestamp format in UTC.
 	// Read only field.
 	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
-	// Human-readable label that identifies how often this snapshot triggers. Possible values are `hourly`, `daily`, `weekly`, `monthly`, and `yearly`.
+	// Human-readable label that identifies how often this snapshot triggers.
 	// Read only field.
 	FrequencyType *string `json:"frequencyType,omitempty"`
 	// Unique 24-hexadecimal digit string that identifies the snapshot.
@@ -35,19 +35,19 @@ type DiskBackupSnapshot struct {
 	// List that contains unique identifiers for the policy items.
 	// Read only field.
 	PolicyItems *[]string `json:"policyItems,omitempty"`
-	// Human-readable label that identifies when this snapshot triggers. Possible values are `onDemand`, `scheduled`, and `fallback`.
+	// Human-readable label that identifies when this snapshot triggers.
 	// Read only field.
 	SnapshotType *string `json:"snapshotType,omitempty"`
-	// Human-readable label that indicates the stage of the backup process for this snapshot. Possible values are `queued`, `inProgress`, `completed`, and `failed`.
+	// Human-readable label that indicates the stage of the backup process for this snapshot.
 	// Read only field.
 	Status *string `json:"status,omitempty"`
 	// Number of bytes taken to store the backup at time of snapshot.
 	// Read only field.
 	StorageSizeBytes *int64 `json:"storageSizeBytes,omitempty"`
-	// Human-readable label that categorizes the cluster as a replica set or sharded cluster. Possible values are `replicaSet` and `shardedCluster`.
+	// Human-readable label that categorizes the cluster as a replica set or sharded cluster.
 	// Read only field.
 	Type *string `json:"type,omitempty"`
-	// Human-readable label that identifies the cloud provider. Possible values are `AWS`, `AZURE`, and `GCP`.
+	// Human-readable label that identifies the cloud provider.
 	// Read only field.
 	CloudProvider *string `json:"cloudProvider,omitempty"`
 	// List that identifies the regions to which MongoDB Cloud copies the snapshot.
@@ -56,7 +56,7 @@ type DiskBackupSnapshot struct {
 	// Human-readable label that identifies the replica set from which MongoDB Cloud took this snapshot. The resource returns this parameter when `\"type\": \"replicaSet\"`.
 	// Read only field.
 	ReplicaSetName *string `json:"replicaSetName,omitempty"`
-	// Describes a sharded cluster's config server type. Possible values are `EMBEDDED` and `DEDICATED`.
+	// Describes a sharded cluster's config server type.
 	// Read only field.
 	ConfigServerType *string `json:"configServerType,omitempty"`
 	// List that includes the snapshots and the cloud provider that stores the snapshots. The resource returns this parameter when `\"type\" : \"SHARDED_CLUSTER\"`.

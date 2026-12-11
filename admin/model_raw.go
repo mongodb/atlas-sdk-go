@@ -31,7 +31,7 @@ type Raw struct {
 	OrgId *string `json:"orgId,omitempty"`
 	// Human-readable label that identifies the organization that contains the project.
 	OrgName *string `json:"orgName,omitempty"`
-	// Severity of the event. Possible values are `INFO`, `WARNING`, `ERROR`, and `CRITICAL`.
+	// Severity of the event.
 	Severity *string `json:"severity,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

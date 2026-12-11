@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**OrgRole** | **string** | Organization-level role. Possible values are &#x60;ORG_OWNER&#x60;, &#x60;ORG_GROUP_CREATOR&#x60;, &#x60;ORG_BILLING_ADMIN&#x60;, &#x60;ORG_BILLING_READ_ONLY&#x60;, &#x60;ORG_STREAM_PROCESSING_ADMIN&#x60;, &#x60;ORG_READ_ONLY&#x60;, and &#x60;ORG_MEMBER&#x60;. | 
+**OrgRole** | **string** | Organization-level role. | 
 
 ## Methods
 

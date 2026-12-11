@@ -4,11 +4,11 @@ package admin
 
 // MdbAvailableVersion struct for MdbAvailableVersion
 type MdbAvailableVersion struct {
-	// Cloud service provider on which MongoDB Cloud provisions the hosts. Set dedicated clusters to `AWS`, `GCP`, `AZURE` or `TENANT`. Possible values are `AWS`, `AZURE`, `GCP`, and `TENANT`.
+	// Cloud service provider on which MongoDB Cloud provisions the hosts. Set dedicated clusters to `AWS`, `GCP`, `AZURE` or `TENANT`.
 	CloudProvider *string `json:"cloudProvider,omitempty"`
-	// Whether the version is the current default for the Instance Size and Cloud Provider. Possible values are `DEFAULT` and `NOT_DEFAULT`.
+	// Whether the version is the current default for the Instance Size and Cloud Provider.
 	DefaultStatus *string `json:"defaultStatus,omitempty"`
-	// Instance size boundary to which your cluster can automatically scale. Possible values are `M10`, `M20`, `M30`, `M40`, `M50`, `M60`, `M80`, `M100`, `M140`, `M200`, `M300`, `R40`, `R50`, `R60`, `R80`, `R200`, `R300`, `R400`, `R700`, `M40_NVME`, `M50_NVME`, `M60_NVME`, `M80_NVME`, `M200_NVME`, `M400_NVME`, `M30_GEN_2`, `M40_GEN_2`, `M50_GEN_2`, `M60_GEN_2`, `M80_GEN_2`, `M140_GEN_2`, `M200_GEN_2`, `M300_GEN_2`, `M700_GEN_2`, `R40_GEN_2`, `R50_GEN_2`, `R60_GEN_2`, `R80_GEN_2`, `R200_GEN_2`, `R300_GEN_2`, `R400_GEN_2`, `R700_GEN_2`, `M40_NVME_GEN_2`, `M50_NVME_GEN_2`, `M60_NVME_GEN_2`, `M80_NVME_GEN_2`, `M200_NVME_GEN_2`, `M400_NVME_GEN_2`, `M90`, `M300_NVME`, `M600_NVME`, `M250`, `M400`, and `R600`.
+	// Instance size boundary to which your cluster can automatically scale.
 	// Read only field.
 	InstanceSize *string `json:"instanceSize,omitempty"`
 	// List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.

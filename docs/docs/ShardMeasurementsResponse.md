@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ClusterName** | **string** | Human-readable label that identifies the cluster. | [readonly] 
 **End** | **time.Time** | Date and time at which the window ends. This parameter expresses its value in the ISO 8601 timestamp format in UTC. | [readonly] 
-**Granularity** | **string** | Interval between consecutive data points, in ISO 8601 duration format. Either the requested &#x60;granularity&#x60; or, when none was requested, the resolution MongoDB Cloud chose for the width of the window. Possible values are &#x60;PT30S&#x60;, &#x60;PT1M&#x60;, &#x60;PT3M&#x60;, &#x60;PT15M&#x60;, &#x60;PT1H&#x60;, and &#x60;PT3H&#x60;. | [readonly] 
+**Granularity** | **string** | Interval between consecutive data points, in ISO 8601 duration format. Either the requested &#x60;granularity&#x60; or, when none was requested, the resolution MongoDB Cloud chose for the width of the window. | [readonly] 
 **GroupId** | **string** | Unique 24-hexadecimal digit string that identifies the project. | [readonly] 
 **Measurements** | [**[]ShardMeasurementSeries**](ShardMeasurementSeries.md) | One time series per requested measurement, in the order of the measurement names. A measurement MongoDB Cloud has no readings for is still listed, with &#x60;null&#x60; data point values. | [readonly] 
 **ReplicaSetName** | **string** | Human-readable label that identifies the shard, as the replica set name of its members. | [readonly] 

@@ -6,7 +6,7 @@ package admin
 type UserScope struct {
 	// Human-readable label that identifies the cluster or MongoDB Atlas Data Lake that this database user can access.
 	Name string `json:"name"`
-	// Category of resource that this database user can access. Possible values are `CLUSTER`, `DATA_LAKE`, and `STREAM`.
+	// Category of resource that this database user can access.
 	Type string `json:"type"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

@@ -13,7 +13,7 @@ type RestoreJobFileHash struct {
 	// List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.
 	// Read only field.
 	Links *[]Link `json:"links,omitempty"`
-	// Human-readable label that identifies the hashing algorithm used to compute the hash value. Possible values are `SHA1`.
+	// Human-readable label that identifies the hashing algorithm used to compute the hash value.
 	// Read only field.
 	TypeName *string `json:"typeName,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

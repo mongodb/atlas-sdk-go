@@ -4,18 +4,18 @@ package admin
 
 // ServerlessProviderSettings Group of cloud provider settings that configure the provisioned MongoDB serverless instance.
 type ServerlessProviderSettings struct {
-	// Cloud service provider on which MongoDB Cloud provisioned the serverless instance. Possible values are `AWS`, `AZURE`, and `GCP`.
+	// Cloud service provider on which MongoDB Cloud provisioned the serverless instance.
 	BackingProviderName string `json:"backingProviderName"`
 	// Storage capacity of instance data volumes expressed in gigabytes. This value is not configurable for Serverless or effectively Flex clusters.
 	// Read only field.
 	EffectiveDiskSizeGBLimit *int `json:"effectiveDiskSizeGBLimit,omitempty"`
-	// Instance size boundary to which your cluster can automatically scale. Possible values are `M10`, `M20`, `M30`, `M40`, `M50`, `M60`, `M80`, `M100`, `M140`, `M200`, `M300`, `R40`, `R50`, `R60`, `R80`, `R200`, `R300`, `R400`, `R700`, `M40_NVME`, `M50_NVME`, `M60_NVME`, `M80_NVME`, `M200_NVME`, `M400_NVME`, `M30_GEN_2`, `M40_GEN_2`, `M50_GEN_2`, `M60_GEN_2`, `M80_GEN_2`, `M140_GEN_2`, `M200_GEN_2`, `M300_GEN_2`, `M700_GEN_2`, `R40_GEN_2`, `R50_GEN_2`, `R60_GEN_2`, `R80_GEN_2`, `R200_GEN_2`, `R300_GEN_2`, `R400_GEN_2`, `R700_GEN_2`, `M40_NVME_GEN_2`, `M50_NVME_GEN_2`, `M60_NVME_GEN_2`, `M80_NVME_GEN_2`, `M200_NVME_GEN_2`, `M400_NVME_GEN_2`, `M90`, `M300_NVME`, `M600_NVME`, `M250`, `M400`, and `R600`.
+	// Instance size boundary to which your cluster can automatically scale.
 	// Read only field.
 	EffectiveInstanceSizeName *string `json:"effectiveInstanceSizeName,omitempty"`
 	// Cloud service provider on which MongoDB Cloud effectively provisioned the serverless instance.
 	// Read only field.
 	EffectiveProviderName *string `json:"effectiveProviderName,omitempty"`
-	// Human-readable label that identifies the cloud service provider. Possible values are `SERVERLESS`.
+	// Human-readable label that identifies the cloud service provider.
 	ProviderName *string `json:"providerName,omitempty"`
 	// Human-readable label that identifies the geographic location of your MongoDB serverless instance. The region you choose can affect network latency for clients accessing your databases. For a complete list of region names, see [AWS](https://docs.atlas.mongodb.com/reference/amazon-aws/#std-label-amazon-aws), [GCP](https://docs.atlas.mongodb.com/reference/google-gcp/), and [Azure](https://docs.atlas.mongodb.com/reference/microsoft-azure/).
 	RegionName string `json:"regionName"`

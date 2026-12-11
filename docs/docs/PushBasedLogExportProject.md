@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **IamRoleId** | Pointer to **string** | ID of the AWS IAM role that will be used to write to the S3 bucket. | [optional] 
 **Links** | Pointer to [**[]Link**](Link.md) | List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships. | [optional] [readonly] 
 **PrefixPath** | Pointer to **string** | S3 directory in which vector will write to in order to store the logs. An empty string denotes the root directory. | [optional] 
-**State** | Pointer to **string** | Describes whether or not the feature is enabled and what status it is in. Possible values are &#x60;UNCONFIGURED&#x60;, &#x60;INITIATING&#x60;, &#x60;BUCKET_VERIFIED&#x60;, &#x60;BUCKET_VERIFICATION_FAILED&#x60;, &#x60;ASSUME_ROLE_FAILED&#x60;, and &#x60;ACTIVE&#x60;. | [optional] [readonly] 
+**State** | Pointer to **string** | Describes whether or not the feature is enabled and what status it is in. | [optional] [readonly] 
 
 ## Methods
 

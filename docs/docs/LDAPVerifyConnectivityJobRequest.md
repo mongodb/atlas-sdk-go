@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Links** | Pointer to [**[]Link**](Link.md) | List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships. | [optional] [readonly] 
 **Request** | Pointer to [**LDAPVerifyConnectivityJobRequestParams**](LDAPVerifyConnectivityJobRequestParams.md) |  | [optional] 
 **RequestId** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies this request to verify an Lightweight Directory Access Protocol (LDAP) configuration. | [optional] [readonly] 
-**Status** | Pointer to **string** | Human-readable string that indicates the status of the Lightweight Directory Access Protocol (LDAP) over Transport Layer Security (TLS) configuration. Possible values are &#x60;FAIL&#x60;, &#x60;PENDING&#x60;, and &#x60;SUCCESS&#x60;. | [optional] [readonly] 
+**Status** | Pointer to **string** | Human-readable string that indicates the status of the Lightweight Directory Access Protocol (LDAP) over Transport Layer Security (TLS) configuration. | [optional] [readonly] 
 **Validations** | Pointer to [**[]LDAPVerifyConnectivityJobRequestValidation**](LDAPVerifyConnectivityJobRequestValidation.md) | List that contains the validation messages related to the verification of the provided Lightweight Directory Access Protocol (LDAP) over Transport Layer Security (TLS) configuration details. The list contains a document for each test that MongoDB Cloud runs. MongoDB Cloud stops running tests after the first failure. | [optional] [readonly] 
 
 ## Methods

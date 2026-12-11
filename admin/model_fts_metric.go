@@ -4,10 +4,10 @@ package admin
 
 // FTSMetric Measurement of one Atlas Search status when MongoDB Atlas received this request.
 type FTSMetric struct {
-	// Human-readable label that identifies this Atlas Search hardware, status, or index measurement. Possible values are `INDEX_SIZE_ON_DISK`, `NUMBER_OF_DELETES`, `NUMBER_OF_ERROR_QUERIES`, `NUMBER_OF_GETMORE_COMMANDS`, `NUMBER_OF_INDEX_FIELDS`, `NUMBER_OF_INSERTS`, `NUMBER_OF_SUCCESS_QUERIES`, `NUMBER_OF_UPDATES`, `REPLICATION_LAG`, `TOTAL_NUMBER_OF_QUERIES`, `FTS_DISK_USAGE`, `FTS_PROCESS_CPU_KERNEL`, `FTS_PROCESS_CPU_USER`, `FTS_PROCESS_NORMALIZED_CPU_KERNEL`, `FTS_PROCESS_NORMALIZED_CPU_USER`, `FTS_PROCESS_RESIDENT_MEMORY`, `FTS_PROCESS_SHARED_MEMORY`, `FTS_PROCESS_VIRTUAL_MEMORY`, `JVM_CURRENT_MEMORY`, `JVM_MAX_MEMORY`, and `PAGE_FAULTS`.
+	// Human-readable label that identifies this Atlas Search hardware, status, or index measurement.
 	// Read only field.
 	MetricName string `json:"metricName"`
-	// Unit of measurement that applies to this Atlas Search metric. Possible values are `BYTES`, `BYTES_PER_SECOND`, `GIGABYTES`, `GIGABYTES_PER_HOUR`, `KILOBYTES`, `MEGABYTES`, `MEGABYTES_PER_SECOND`, `MILLISECONDS`, `MILLISECONDS_LOGSCALE`, `PERCENT`, `SCALAR`, `SCALAR_PER_SECOND`, and `SECONDS`.
+	// Unit of measurement that applies to this Atlas Search metric.
 	// Read only field.
 	Units string `json:"units"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

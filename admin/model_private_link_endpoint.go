@@ -4,7 +4,7 @@ package admin
 
 // PrivateLinkEndpoint struct for PrivateLinkEndpoint
 type PrivateLinkEndpoint struct {
-	// Cloud service provider that serves the requested endpoint. Possible values are `AWS`, `AZURE`, and `GCP`.
+	// Cloud service provider that serves the requested endpoint.
 	// Read only field.
 	CloudProvider string `json:"cloudProvider"`
 	// Flag that indicates whether MongoDB Cloud received a request to remove the specified private endpoint from the private endpoint service.
@@ -16,7 +16,7 @@ type PrivateLinkEndpoint struct {
 	// Region name of the private endpoint.
 	// Read only field.
 	RegionName *string `json:"regionName,omitempty"`
-	// State of the Amazon Web Service PrivateLink connection when MongoDB Cloud received this request. Possible values are `PENDING_ACCEPTANCE`, `PENDING`, `AVAILABLE`, `REJECTED`, and `DELETING`.
+	// State of the Amazon Web Service PrivateLink connection when MongoDB Cloud received this request.
 	// Read only field.
 	ConnectionStatus *string `json:"connectionStatus,omitempty"`
 	// Unique 24-hexadecimal digit string that identifies the interface endpoint.
@@ -30,7 +30,7 @@ type PrivateLinkEndpoint struct {
 	// Unique string that identifies the Azure private endpoint's network interface that someone added to this private endpoint service.
 	// Read only field.
 	PrivateEndpointResourceId *string `json:"privateEndpointResourceId,omitempty"`
-	// State of the Google Cloud network endpoint group when MongoDB Cloud received this request. Possible values are `INITIATING`, `VERIFIED`, `AVAILABLE`, `FAILED`, `DELETING`, and `DELETED`.
+	// State of the Google Cloud network endpoint group when MongoDB Cloud received this request.
 	// Read only field.
 	Status *string `json:"status,omitempty"`
 	// Human-readable label that identifies a set of endpoints. If this private endpoint belongs to a port-mapped endpoint service, this field is the private endpoint name.

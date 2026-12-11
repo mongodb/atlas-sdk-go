@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **FailedCollectionCount** | Pointer to **int** | Number of collections that failed to build indexes. | [optional] 
-**State** | Pointer to **string** | Index build state indicating the status of index creation during or after a restore operation. Possible values are &#x60;NOT_STARTED&#x60;, &#x60;IN_PROGRESS&#x60;, &#x60;SUCCESSFUL&#x60;, &#x60;FAILED&#x60;, and &#x60;NOT_RESTORED&#x60;. | [optional] 
+**State** | Pointer to **string** | Index build state indicating the status of index creation during or after a restore operation. | [optional] 
 
 ## Methods
 

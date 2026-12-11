@@ -10,7 +10,7 @@ type ServerlessConnectionStringsPrivateEndpointList struct {
 	// Private endpoint-aware connection string that uses the `mongodb+srv://` protocol to connect to MongoDB Cloud through a private endpoint. The `mongodb+srv` protocol tells the driver to look up the seed list of hosts in the Domain Name System (DNS).
 	// Read only field.
 	SrvConnectionString *string `json:"srvConnectionString,omitempty"`
-	// MongoDB process type to which your application connects. Possible values are `MONGOS`.
+	// MongoDB process type to which your application connects.
 	// Read only field.
 	Type *string `json:"type,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

@@ -34,7 +34,7 @@ type DiskBackupExportJob struct {
 	Prefix *string `json:"prefix,omitempty"`
 	// Unique 24-hexadecimal character string that identifies the snapshot.
 	SnapshotId *string `json:"snapshotId,omitempty"`
-	// State of the Export Job. Possible values are `Cancelled`, `Failed`, `InProgress`, `Queued`, and `Successful`.
+	// State of the Export Job.
 	// Read only field.
 	State       *string      `json:"state,omitempty"`
 	StateReason *StateReason `json:"stateReason,omitempty"`

@@ -4,7 +4,7 @@ package admin
 
 // OAuthConfigRequest OAuth 2.0 client credentials configuration. Required when `authType` is `OAUTH2`. Secrets are never returned.
 type OAuthConfigRequest struct {
-	// How the client authenticates to the token endpoint. `CLIENT_SECRET` sends a shared secret. `PRIVATE_KEY_JWT` signs a client assertion with an Atlas-generated, Atlas-managed key. Register the returned JWKS URL with your identity provider. Possible values are `CLIENT_SECRET` and `PRIVATE_KEY_JWT`.
+	// How the client authenticates to the token endpoint. `CLIENT_SECRET` sends a shared secret. `PRIVATE_KEY_JWT` signs a client assertion with an Atlas-generated, Atlas-managed key. Register the returned JWKS URL with your identity provider.
 	ClientAuthMethod string `json:"clientAuthMethod"`
 	// OAuth 2.0 client identifier registered with the token endpoint.
 	ClientId string `json:"clientId"`

@@ -4,17 +4,17 @@ package admin
 
 // Collation One or more settings that specify language-specific rules to compare strings within this index.
 type Collation struct {
-	// Method to handle whitespace and punctuation as base characters for purposes of comparison. `\"non-ignorable\"` will evaluate Whitespace and Punctuation as Base Characters. `\"shifted\"` will not, MongoDB Cloud distinguishes these characters when `\"strength\" > 3`. Possible values are `non-ignorable` and `shifted`.
+	// Method to handle whitespace and punctuation as base characters for purposes of comparison. `\"non-ignorable\"` will evaluate Whitespace and Punctuation as Base Characters. `\"shifted\"` will not, MongoDB Cloud distinguishes these characters when `\"strength\" > 3`.
 	Alternate *string `json:"alternate,omitempty"`
 	// Flag that indicates whether strings with diacritics sort from back of the string. Some French dictionary orders strings in this way. `true` will compare from back to front. `false` will compare from front to back.
 	Backwards *bool `json:"backwards,omitempty"`
-	// Method to handle sort order of case differences during tertiary level comparisons. `\"upper\"` sorts Uppercase before lowercase. `\"lower\"` sorts Lowercase before uppercase. `\"off\"` is similar to \"lower\" with slight differences. Possible values are `lower`, `off`, and `upper`.
+	// Method to handle sort order of case differences during tertiary level comparisons. `\"upper\"` sorts Uppercase before lowercase. `\"lower\"` sorts Lowercase before uppercase. `\"off\"` is similar to \"lower\" with slight differences.
 	CaseFirst *string `json:"caseFirst,omitempty"`
 	// Flag that indicates whether to include case comparison when `\"strength\" : 1` or `\"strength\" : 2`. - `true` - Include casing in comparison   - Strength Level: 1 - Base characters and case.   - Strength Level: 2 - Base characters, diacritics (and possible other secondary differences),   and case. - `false` - Case is NOT included in comparison.
 	CaseLevel *bool `json:"caseLevel,omitempty"`
-	// International Components for Unicode (ICU) code that represents a localized language. To specify simple binary comparison, set `\"locale\" : \"simple\"`. Possible values are `af`, `sq`, `am`, `ar`, `hy`, `as`, `az`, `bn`, `be`, `bs`, `bs_Cyrl`, `bg`, `my`, `ca`, `chr`, `zh`, `zh_Hant`, `hr`, `cs`, `da`, `nl`, `dz`, `en`, `en_US`, `en_US_POSIX`, `eo`, `et`, `ee`, `fo`, `fil`, `fi_FI`, `fr`, `fr_CA`, `gl`, `ka`, `de`, `de_AT`, `el`, `gu`, `ha`, `haw`, `he`, `hi`, `hu`, `is`, `ig`, `smn`, `id`, `ga`, `it`, `ja`, `kl`, `kn`, `kk`, `km`, `kok`, `ko`, `ky`, `lk`, `lo`, `lv`, `li`, `lt`, `dsb`, `lb`, `mk`, `ms`, `ml`, `mt`, `mr`, `mn`, `ne`, `se`, `nb`, `nn`, `or`, `om`, `ps`, `fa`, `fa_AF`, `pl`, `pt`, `pa`, `ro`, `ru`, `sr`, `sr_Latn`, `si`, `sk`, `sl`, `es`, `sw`, `sv`, `ta`, `te`, `th`, `bo`, `to`, `tr`, `uk`, `hsb`, `ur`, `ug`, `vi`, `wae`, `cy`, `yi`, `yo`, `zu`, and `simple`.
+	// International Components for Unicode (ICU) code that represents a localized language. To specify simple binary comparison, set `\"locale\" : \"simple\"`.
 	Locale string `json:"locale"`
-	// Field that indicates which characters can be ignored when `\"alternate\" : \"shifted\"`.`\"punct\"` ignores both whitespace and punctuation. `\"space\"` ignores whitespace. This has no affect if `\"alternate\" : \"non-ignorable\"`. Possible values are `punct` and `space`.
+	// Field that indicates which characters can be ignored when `\"alternate\" : \"shifted\"`.`\"punct\"` ignores both whitespace and punctuation. `\"space\"` ignores whitespace. This has no affect if `\"alternate\" : \"non-ignorable\"`.
 	MaxVariable *string `json:"maxVariable,omitempty"`
 	// Flag that indicates whether to check if the text requires normalization and then perform it. Most text doesn't require this normalization processing.  `true` will check if fully normalized and perform normalization to compare text. `false` will not check.
 	Normalization *bool `json:"normalization,omitempty"`

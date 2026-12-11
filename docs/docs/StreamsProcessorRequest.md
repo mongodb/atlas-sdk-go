@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Name** | **string** | Human-readable name of the stream processor. | 
 **Options** | Pointer to [**StreamsOptions**](StreamsOptions.md) |  | [optional] 
 **Pipeline** | [**[]any**](any.md) | Stream aggregation pipeline you want to apply to your streaming data. | 
-**Tier** | Pointer to **string** | Baseline processing tier requested by the user. Possible values are &#x60;SP50&#x60;, &#x60;SP30&#x60;, &#x60;SP10&#x60;, &#x60;SP5&#x60;, and &#x60;SP2&#x60;. | [optional] 
+**Tier** | Pointer to **string** | Baseline processing tier requested by the user. | [optional] 
 
 ## Methods
 

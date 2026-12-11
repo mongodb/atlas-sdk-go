@@ -8,7 +8,7 @@ type SynonymMappingStatusDetail struct {
 	Message *string `json:"message,omitempty"`
 	// Flag that indicates whether the synonym mapping is queryable on a host.
 	Queryable *bool `json:"queryable,omitempty"`
-	// Status that describes this index's synonym mappings. This status appears only if the index has synonyms defined. Possible values are `FAILED`, `BUILDING`, and `READY`.
+	// Status that describes this index's synonym mappings. This status appears only if the index has synonyms defined.
 	Status *string `json:"status,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

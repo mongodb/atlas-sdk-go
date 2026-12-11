@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**FrequencyType** | Pointer to **string** | The frequency type for the extra retention settings for the cluster. Possible values are &#x60;HOURLY&#x60;, &#x60;DAILY&#x60;, &#x60;WEEKLY&#x60;, &#x60;MONTHLY&#x60;, &#x60;YEARLY&#x60;, and &#x60;ON_DEMAND&#x60;. | [optional] 
+**FrequencyType** | Pointer to **string** | The frequency type for the extra retention settings for the cluster. | [optional] 
 **RetentionDays** | Pointer to **int** | The number of extra retention days for the cluster. | [optional] 
 
 ## Methods

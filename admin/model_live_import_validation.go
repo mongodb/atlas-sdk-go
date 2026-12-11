@@ -15,7 +15,7 @@ type LiveImportValidation struct {
 	GroupId *string `json:"groupId,omitempty"`
 	// Unique 24-hexadecimal digit string that identifies the source project.
 	SourceGroupId *string `json:"sourceGroupId,omitempty"`
-	// State of the specified validation job returned at the time of the request. Possible values are `PENDING`, `SUCCESS`, and `FAILED`.
+	// State of the specified validation job returned at the time of the request.
 	// Read only field.
 	Status *string `json:"status,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

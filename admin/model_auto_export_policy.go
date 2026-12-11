@@ -6,7 +6,7 @@ package admin
 type AutoExportPolicy struct {
 	// Unique 24-hexadecimal character string that identifies the Export Bucket.
 	ExportBucketId *string `json:"exportBucketId,omitempty"`
-	// Human-readable label that indicates the rate at which the export policy item occurs. Possible values are `monthly` and `yearly`.
+	// Human-readable label that indicates the rate at which the export policy item occurs.
 	FrequencyType *string `json:"frequencyType,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

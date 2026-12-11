@@ -19,10 +19,10 @@ type ServerlessTenantEndpoint struct {
 	// Human-readable error message that indicates error condition associated with establishing the private endpoint connection.
 	// Read only field.
 	ErrorMessage *string `json:"errorMessage,omitempty"`
-	// Human-readable label that indicates the current operating status of the private endpoint. Possible values are `RESERVATION_REQUESTED`, `RESERVED`, `INITIATING`, `AVAILABLE`, `FAILED`, and `DELETING`.
+	// Human-readable label that indicates the current operating status of the private endpoint.
 	// Read only field.
 	Status *string `json:"status,omitempty"`
-	// Human-readable label that identifies the cloud service provider. Possible values are `AZURE`.
+	// Human-readable label that identifies the cloud service provider.
 	// Read only field.
 	ProviderName *string `json:"providerName,omitempty"`
 	// IPv4 address of the private endpoint in your Azure VNet that someone added to this private endpoint service.

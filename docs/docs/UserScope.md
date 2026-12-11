@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** | Human-readable label that identifies the cluster or MongoDB Atlas Data Lake that this database user can access. | 
-**Type** | **string** | Category of resource that this database user can access. Possible values are &#x60;CLUSTER&#x60;, &#x60;DATA_LAKE&#x60;, and &#x60;STREAM&#x60;. | 
+**Type** | **string** | Category of resource that this database user can access. | 
 
 ## Methods
 

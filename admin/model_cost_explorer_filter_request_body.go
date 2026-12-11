@@ -8,7 +8,7 @@ type CostExplorerFilterRequestBody struct {
 	Clusters *[]string `json:"clusters,omitempty"`
 	// The exclusive ending date for the Cost Explorer query. The date must be the start of a month.
 	EndDate string `json:"endDate"`
-	// The dimension to group the returned usage results by. At least one filter value needs to be provided for a dimension to be used. Possible values are `organizations`, `projects`, `clusters`, and `services`.
+	// The dimension to group the returned usage results by. At least one filter value needs to be provided for a dimension to be used.
 	GroupBy *string `json:"groupBy,omitempty"`
 	// Flag to control whether usage that matches the filter criteria, but does not have values for all filter criteria is included in response. Default is false, which excludes the partially matching data.
 	IncludePartialMatches *bool `json:"includePartialMatches,omitempty"`

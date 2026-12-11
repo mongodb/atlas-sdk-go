@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **ApiKeyId** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies the API Key that triggered the event. If this resource returns this parameter, it doesn&#39;t return the &#x60;userId&#x60; parameter. | [optional] [readonly] 
 **Created** | Pointer to **time.Time** | Date and time when this event occurred. This parameter expresses its value in the ISO 8601 timestamp format in UTC. | [optional] [readonly] 
 **DelegatePrincipal** | Pointer to [**Principal**](Principal.md) |  | [optional] 
-**EventTypeName** | Pointer to **string** | Unique identifier of event type. Possible values are &#x60;RESOURCE_POLICY_CREATED&#x60;, &#x60;RESOURCE_POLICY_MODIFIED&#x60;, &#x60;RESOURCE_POLICY_DELETED&#x60;, and &#x60;RESOURCE_POLICY_VIOLATED&#x60;. | [optional] 
+**EventTypeName** | Pointer to **string** | Unique identifier of event type. | [optional] 
 **GroupId** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies the project in which the event occurred. The &#x60;eventId&#x60; identifies the specific event. | [optional] [readonly] 
 **Id** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies the event. | [optional] [readonly] 
 **IsGlobalAdmin** | Pointer to **bool** | Flag that indicates whether a MongoDB employee triggered the specified event. | [optional] [readonly] 

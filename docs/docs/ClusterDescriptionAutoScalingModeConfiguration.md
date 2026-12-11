@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AutoScalingMode** | Pointer to **string** | Describes whether cluster nodes scale together across all shards or independently. Possible values are &#x60;INDEPENDENT_SHARD_SCALING&#x60; and &#x60;CLUSTER_WIDE_SCALING&#x60;. | [optional] 
+**AutoScalingMode** | Pointer to **string** | Describes whether cluster nodes scale together across all shards or independently. | [optional] 
 
 ## Methods
 

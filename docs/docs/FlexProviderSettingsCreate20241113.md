@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BackingProviderName** | **string** | Cloud service provider on which MongoDB Cloud provisioned the flex cluster. Possible values are &#x60;AWS&#x60;, &#x60;AZURE&#x60;, and &#x60;GCP&#x60;. | 
+**BackingProviderName** | **string** | Cloud service provider on which MongoDB Cloud provisioned the flex cluster. | 
 **DiskSizeGB** | Pointer to **float64** | Storage capacity available to the flex cluster expressed in gigabytes. | [optional] [readonly] 
-**ProviderName** | Pointer to **string** | Human-readable label that identifies the provider type. Possible values are &#x60;FLEX&#x60;. | [optional] [readonly] [default to "FLEX"]
+**ProviderName** | Pointer to **string** | Human-readable label that identifies the provider type. | [optional] [readonly] [default to "FLEX"]
 **RegionName** | **string** | Human-readable label that identifies the geographic location of your MongoDB flex cluster. The region you choose can affect network latency for clients accessing your databases. For a complete list of region names, see [AWS](https://docs.atlas.mongodb.com/reference/amazon-aws/#std-label-amazon-aws), [GCP](https://docs.atlas.mongodb.com/reference/google-gcp/), and [Azure](https://docs.atlas.mongodb.com/reference/microsoft-azure/). | 
 
 ## Methods

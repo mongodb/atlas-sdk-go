@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Cancelled** | Pointer to **bool** | Flag that indicates whether someone canceled this restore job. | [optional] [readonly] 
 **Components** | Pointer to [**[]DiskBackupRestoreMember**](DiskBackupRestoreMember.md) | Information on the restore job for each replica set in the sharded cluster. | [optional] [readonly] 
-**DeliveryType** | **string** | Human-readable label that categorizes the restore job to create. Possible values are &#x60;automated&#x60;, &#x60;download&#x60;, and &#x60;pointInTime&#x60;. | 
+**DeliveryType** | **string** | Human-readable label that categorizes the restore job to create. | 
 **DeliveryUrl** | Pointer to **[]string** | One or more Uniform Resource Locators (URLs) that point to the compressed snapshot files for manual download. MongoDB Cloud returns this parameter when &#x60;\&quot;deliveryType\&quot; : \&quot;download\&quot;&#x60;. | [optional] [readonly] 
 **DesiredTimestamp** | Pointer to [**ApiBSONTimestamp**](ApiBSONTimestamp.md) |  | [optional] 
 **Expired** | Pointer to **bool** | Flag that indicates whether the restore job expired. | [optional] [readonly] 

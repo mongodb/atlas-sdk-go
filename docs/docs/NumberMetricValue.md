@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Number** | Pointer to **float64** | Amount of the &#x60;metricName&#x60; recorded at the time of the event. This value triggered the alert. | [optional] [readonly] 
-**Units** | Pointer to **string** | Element used to express the quantity. This can be an element of time, storage capacity, and the like. Possible values are &#x60;COUNT&#x60;, &#x60;THOUSAND&#x60;, &#x60;MILLION&#x60;, and &#x60;BILLION&#x60;. | [optional] 
+**Units** | Pointer to **string** | Element used to express the quantity. This can be an element of time, storage capacity, and the like. | [optional] 
 
 ## Methods
 

@@ -4,7 +4,7 @@ package admin
 
 // ApiSearchDeploymentSpec Hardware specification for the Search Nodes that back a search deployment.
 type ApiSearchDeploymentSpec struct {
-	// Hardware specification for the Search Node instance sizes. Possible values are `S10_HIGHCPU`, `S20_HIGHCPU_NVME`, `S30_HIGHCPU_NVME`, `S40_HIGHCPU_NVME`, `S50_HIGHCPU_NVME`, `S60_HIGHCPU_NVME`, `S70_HIGHCPU_NVME`, `S80_HIGHCPU_NVME`, `S30_LOWCPU_NVME`, `S40_LOWCPU_NVME`, `S50_LOWCPU_NVME`, `S60_LOWCPU_NVME`, `S70_LOWCPU_NVME`, `S80_LOWCPU_NVME`, `S90_LOWCPU_NVME`, `S100_LOWCPU_NVME`, `S110_LOWCPU_NVME`, `S120_LOWCPU_NVME`, `S130_LOWCPU_NVME`, `S135_LOWCPU_NVME`, `S140_LOWCPU_NVME`, `S40_STORAGE_NVME`, `S50_STORAGE_NVME`, `S60_STORAGE_NVME`, `S70_STORAGE_NVME`, `S80_STORAGE_NVME`, and `S90_STORAGE_NVME`.
+	// Hardware specification for the Search Node instance sizes.
 	InstanceSize string `json:"instanceSize"`
 	// Number of Search Nodes in the cluster.
 	NodeCount int `json:"nodeCount"`

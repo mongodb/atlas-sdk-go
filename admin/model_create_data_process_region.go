@@ -4,9 +4,9 @@ package admin
 
 // CreateDataProcessRegion Settings to configure the region where you wish to store your archived data.
 type CreateDataProcessRegion struct {
-	// Human-readable label that identifies the Cloud service provider where you wish to store your archived data. `AZURE` or `GCP` may be selected only if it is the Cloud service provider for the cluster and no archives for any other cloud provider have been created for the cluster. Possible values are `AWS`, `AZURE`, and `GCP`.
+	// Human-readable label that identifies the Cloud service provider where you wish to store your archived data. `AZURE` or `GCP` may be selected only if it is the Cloud service provider for the cluster and no archives for any other cloud provider have been created for the cluster.
 	CloudProvider *string `json:"cloudProvider,omitempty"`
-	// Human-readable label that identifies the geographic location of the region where you wish to store your archived data. Possible values are `CENTRAL_US` and `WESTERN_EUROPE`.
+	// Human-readable label that identifies the geographic location of the region where you wish to store your archived data.
 	Region *string `json:"region,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.
