@@ -4,12 +4,12 @@ package admin
 
 // DiskBackupCopyPolicyItem Specifications for one copy policy item.
 type DiskBackupCopyPolicyItem struct {
-	// Human-readable label that identifies the frequency type associated with the copy policy.
+	// Human-readable label that identifies the frequency type associated with the copy policy. Possible values are `daily`, `hourly`, `weekly`, `monthly`, `yearly`, and `ondemand`.
 	FrequencyType string `json:"frequencyType"`
 	// Unique 24-hexadecimal digit string that identifies this copy policy item.
 	// Read only field.
 	Id *string `json:"id,omitempty"`
-	// Unit of time in which MongoDB Cloud measures snapshot copy retention.
+	// Unit of time in which MongoDB Cloud measures snapshot copy retention. Possible values are `days`, `weeks`, `months`, and `years`.
 	RetentionUnit *string `json:"retentionUnit,omitempty"`
 	// Duration in days, weeks, months, or years that MongoDB Cloud retains the snapshot copy.
 	RetentionValue *int `json:"retentionValue,omitempty"`

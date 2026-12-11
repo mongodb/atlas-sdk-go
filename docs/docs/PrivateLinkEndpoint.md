@@ -4,16 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CloudProvider** | **string** | Cloud service provider that serves the requested endpoint. | [readonly] 
+**CloudProvider** | **string** | Cloud service provider that serves the requested endpoint. Possible values are &#x60;AWS&#x60;, &#x60;AZURE&#x60;, and &#x60;GCP&#x60;. | [readonly] 
 **DeleteRequested** | Pointer to **bool** | Flag that indicates whether MongoDB Cloud received a request to remove the specified private endpoint from the private endpoint service. | [optional] [readonly] 
 **ErrorMessage** | Pointer to **string** | Error message returned when requesting private connection resource. The resource returns &#x60;null&#x60; if the request succeeded. | [optional] [readonly] 
 **RegionName** | Pointer to **string** | Region name of the private endpoint. | [optional] [readonly] 
-**ConnectionStatus** | Pointer to **string** | State of the Amazon Web Service PrivateLink connection when MongoDB Cloud received this request. | [optional] [readonly] 
+**ConnectionStatus** | Pointer to **string** | State of the Amazon Web Service PrivateLink connection when MongoDB Cloud received this request. Possible values are &#x60;PENDING_ACCEPTANCE&#x60;, &#x60;PENDING&#x60;, &#x60;AVAILABLE&#x60;, &#x60;REJECTED&#x60;, and &#x60;DELETING&#x60;. | [optional] [readonly] 
 **InterfaceEndpointId** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies the interface endpoint. | [optional] [readonly] 
 **PrivateEndpointConnectionName** | Pointer to **string** | Human-readable label that MongoDB Cloud generates that identifies the private endpoint connection. | [optional] [readonly] 
 **PrivateEndpointIPAddress** | Pointer to **string** | IPv4 address of the private endpoint in your Azure VNet that someone added to this private endpoint service. | [optional] 
 **PrivateEndpointResourceId** | Pointer to **string** | Unique string that identifies the Azure private endpoint&#39;s network interface that someone added to this private endpoint service. | [optional] [readonly] 
-**Status** | Pointer to **string** | State of the Google Cloud network endpoint group when MongoDB Cloud received this request. | [optional] [readonly] 
+**Status** | Pointer to **string** | State of the Google Cloud network endpoint group when MongoDB Cloud received this request. Possible values are &#x60;INITIATING&#x60;, &#x60;VERIFIED&#x60;, &#x60;AVAILABLE&#x60;, &#x60;FAILED&#x60;, &#x60;DELETING&#x60;, and &#x60;DELETED&#x60;. | [optional] [readonly] 
 **EndpointGroupName** | Pointer to **string** | Human-readable label that identifies a set of endpoints. If this private endpoint belongs to a port-mapped endpoint service, this field is the private endpoint name. | [optional] [readonly] 
 **Endpoints** | Pointer to [**[]GCPConsumerForwardingRule**](GCPConsumerForwardingRule.md) | List of individual private endpoints that comprise this endpoint group. If this endpoint belongs to a port-mapped endpoint service, this field will only contain a list of one private endpoint. | [optional] [readonly] 
 **GcpProjectId** | Pointer to **string** | Unique string that identifies the Google Cloud project in which you created the endpoints. | [optional] [readonly] 

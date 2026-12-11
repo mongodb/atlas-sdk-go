@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MetricName** | **string** | Human-readable label that identifies this Atlas Search hardware, status, or index measurement. | [readonly] 
-**Units** | **string** | Unit of measurement that applies to this Atlas Search metric. | [readonly] 
+**MetricName** | **string** | Human-readable label that identifies this Atlas Search hardware, status, or index measurement. Possible values are &#x60;INDEX_SIZE_ON_DISK&#x60;, &#x60;NUMBER_OF_DELETES&#x60;, &#x60;NUMBER_OF_ERROR_QUERIES&#x60;, &#x60;NUMBER_OF_GETMORE_COMMANDS&#x60;, &#x60;NUMBER_OF_INDEX_FIELDS&#x60;, &#x60;NUMBER_OF_INSERTS&#x60;, &#x60;NUMBER_OF_SUCCESS_QUERIES&#x60;, &#x60;NUMBER_OF_UPDATES&#x60;, &#x60;REPLICATION_LAG&#x60;, &#x60;TOTAL_NUMBER_OF_QUERIES&#x60;, &#x60;FTS_DISK_USAGE&#x60;, &#x60;FTS_PROCESS_CPU_KERNEL&#x60;, &#x60;FTS_PROCESS_CPU_USER&#x60;, &#x60;FTS_PROCESS_NORMALIZED_CPU_KERNEL&#x60;, &#x60;FTS_PROCESS_NORMALIZED_CPU_USER&#x60;, &#x60;FTS_PROCESS_RESIDENT_MEMORY&#x60;, &#x60;FTS_PROCESS_SHARED_MEMORY&#x60;, &#x60;FTS_PROCESS_VIRTUAL_MEMORY&#x60;, &#x60;JVM_CURRENT_MEMORY&#x60;, &#x60;JVM_MAX_MEMORY&#x60;, and &#x60;PAGE_FAULTS&#x60;. | [readonly] 
+**Units** | **string** | Unit of measurement that applies to this Atlas Search metric. Possible values are &#x60;BYTES&#x60;, &#x60;BYTES_PER_SECOND&#x60;, &#x60;GIGABYTES&#x60;, &#x60;GIGABYTES_PER_HOUR&#x60;, &#x60;KILOBYTES&#x60;, &#x60;MEGABYTES&#x60;, &#x60;MEGABYTES_PER_SECOND&#x60;, &#x60;MILLISECONDS&#x60;, &#x60;MILLISECONDS_LOGSCALE&#x60;, &#x60;PERCENT&#x60;, &#x60;SCALAR&#x60;, &#x60;SCALAR_PER_SECOND&#x60;, and &#x60;SECONDS&#x60;. | [readonly] 
 
 ## Methods
 

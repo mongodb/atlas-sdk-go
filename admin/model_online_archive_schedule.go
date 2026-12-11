@@ -4,7 +4,7 @@ package admin
 
 // OnlineArchiveSchedule Regular frequency and duration when archiving process occurs.
 type OnlineArchiveSchedule struct {
-	// Type of schedule.
+	// Type of schedule. Possible values are `DEFAULT`, `DAILY`, `WEEKLY`, and `MONTHLY`.
 	Type string `json:"type"`
 	// Hour of the day when the scheduled window to run one online archive ends. This field uses the UTC time zone. The window must have a duration of at least two hours. If the end time is before or equal to the start time, the window extends to the next day.
 	EndHour *int `json:"endHour,omitempty"`

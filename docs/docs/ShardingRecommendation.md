@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Triggers** | [**[]ShardingRecommendationTrigger**](ShardingRecommendationTrigger.md) | Monitored conditions that fired and produced this recommendation. | [readonly] 
-**Type** | **string** | Recommendation type that produced this recommendation. | [readonly] 
+**Type** | **string** | Recommendation type that produced this recommendation. Possible values are &#x60;SHARD_CLUSTER&#x60;. | [readonly] 
 **RecommendedShardCount** | Pointer to **int** | Recommended total number of shards for the cluster. | [optional] [readonly] 
 **Namespace** | Pointer to **string** | Namespace of the collection to shard, in &#x60;&lt;database&gt;.&lt;collection&gt;&#x60; form. | [optional] [readonly] 
 

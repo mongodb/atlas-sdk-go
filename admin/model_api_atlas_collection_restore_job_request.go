@@ -12,7 +12,7 @@ type ApiAtlasCollectionRestoreJobRequest struct {
 	DatabaseSuffix *string `json:"databaseSuffix,omitempty"`
 	// List of databases to restore (up to 100 items).
 	Databases *[]ApiAtlasRestoreDatabaseNamespace `json:"databases,omitempty"`
-	// Strategy for restoring indexes (all, none, or all except TTL).
+	// Strategy for restoring indexes (all, none, or all except TTL). Possible values are `ALL`, `NONE`, and `ALL_EXCEPT_TTL`.
 	IndexStrategy string `json:"indexStrategy"`
 	// Oplog increment for point-in-time restore.
 	OplogInc *int `json:"oplogInc,omitempty"`
@@ -26,7 +26,7 @@ type ApiAtlasCollectionRestoreJobRequest struct {
 	TargetClusterName string `json:"targetClusterName"`
 	// Unique 24-hexadecimal digit string that identifies the target group.
 	TargetGroupId string `json:"targetGroupId"`
-	// Strategy for writing data on the target (create as new or overwrite existing). With `OVERWRITE_EXISTING`, any writes to the affected databases or collections during the restore will be lost when the existing namespaces are dropped and replaced. To avoid data loss, stop writes to the affected namespaces before starting the restore.
+	// Strategy for writing data on the target (create as new or overwrite existing). With `OVERWRITE_EXISTING`, any writes to the affected databases or collections during the restore will be lost when the existing namespaces are dropped and replaced. To avoid data loss, stop writes to the affected namespaces before starting the restore. Possible values are `CREATE_NEW` and `OVERWRITE_EXISTING`.
 	WriteStrategy string `json:"writeStrategy"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

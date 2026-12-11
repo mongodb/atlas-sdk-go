@@ -4,13 +4,13 @@ package admin
 
 // ShardKeyAnalysisError Details of the failure that ended the shard key analysis operation.
 type ShardKeyAnalysisError struct {
-	// Reason that the shard key analysis failed. MongoDB Cloud may report additional values in the future without a new resource version, so treat a value this description does not list as a generic failure.
+	// Reason that the shard key analysis failed. MongoDB Cloud may report additional values in the future without a new resource version, so treat a value this description does not list as a generic failure. Possible values are `NAMESPACE_NOT_FOUND`, `COLLECTION_EMPTY`, `TIMESERIES_COLLECTION_UNSUPPORTED`, `SHARD_KEY_MISSING_SUPPORTING_INDEX`, `INSUFFICIENT_CARDINALITY_FOR_DISTRIBUTION`, `SHARD_KEY_CONTAINS_ARRAY_FIELD`, `SUPPORTING_INDEX_NOT_ASCENDING`, `SUPPORTING_INDEX_AMBIGUOUS`, `SHARD_KEY_ANALYSIS_TIMED_OUT`, and `SHARD_KEY_ANALYSIS_FAILED`.
 	// Read only field.
 	Code string `json:"code"`
 	// Human-readable explanation of the failure. This message describes the classified failure and is not the raw error text from the cluster.
 	// Read only field.
 	Message string `json:"message"`
-	// How to retry a failed shard key analysis. `BACKOFF` indicates that resubmitting the same request after a delay may succeed. `NONE` indicates that the failure describes the collection or the candidate shard key and that resubmitting the same request will fail the same way.
+	// How to retry a failed shard key analysis. `BACKOFF` indicates that resubmitting the same request after a delay may succeed. `NONE` indicates that the failure describes the collection or the candidate shard key and that resubmitting the same request will fail the same way. Possible values are `BACKOFF` and `NONE`.
 	// Read only field.
 	RetryStrategy *string `json:"retryStrategy,omitempty"`
 	// Flag that indicates whether submitting the same request again may succeed. This flag is `false` when the failure describes the collection or the candidate shard key, because the same request then fails the same way.

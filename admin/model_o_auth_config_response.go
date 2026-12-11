@@ -4,7 +4,7 @@ package admin
 
 // OAuthConfigResponse OAuth 2.0 configuration returned for a metric integration. Secrets are never returned.
 type OAuthConfigResponse struct {
-	// How the client authenticates to the token endpoint.
+	// How the client authenticates to the token endpoint. Possible values are `CLIENT_SECRET` and `PRIVATE_KEY_JWT`.
 	ClientAuthMethod string `json:"clientAuthMethod"`
 	// OAuth 2.0 client identifier registered with the token endpoint.
 	ClientId string `json:"clientId"`

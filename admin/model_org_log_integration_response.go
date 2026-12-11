@@ -9,7 +9,7 @@ type OrgLogIntegrationResponse struct {
 	Id string `json:"id"`
 	// Array of log types exported by this integration.
 	LogTypes []string `json:"logTypes"`
-	// Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created.
+	// Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created. Possible values are `OTEL_LOG_EXPORT`.
 	Type string `json:"type"`
 	// OpenTelemetry collector endpoint URL.
 	OtelEndpoint *string `json:"otelEndpoint,omitempty"`

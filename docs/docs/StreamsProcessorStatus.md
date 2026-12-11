@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Links** | Pointer to [**[]Link**](Link.md) | List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships. | [optional] [readonly] 
-**Mode** | Pointer to **string** | Strategy for the processor: GRACEFUL - attempt to stop the processor, error if processor cannot be stopped. if stop was successful, start the processor in the new region with the latest checkpoint.  FORCED - attempt to stop the processor, proceed to starting the processor in the new region with checkpoints disabled regardless of whether or not the stop succeeds. | [optional] 
+**Mode** | Pointer to **string** | Strategy for the processor: GRACEFUL - attempt to stop the processor, error if processor cannot be stopped. if stop was successful, start the processor in the new region with the latest checkpoint.  FORCED - attempt to stop the processor, proceed to starting the processor in the new region with checkpoints disabled regardless of whether or not the stop succeeds. Possible values are &#x60;GRACEFUL&#x60; and &#x60;FORCED&#x60;. | [optional] 
 **Region** | Pointer to **string** | Name of the region against which to apply the status change. Required when &#x60;status&#x60; is &#x60;FAILED_OVER&#x60;; optional otherwise. | [optional] 
-**Status** | **string** | Represents the desired action to apply to stream processors within a workspace, such as starting all processors, stopping all processors, or performing a bulk regional failover. | 
+**Status** | **string** | Represents the desired action to apply to stream processors within a workspace, such as starting all processors, stopping all processors, or performing a bulk regional failover. Possible values are &#x60;STARTED&#x60;, &#x60;STOPPED&#x60;, and &#x60;FAILED_OVER&#x60;. | 
 
 ## Methods
 

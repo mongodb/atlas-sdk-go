@@ -7,7 +7,7 @@ type CloudProviderContainer struct {
 	// Unique 24-hexadecimal digit string that identifies the network peering container.
 	// Read only field.
 	Id *string `json:"id,omitempty"`
-	// Cloud service provider that serves the requested network peering containers.
+	// Cloud service provider that serves the requested network peering containers. Possible values are `AWS`, `GCP`, `AZURE`, `TENANT`, and `SERVERLESS`.
 	ProviderName *string `json:"providerName,omitempty"`
 	// Flag that indicates whether MongoDB Cloud clusters exist in the specified network peering container.
 	// Read only field.
@@ -17,7 +17,7 @@ type CloudProviderContainer struct {
 	// Unique string that identifies the Azure subscription in which the MongoDB Cloud VNet resides.
 	// Read only field.
 	AzureSubscriptionId *string `json:"azureSubscriptionId,omitempty"`
-	// Azure region to which MongoDB Cloud deployed this network peering container.
+	// Azure region to which MongoDB Cloud deployed this network peering container. Possible values are `US_CENTRAL`, `US_EAST`, `US_EAST_2`, `US_EAST_2_EUAP`, `US_NORTH_CENTRAL`, `US_WEST`, `US_SOUTH_CENTRAL`, `EUROPE_NORTH`, `EUROPE_WEST`, `US_WEST_CENTRAL`, `US_WEST_2`, `US_WEST_3`, `CANADA_EAST`, `CANADA_CENTRAL`, `BRAZIL_SOUTH`, `BRAZIL_SOUTHEAST`, `AUSTRALIA_EAST`, `AUSTRALIA_SOUTH_EAST`, `AUSTRALIA_CENTRAL`, `AUSTRALIA_CENTRAL_2`, `UAE_NORTH`, `GERMANY_WEST_CENTRAL`, `GERMANY_NORTH`, `SWITZERLAND_NORTH`, `SWITZERLAND_WEST`, `SWEDEN_CENTRAL`, `SWEDEN_SOUTH`, `UK_SOUTH`, `UK_WEST`, `INDIA_CENTRAL`, `INDIA_WEST`, `INDIA_SOUTH`, `CHINA_EAST`, `CHINA_NORTH`, `ASIA_EAST`, `JAPAN_EAST`, `JAPAN_WEST`, `ASIA_SOUTH_EAST`, `KOREA_CENTRAL`, `KOREA_SOUTH`, `FRANCE_CENTRAL`, `FRANCE_SOUTH`, `SOUTH_AFRICA_NORTH`, `SOUTH_AFRICA_WEST`, `NORWAY_EAST`, `NORWAY_WEST`, `UAE_CENTRAL`, `QATAR_CENTRAL`, `POLAND_CENTRAL`, `ISRAEL_CENTRAL`, `ITALY_NORTH`, `SPAIN_CENTRAL`, `MEXICO_CENTRAL`, `NEW_ZEALAND_NORTH`, `INDONESIA_CENTRAL`, `MALAYSIA_WEST`, `CHILE_CENTRAL`, `US_GOV_VIRGINIA`, `US_GOV_ARIZONA`, and `US_GOV_TEXAS`.
 	Region *string `json:"region,omitempty"`
 	// Unique string that identifies the Azure VNet in which MongoDB Cloud clusters in this network peering container exist. The response returns **null** if no clusters exist in this network peering container.
 	// Read only field.
@@ -30,7 +30,7 @@ type CloudProviderContainer struct {
 	NetworkName *string `json:"networkName,omitempty"`
 	// List of GCP regions to which you want to deploy this MongoDB Cloud network peering container.  In this MongoDB Cloud project, you can deploy clusters only to the GCP regions in this list. To deploy MongoDB Cloud clusters to other GCP regions, create additional projects.
 	Regions *[]string `json:"regions,omitempty"`
-	// Geographic area that Amazon Web Services (AWS) defines to which MongoDB Cloud deployed this network peering container.
+	// Geographic area that Amazon Web Services (AWS) defines to which MongoDB Cloud deployed this network peering container. Possible values are `US_EAST_1`, `US_EAST_2`, `US_WEST_1`, `US_WEST_2`, `CA_CENTRAL_1`, `EU_NORTH_1`, `EU_WEST_1`, `EU_WEST_2`, `EU_WEST_3`, `EU_CENTRAL_1`, `EU_CENTRAL_2`, `SA_EAST_1`, `AP_EAST_1`, `AP_EAST_2`, `AP_SOUTHEAST_2`, `AP_SOUTHEAST_3`, `AP_SOUTHEAST_4`, `AP_SOUTHEAST_5`, `AP_SOUTHEAST_6`, `AP_SOUTHEAST_7`, `AP_NORTHEAST_1`, `AP_NORTHEAST_2`, `AP_NORTHEAST_3`, `AP_SOUTHEAST_1`, `AP_SOUTH_1`, `AP_SOUTH_2`, `CN_NORTH_1`, `CN_NORTHWEST_1`, `ME_CENTRAL_1`, `ME_SOUTH_1`, `AF_SOUTH_1`, `EU_SOUTH_1`, `EU_SOUTH_2`, `IL_CENTRAL_1`, `CA_WEST_1`, `MX_CENTRAL_1`, `GLOBAL`, `US_GOV_WEST_1`, and `US_GOV_EAST_1`.
 	RegionName *string `json:"regionName,omitempty"`
 	// Unique string that identifies the MongoDB Cloud VPC on AWS.
 	// Read only field.

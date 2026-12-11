@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Type** | **string** | Type of schedule. | 
+**Type** | **string** | Type of schedule. Possible values are &#x60;DEFAULT&#x60;, &#x60;DAILY&#x60;, &#x60;WEEKLY&#x60;, and &#x60;MONTHLY&#x60;. | 
 **EndHour** | Pointer to **int** | Hour of the day when the scheduled window to run one online archive ends. This field uses the UTC time zone. The window must have a duration of at least two hours. If the end time is before or equal to the start time, the window extends to the next day. | [optional] 
 **EndMinute** | Pointer to **int** | Minute of the hour when the scheduled window to run one online archive ends. This field uses the UTC time zone. The window must have a duration of at least two hours. If the end time is before or equal to the start time, the window extends to the next day. | [optional] 
 **StartHour** | Pointer to **int** | Hour of the day when the scheduled window to run one online archive starts. This field uses the UTC time zone. | [optional] 

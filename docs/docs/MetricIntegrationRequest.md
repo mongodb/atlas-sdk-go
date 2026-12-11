@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AggregationTemporality** | **string** | The temporality to send to the metric integration. | 
-**AuthType** | **string** | Authentication method the integration uses when exporting metrics to the endpoint. &#x60;HEADER&#x60; authenticates with the static HTTP headers provided in the &#x60;headers&#x60; field, which must be set when this value is used. &#x60;OAUTH2&#x60; acquires a bearer token from an OAuth 2.0 token endpoint using the &#x60;oauth&#x60; field. | 
+**AggregationTemporality** | **string** | The temporality to send to the metric integration. Possible values are &#x60;DELTA&#x60; and &#x60;CUMULATIVE&#x60;. | 
+**AuthType** | **string** | Authentication method the integration uses when exporting metrics to the endpoint. &#x60;HEADER&#x60; authenticates with the static HTTP headers provided in the &#x60;headers&#x60; field, which must be set when this value is used. &#x60;OAUTH2&#x60; acquires a bearer token from an OAuth 2.0 token endpoint using the &#x60;oauth&#x60; field. Possible values are &#x60;HEADER&#x60; and &#x60;OAUTH2&#x60;. | 
 **Endpoint** | **string** | OpenTelemetry collector endpoint URL. Must use HTTPS. | 
 **Headers** | Pointer to [**[]Header**](Header.md) | HTTP headers for authentication and configuration. Total size limit 2KB. Required when &#x60;authType&#x60; is &#x60;HEADER&#x60;. | [optional] 
-**IntegrationType** | **string** | Type of metric integration. Identifies which protocol will be used for the integration. This value cannot be modified after the integration is created. | 
+**IntegrationType** | **string** | Type of metric integration. Identifies which protocol will be used for the integration. This value cannot be modified after the integration is created. Possible values are &#x60;OTEL&#x60;. | 
 **MetricSelection** | **[]string** | Array of metric categories to export. Determines which types of metrics are sent to the integration. | 
 **Oauth** | Pointer to [**OAuthConfigRequest**](OAuthConfigRequest.md) |  | [optional] 
-**ProviderType** | **string** | The provider type for the metric integration. Identifies the third-party service provider. | 
+**ProviderType** | **string** | The provider type for the metric integration. Identifies the third-party service provider. Possible values are &#x60;CUSTOM&#x60;, &#x60;DATADOG&#x60;, &#x60;DYNATRACE&#x60;, and &#x60;NEW_RELIC&#x60;. | 
 
 ## Methods
 

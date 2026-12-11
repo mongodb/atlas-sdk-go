@@ -4,7 +4,7 @@ package admin
 
 // SchemaRegistryAuthentication Authentication configuration for Schema Registry.
 type SchemaRegistryAuthentication struct {
-	// Authentication type discriminator. Specifies the authentication mechanism for Confluent Schema Registry.
+	// Authentication type discriminator. Specifies the authentication mechanism for Confluent Schema Registry. Possible values are `USER_INFO` and `SASL_INHERIT`.
 	Type string `json:"type"`
 	// Password or Private Key for authentication.
 	// Write only field.

@@ -8,7 +8,7 @@ type AuditLog struct {
 	AuditAuthorizationSuccess *bool `json:"auditAuthorizationSuccess,omitempty"`
 	// JSON document that specifies which events to record. Escape any characters that may prevent parsing, such as single or double quotes, using a backslash (`\\`).
 	AuditFilter *string `json:"auditFilter,omitempty"`
-	// Human-readable label that displays how to configure the audit filter.
+	// Human-readable label that displays how to configure the audit filter. Possible values are `NONE`, `FILTER_BUILDER`, and `FILTER_JSON`.
 	// Read only field.
 	ConfigurationType *string `json:"configurationType,omitempty"`
 	// Flag that indicates whether someone enabled database auditing for the specified project.

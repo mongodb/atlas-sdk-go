@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **Hostnames** | Pointer to **[]string** | List that contains the hostnames assigned to the Federated Database Instance. | [optional] [readonly] 
 **Name** | Pointer to **string** | Human-readable label that identifies the Federated Database Instance. | [optional] 
 **PrivateEndpointHostnames** | Pointer to [**[]PrivateEndpointHostname**](PrivateEndpointHostname.md) | List that contains the sets of private endpoints and hostnames. | [optional] [readonly] 
-**State** | Pointer to **string** | Label that indicates the status of the Federated Database Instance. | [optional] [readonly] 
+**State** | Pointer to **string** | Label that indicates the status of the Federated Database Instance. Possible values are &#x60;UNVERIFIED&#x60;, &#x60;ACTIVE&#x60;, and &#x60;DELETED&#x60;. | [optional] [readonly] 
 **Storage** | Pointer to [**DataLakeStorage**](DataLakeStorage.md) |  | [optional] 
 
 ## Methods

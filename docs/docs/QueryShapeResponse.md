@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Command** | Pointer to **string** | The MongoDB command type issued for a query shape. The INSERT, UPDATE, and DELETE commands appear only for clusters running MongoDB 9.0 or later. | [optional] [readonly] 
+**Command** | Pointer to **string** | The MongoDB command type issued for a query shape. The INSERT, UPDATE, and DELETE commands appear only for clusters running MongoDB 9.0 or later. Possible values are &#x60;FIND&#x60;, &#x60;DISTINCT&#x60;, &#x60;AGGREGATE&#x60;, &#x60;COUNT&#x60;, &#x60;INSERT&#x60;, &#x60;UPDATE&#x60;, and &#x60;DELETE&#x60;. | [optional] [readonly] 
 **Namespace** | Pointer to **string** | Human-readable label that identifies the namespace on the specified host. The resource expresses this parameter value as &#x60;&lt;database&gt;.&lt;collection&gt;&#x60;. | [optional] [readonly] 
 **QueryShape** | Pointer to **string** | A query shape is a set of specifications that group similar queries together. Specifications can include filters, sorts, projections, aggregation pipeline stages, a namespace, and others. Queries that have similar specifications have the same query shape. This field may be null if the user lacks PII view access. | [optional] [readonly] 
 **QueryShapeHash** | **string** | A hexadecimal string that represents the hash of a MongoDB query shape. | [readonly] 
-**Status** | **string** | The rejection status of a query shape. Use REJECTED to prevent the query shape from executing on the cluster, or UNREJECTED to allow it to execute. | 
+**Status** | **string** | The rejection status of a query shape. Use REJECTED to prevent the query shape from executing on the cluster, or UNREJECTED to allow it to execute. Possible values are &#x60;REJECTED&#x60; and &#x60;UNREJECTED&#x60;. | 
 
 ## Methods
 

@@ -4,7 +4,7 @@ package admin
 
 // AddOrRemoveOrgRole struct for AddOrRemoveOrgRole
 type AddOrRemoveOrgRole struct {
-	// Organization-level role.
+	// Organization-level role. Possible values are `ORG_OWNER`, `ORG_GROUP_CREATOR`, `ORG_BILLING_ADMIN`, `ORG_BILLING_READ_ONLY`, `ORG_STREAM_PROCESSING_ADMIN`, `ORG_READ_ONLY`, and `ORG_MEMBER`.
 	OrgRole string `json:"orgRole"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

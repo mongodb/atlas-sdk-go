@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CloudProvider** | Pointer to **string** | The cloud provider of the region that undergoes the outage simulation. | [optional] 
+**CloudProvider** | Pointer to **string** | The cloud provider of the region that undergoes the outage simulation. Possible values are &#x60;AWS&#x60;, &#x60;GCP&#x60;, and &#x60;AZURE&#x60;. | [optional] 
 **RegionName** | Pointer to **string** | The name of the region to undergo an outage simulation. | [optional] 
-**Type** | Pointer to **string** | The type of cluster outage to simulate. &#x60;REGION&#x60; simulates a cluster outage for a region. | [optional] 
+**Type** | Pointer to **string** | The type of cluster outage to simulate. &#x60;REGION&#x60; simulates a cluster outage for a region. Possible values are &#x60;REGION&#x60;. | [optional] 
 
 ## Methods
 

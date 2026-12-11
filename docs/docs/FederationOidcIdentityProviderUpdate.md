@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Audience** | Pointer to **string** | Identifier of the intended recipient of the token. | [optional] 
-**AuthorizationType** | Pointer to **string** | Indicates whether authorization is granted based on group membership or user ID. | [optional] 
+**AuthorizationType** | Pointer to **string** | Indicates whether authorization is granted based on group membership or user ID. Possible values are &#x60;GROUP&#x60; and &#x60;USER&#x60;. | [optional] 
 **Description** | Pointer to **string** | The description of the identity provider. | [optional] 
 **DisplayName** | Pointer to **string** | Human-readable label that identifies the identity provider. | [optional] 
 **GroupsClaim** | Pointer to **string** | Identifier of the claim which contains IdP Group IDs in the token. | [optional] 
-**IdpType** | Pointer to **string** | String enum that indicates the type of the identity provider. Default is WORKFORCE. | [optional] 
+**IdpType** | Pointer to **string** | String enum that indicates the type of the identity provider. Default is WORKFORCE. Possible values are &#x60;WORKFORCE&#x60; and &#x60;WORKLOAD&#x60;. | [optional] 
 **IssuerUri** | Pointer to **string** | Unique string that identifies the issuer of the SAML Assertion or OIDC metadata/discovery document URL. | [optional] 
-**Protocol** | Pointer to **string** | String enum that indicates the protocol of the identity provider. Either SAML or OIDC. | [optional] 
+**Protocol** | Pointer to **string** | String enum that indicates the protocol of the identity provider. Either SAML or OIDC. Possible values are &#x60;SAML&#x60; and &#x60;OIDC&#x60;. | [optional] 
 **UserClaim** | Pointer to **string** | Identifier of the claim which contains the user ID in the token. | [optional] 
 **AssociatedDomains** | Pointer to **[]string** | List that contains the domains associated with the identity provider. | [optional] 
 **ClientId** | Pointer to **string** | Client identifier that is assigned to an application by the Identity Provider. | [optional] 

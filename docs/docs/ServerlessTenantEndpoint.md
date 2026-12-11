@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **Comment** | Pointer to **string** | Human-readable comment associated with the private endpoint. | [optional] [readonly] 
 **EndpointServiceName** | Pointer to **string** | Unique string that identifies the Azure private endpoint service. MongoDB Cloud returns null while it creates the endpoint service. | [optional] [readonly] 
 **ErrorMessage** | Pointer to **string** | Human-readable error message that indicates error condition associated with establishing the private endpoint connection. | [optional] [readonly] 
-**Status** | Pointer to **string** | Human-readable label that indicates the current operating status of the private endpoint. | [optional] [readonly] 
-**ProviderName** | Pointer to **string** | Human-readable label that identifies the cloud service provider. | [optional] [readonly] 
+**Status** | Pointer to **string** | Human-readable label that indicates the current operating status of the private endpoint. Possible values are &#x60;RESERVATION_REQUESTED&#x60;, &#x60;RESERVED&#x60;, &#x60;INITIATING&#x60;, &#x60;AVAILABLE&#x60;, &#x60;FAILED&#x60;, and &#x60;DELETING&#x60;. | [optional] [readonly] 
+**ProviderName** | Pointer to **string** | Human-readable label that identifies the cloud service provider. Possible values are &#x60;AZURE&#x60;. | [optional] [readonly] 
 **PrivateEndpointIpAddress** | Pointer to **string** | IPv4 address of the private endpoint in your Azure VNet that someone added to this private endpoint service. | [optional] [readonly] 
 **PrivateLinkServiceResourceId** | Pointer to **string** | Root-relative path that identifies the Azure Private Link Service that MongoDB Cloud manages. MongoDB Cloud returns null while it creates the endpoint service. | [optional] [readonly] 
 

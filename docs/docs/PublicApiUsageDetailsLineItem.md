@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AdditionalData** | Pointer to [**AdditionalData**](AdditionalData.md) |  | [optional] 
 **BillDate** | Pointer to **time.Time** | Billing date of the line item. This parameter expresses its value in the ISO 8601 timestamp format in UTC. | [optional] 
-**CloudProvider** | Pointer to **string** | Code identifying the cloud provider this line item&#39;s usage is attributed to. Values map as follows: AWS is Amazon Web Services, GCP is Google Cloud, AZURE is Microsoft Azure, and ATLAS is other Atlas usage not tied to a specific cloud provider. | [optional] [readonly] 
+**CloudProvider** | Pointer to **string** | Code identifying the cloud provider this line item&#39;s usage is attributed to. Values map as follows: AWS is Amazon Web Services, GCP is Google Cloud, AZURE is Microsoft Azure, and ATLAS is other Atlas usage not tied to a specific cloud provider. Possible values are &#x60;AWS&#x60;, &#x60;GCP&#x60;, &#x60;AZURE&#x60;, and &#x60;ATLAS&#x60;. | [optional] [readonly] 
 **ClusterName** | Pointer to **string** | Cluster associated with the line item. | [optional] 
 **Description** | Pointer to **string** | Description of the line item, which can include SKU name and other identifying information. | [optional] 
 **GroupId** | Pointer to **string** | Group id associated with the line item. | [optional] 

@@ -4,16 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ClusterCheckpointIntervalMin** | **int** | Quantity of time expressed in minutes between successive cluster checkpoints. This parameter applies only to sharded clusters. This number determines the granularity of continuous cloud backups for sharded clusters. | 
+**ClusterCheckpointIntervalMin** | **int** | Quantity of time expressed in minutes between successive cluster checkpoints. This parameter applies only to sharded clusters. This number determines the granularity of continuous cloud backups for sharded clusters. Possible values are &#x60;15&#x60;, &#x60;30&#x60;, and &#x60;60&#x60;. | 
 **ClusterId** | **string** | Unique 24-hexadecimal digit string that identifies the cluster with the snapshot you want to return. | 
-**DailySnapshotRetentionDays** | **int** | Quantity of time to keep daily snapshots. MongoDB Cloud expresses this value in days. Set this value to &#x60;0&#x60; to disable daily snapshot retention. | 
+**DailySnapshotRetentionDays** | **int** | Quantity of time to keep daily snapshots. MongoDB Cloud expresses this value in days. Set this value to &#x60;0&#x60; to disable daily snapshot retention. Possible values are &#x60;0&#x60;, &#x60;3&#x60;, &#x60;4&#x60;, &#x60;5&#x60;, &#x60;6&#x60;, &#x60;7&#x60;, &#x60;15&#x60;, &#x60;30&#x60;, &#x60;60&#x60;, &#x60;90&#x60;, &#x60;120&#x60;, &#x60;180&#x60;, and &#x60;360&#x60;. | 
 **GroupId** | **string** | Unique 24-hexadecimal digit string that identifies the project that contains the cluster. | [readonly] 
 **Links** | Pointer to [**[]Link**](Link.md) | List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships. | [optional] [readonly] 
-**MonthlySnapshotRetentionMonths** | **int** | Number of months that MongoDB Cloud must keep monthly snapshots. Set this value to &#x60;0&#x60; to disable monthly snapshot retention. | 
+**MonthlySnapshotRetentionMonths** | **int** | Number of months that MongoDB Cloud must keep monthly snapshots. Set this value to &#x60;0&#x60; to disable monthly snapshot retention. Possible values are &#x60;0&#x60;, &#x60;1&#x60;, &#x60;2&#x60;, &#x60;3&#x60;, &#x60;4&#x60;, &#x60;5&#x60;, &#x60;6&#x60;, &#x60;7&#x60;, &#x60;8&#x60;, &#x60;9&#x60;, &#x60;10&#x60;, &#x60;11&#x60;, &#x60;12&#x60;, &#x60;13&#x60;, &#x60;18&#x60;, &#x60;24&#x60;, and &#x60;36&#x60;. | 
 **PointInTimeWindowHours** | **int** | Number of hours before the current time from which MongoDB Cloud can create a Continuous Cloud Backup snapshot. | 
-**SnapshotIntervalHours** | **int** | Number of hours that must elapse before taking another snapshot. | 
-**SnapshotRetentionDays** | **int** | Number of days that MongoDB Cloud must keep recent snapshots. | 
-**WeeklySnapshotRetentionWeeks** | **int** | Number of weeks that MongoDB Cloud must keep weekly snapshots. Set this value to &#x60;0&#x60; to disable weekly snapshot retention. | 
+**SnapshotIntervalHours** | **int** | Number of hours that must elapse before taking another snapshot. Possible values are &#x60;6&#x60;, &#x60;8&#x60;, &#x60;12&#x60;, and &#x60;24&#x60;. | 
+**SnapshotRetentionDays** | **int** | Number of days that MongoDB Cloud must keep recent snapshots. Possible values are &#x60;2&#x60;, &#x60;3&#x60;, &#x60;4&#x60;, and &#x60;5&#x60;. | 
+**WeeklySnapshotRetentionWeeks** | **int** | Number of weeks that MongoDB Cloud must keep weekly snapshots. Set this value to &#x60;0&#x60; to disable weekly snapshot retention. Possible values are &#x60;0&#x60;, &#x60;1&#x60;, &#x60;2&#x60;, &#x60;3&#x60;, &#x60;4&#x60;, &#x60;5&#x60;, &#x60;6&#x60;, &#x60;7&#x60;, &#x60;8&#x60;, &#x60;12&#x60;, &#x60;16&#x60;, &#x60;20&#x60;, &#x60;24&#x60;, and &#x60;52&#x60;. | 
 
 ## Methods
 

@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **Links** | Pointer to [**[]Link**](Link.md) | List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships. | [optional] [readonly] 
 **Prefix** | Pointer to **string** | Prefix used for all blob storage objects uploaded as part of the Export Job. | [optional] [readonly] 
 **SnapshotId** | Pointer to **string** | Unique 24-hexadecimal character string that identifies the snapshot. | [optional] 
-**State** | Pointer to **string** | State of the Export Job. | [optional] [readonly] 
+**State** | Pointer to **string** | State of the Export Job. Possible values are &#x60;Cancelled&#x60;, &#x60;Failed&#x60;, &#x60;InProgress&#x60;, &#x60;Queued&#x60;, and &#x60;Successful&#x60;. | [optional] [readonly] 
 **StateReason** | Pointer to [**StateReason**](StateReason.md) |  | [optional] 
 
 ## Methods

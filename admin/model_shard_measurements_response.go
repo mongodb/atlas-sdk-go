@@ -14,7 +14,7 @@ type ShardMeasurementsResponse struct {
 	// Date and time at which the window ends. This parameter expresses its value in the ISO 8601 timestamp format in UTC.
 	// Read only field.
 	End time.Time `json:"end"`
-	// Interval between consecutive data points, in ISO 8601 duration format. Either the requested `granularity` or, when none was requested, the resolution MongoDB Cloud chose for the width of the window.
+	// Interval between consecutive data points, in ISO 8601 duration format. Either the requested `granularity` or, when none was requested, the resolution MongoDB Cloud chose for the width of the window. Possible values are `PT30S`, `PT1M`, `PT3M`, `PT15M`, `PT1H`, and `PT3H`.
 	// Read only field.
 	Granularity string `json:"granularity"`
 	// Unique 24-hexadecimal digit string that identifies the project.

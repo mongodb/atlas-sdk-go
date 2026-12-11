@@ -4,9 +4,9 @@ package admin
 
 // DataLakeDataProcessRegion Information about the cloud provider region to which the Federated Database Instance routes client connections.
 type DataLakeDataProcessRegion struct {
-	// Name of the cloud service that hosts the Federated Database Instance's infrastructure.
+	// Name of the cloud service that hosts the Federated Database Instance's infrastructure. Possible values are `AWS`, `AZURE`, and `GCP`.
 	CloudProvider string `json:"cloudProvider"`
-	// Name of the region to which the data lake routes client connections.
+	// Name of the region to which the data lake routes client connections. Possible values are `SYDNEY_AUS`, `MUMBAI_IND`, `FRANKFURT_DEU`, `DUBLIN_IRL`, `LONDON_GBR`, `VIRGINIA_USA`, `OREGON_USA`, `SAOPAULO_BRA`, `MONTREAL_CAN`, `TOKYO_JPN`, `SEOUL_KOR`, `SINGAPORE_SGP`, `AMSTERDAM_NLD`, `IOWA_USA`, and `BELGIUM_EU`.
 	Region string `json:"region"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

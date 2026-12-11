@@ -4,7 +4,7 @@ package admin
 
 // ApiAtlasModifyEndpointServiceRequest struct for ApiAtlasModifyEndpointServiceRequest
 type ApiAtlasModifyEndpointServiceRequest struct {
-	// Human-readable label that identifies the cloud service provider for the private endpoint service which you want to update.
+	// Human-readable label that identifies the cloud service provider for the private endpoint service which you want to update. Possible values are `AWS`.
 	CloudProvider string `json:"cloudProvider"`
 	// List of regions that the endpoint service supports. Native cross region support is implemented for AWS only.
 	SupportedRemoteRegions *[]string `json:"supportedRemoteRegions,omitempty"`

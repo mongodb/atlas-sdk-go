@@ -25,7 +25,7 @@ type VPCPeeringConnection struct {
 	// List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.
 	// Read only field.
 	Links *[]Link `json:"links,omitempty"`
-	// The local status of the VPC Peering Connection.
+	// The local status of the VPC Peering Connection. Possible values are `NONE`, `SCAN_FAILED`, `UPDATE_FAILED`, `REQUEST_ACCEPT`, `ACCEPT_REQUESTED`, `REQUEST_REJECT`, `REJECT_REQUESTED`, `REQUEST_DELETE`, `DELETE_REQUESTED`, and `ACTIVE`.
 	LocalStatus *string `json:"localStatus,omitempty"`
 	// Unique VPC Peering Connection name.
 	Name *string `json:"name,omitempty"`

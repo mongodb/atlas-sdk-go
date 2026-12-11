@@ -14,10 +14,10 @@ type StreamsFailoverConnection struct {
 	Name *string `json:"name,omitempty"`
 	// Connection region.
 	Region *string `json:"region,omitempty"`
-	// Connection state.
+	// Connection state. Possible values are `PENDING`, `READY`, `DELETING`, and `FAILED`.
 	// Read only field.
 	State *string `json:"state,omitempty"`
-	// Connection type.
+	// Connection type. Possible values are `Kafka` and `Cluster`.
 	Type *string `json:"type,omitempty"`
 	// Unique 24-hexadecimal digit string that identifies the project that contains the configured cluster. Required if the ID does not match the project containing the streams workspace. You must first enable the organization setting.
 	ClusterGroupId *string `json:"clusterGroupId,omitempty"`

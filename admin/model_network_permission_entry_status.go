@@ -4,7 +4,7 @@ package admin
 
 // NetworkPermissionEntryStatus struct for NetworkPermissionEntryStatus
 type NetworkPermissionEntryStatus struct {
-	// State of the access list entry when MongoDB Cloud made this request.  `ACTIVE`: This access list entry applies to all relevant cloud providers.  `PENDING`: MongoDB Cloud has started to add access list entry. This access list entry may not apply to all cloud providers at the time of this request.  `FAILED`: MongoDB Cloud didn't succeed in adding this access list entry.
+	// State of the access list entry when MongoDB Cloud made this request.  `ACTIVE`: This access list entry applies to all relevant cloud providers.  `PENDING`: MongoDB Cloud has started to add access list entry. This access list entry may not apply to all cloud providers at the time of this request.  `FAILED`: MongoDB Cloud didn't succeed in adding this access list entry. Possible values are `PENDING`, `FAILED`, and `ACTIVE`.
 	// Read only field.
 	STATUS string `json:"STATUS"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

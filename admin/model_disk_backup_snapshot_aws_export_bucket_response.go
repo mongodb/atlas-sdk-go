@@ -8,7 +8,7 @@ type DiskBackupSnapshotAWSExportBucketResponse struct {
 	Id string `json:"_id"`
 	// The name of the AWS S3 Bucket, Azure Storage Container, or Google Cloud Storage Bucket that Snapshots are exported to.
 	BucketName string `json:"bucketName"`
-	// Human-readable label that identifies the cloud provider.
+	// Human-readable label that identifies the cloud provider. Possible values are `AWS`, `AZURE`, and `GCP`.
 	CloudProvider string `json:"cloudProvider"`
 	// Unique 24-hexadecimal character string that identifies the Unified AWS Access role ID that MongoDB Cloud uses to access the AWS S3 bucket.
 	IamRoleId string `json:"iamRoleId"`

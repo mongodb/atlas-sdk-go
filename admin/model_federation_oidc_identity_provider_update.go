@@ -6,7 +6,7 @@ package admin
 type FederationOidcIdentityProviderUpdate struct {
 	// Identifier of the intended recipient of the token.
 	Audience *string `json:"audience,omitempty"`
-	// Indicates whether authorization is granted based on group membership or user ID.
+	// Indicates whether authorization is granted based on group membership or user ID. Possible values are `GROUP` and `USER`.
 	AuthorizationType *string `json:"authorizationType,omitempty"`
 	// The description of the identity provider.
 	Description *string `json:"description,omitempty"`
@@ -14,11 +14,11 @@ type FederationOidcIdentityProviderUpdate struct {
 	DisplayName *string `json:"displayName,omitempty"`
 	// Identifier of the claim which contains IdP Group IDs in the token.
 	GroupsClaim *string `json:"groupsClaim,omitempty"`
-	// String enum that indicates the type of the identity provider. Default is WORKFORCE.
+	// String enum that indicates the type of the identity provider. Default is WORKFORCE. Possible values are `WORKFORCE` and `WORKLOAD`.
 	IdpType *string `json:"idpType,omitempty"`
 	// Unique string that identifies the issuer of the SAML Assertion or OIDC metadata/discovery document URL.
 	IssuerUri *string `json:"issuerUri,omitempty"`
-	// String enum that indicates the protocol of the identity provider. Either SAML or OIDC.
+	// String enum that indicates the protocol of the identity provider. Either SAML or OIDC. Possible values are `SAML` and `OIDC`.
 	Protocol *string `json:"protocol,omitempty"`
 	// Identifier of the claim which contains the user ID in the token.
 	UserClaim *string `json:"userClaim,omitempty"`

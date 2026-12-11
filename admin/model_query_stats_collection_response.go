@@ -4,7 +4,7 @@ package admin
 
 // QueryStatsCollectionResponse How `queryStats` entries were collected on this cluster's processes. Reflects the collection mode of the cluster's processes regardless of any host or process type filters in the request. Omitted when the collection mode cannot be determined. Sample-based collection requires MongoDB 9.0 or later but may not be enabled on every such cluster; this reflects the mode in effect on the cluster.
 type QueryStatsCollectionResponse struct {
-	// Method used to collect `queryStats` entries on the cluster's processes.
+	// Method used to collect `queryStats` entries on the cluster's processes. Possible values are `RATE_LIMITED` and `SAMPLED`.
 	// Read only field.
 	Mode string `json:"mode"`
 	// Fraction of operations recorded. Dividing reported counts by this rate yields an unbiased estimate of the true totals.

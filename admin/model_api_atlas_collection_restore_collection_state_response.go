@@ -14,7 +14,7 @@ type ApiAtlasCollectionRestoreCollectionStateResponse struct {
 	// Source namespace that was requested to restore.
 	// Read only field.
 	SourceNamespace *string `json:"sourceNamespace,omitempty"`
-	// Current state of this collection within the restore job.
+	// Current state of this collection within the restore job. Possible values are `NOT_STARTED`, `IN_PROGRESS`, `FINALIZING`, `NOT_FOUND`, `UNSUPPORTED`, `SUCCESSFUL`, `ROLLBACK`, `NOT_RESTORED`, and `FAILED`.
 	// Read only field.
 	State *string `json:"state,omitempty"`
 	// Requested target namespace for the restored collection.

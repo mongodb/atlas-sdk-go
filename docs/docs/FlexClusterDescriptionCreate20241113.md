@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DatabaseEdition** | Pointer to **string** | Available in Public Preview: Optional field that indicates whether your tenant cluster will be upgraded to Atlas INFINITE or CORE. | [optional] 
+**DatabaseEdition** | Pointer to **string** | Available in Public Preview: Optional field that indicates whether your tenant cluster will be upgraded to Atlas INFINITE or CORE. Possible values are &#x60;CORE&#x60; and &#x60;INFINITE&#x60;. | [optional] 
 **Links** | Pointer to [**[]Link**](Link.md) | List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships. | [optional] [readonly] 
 **Name** | **string** | Human-readable label that identifies the instance. | 
 **ProviderSettings** | [**FlexProviderSettingsCreate20241113**](FlexProviderSettingsCreate20241113.md) |  | 

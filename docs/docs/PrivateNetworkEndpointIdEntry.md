@@ -10,10 +10,10 @@ Name | Type | Description | Notes
 **CustomerEndpointIPAddress** | Pointer to **string** | IP address used to connect to the Azure private endpoint. | [optional] 
 **EndpointId** | **string** | Unique string that identifies the private endpoint. For AWS, this is a 22-character alphanumeric string in the format &#x60;vpce-&lt;17 hex characters&gt;&#x60;. For Azure, this is the full resource ID in the format &#x60;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateEndpoints/{endpointName}&#x60;. | 
 **ErrorMessage** | Pointer to **string** | Error message describing a failure approving the private endpoint request. | [optional] 
-**Provider** | Pointer to **string** | Human-readable label that identifies the cloud service provider. Atlas Data Lake supports Amazon Web Services and Azure. | [optional] [default to "AWS"]
+**Provider** | Pointer to **string** | Human-readable label that identifies the cloud service provider. Atlas Data Lake supports Amazon Web Services and Azure. Possible values are &#x60;AWS&#x60; and &#x60;AZURE&#x60;. | [optional] [default to "AWS"]
 **Region** | Pointer to **string** | Human-readable label to identify the region of customer&#39;s VPC endpoint. If defined, you must also specify a value for &#x60;customerEndpointDNSName&#x60;. | [optional] 
-**Status** | Pointer to **string** | Status of the private endpoint connection request. | [optional] 
-**Type** | Pointer to **string** | Human-readable label that identifies the resource type associated with this private endpoint. | [optional] [default to "DATA_LAKE"]
+**Status** | Pointer to **string** | Status of the private endpoint connection request. Possible values are &#x60;PENDING&#x60;, &#x60;OK&#x60;, &#x60;FAILED&#x60;, and &#x60;DELETING&#x60;. | [optional] 
+**Type** | Pointer to **string** | Human-readable label that identifies the resource type associated with this private endpoint. Possible values are &#x60;DATA_LAKE&#x60;. | [optional] [default to "DATA_LAKE"]
 
 ## Methods
 

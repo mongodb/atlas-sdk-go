@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **EndTime** | Pointer to **string** | Time of day at which the balancing window ends, in 24-hour &#x60;HH:MM&#x60; format as configured on the cluster. Present only when &#x60;status&#x60; is &#x60;CONFIGURED&#x60;. | [optional] [readonly] 
 **StartTime** | Pointer to **string** | Time of day at which the balancing window starts, in 24-hour &#x60;HH:MM&#x60; format as configured on the cluster. Present only when &#x60;status&#x60; is &#x60;CONFIGURED&#x60;. | [optional] [readonly] 
-**Status** | **string** | State of the balancing window. &#x60;CONFIGURED&#x60; means the cluster restricts balancing to the interval between &#x60;startTime&#x60; and &#x60;endTime&#x60;. &#x60;NOT_CONFIGURED&#x60; means the balancer may run at any time. &#x60;FAILED_INITIAL_METRIC_PENDING&#x60; means MongoDB Cloud has not yet collected balancer metrics for a recently created or converted cluster. &#x60;FAILED_TO_DETERMINE&#x60; means the window could not be resolved. | [readonly] 
+**Status** | **string** | State of the balancing window. &#x60;CONFIGURED&#x60; means the cluster restricts balancing to the interval between &#x60;startTime&#x60; and &#x60;endTime&#x60;. &#x60;NOT_CONFIGURED&#x60; means the balancer may run at any time. &#x60;FAILED_INITIAL_METRIC_PENDING&#x60; means MongoDB Cloud has not yet collected balancer metrics for a recently created or converted cluster. &#x60;FAILED_TO_DETERMINE&#x60; means the window could not be resolved. Possible values are &#x60;CONFIGURED&#x60;, &#x60;NOT_CONFIGURED&#x60;, &#x60;FAILED_TO_DETERMINE&#x60;, and &#x60;FAILED_INITIAL_METRIC_PENDING&#x60;. | [readonly] 
 
 ## Methods
 

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Type** | **string** | Authentication type discriminator. Specifies the authentication mechanism for Confluent Schema Registry. | 
+**Type** | **string** | Authentication type discriminator. Specifies the authentication mechanism for Confluent Schema Registry. Possible values are &#x60;USER_INFO&#x60; and &#x60;SASL_INHERIT&#x60;. | 
 **Password** | Pointer to **string** | Password or Private Key for authentication. | [optional] 
 **Username** | Pointer to **string** | Username or Public Key for authentication. | [optional] 
 

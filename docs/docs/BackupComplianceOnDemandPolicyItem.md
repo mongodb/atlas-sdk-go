@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**FrequencyInterval** | **int** | Number that indicates the frequency interval for a set of snapshots. MongoDB Cloud ignores this setting for non-hourly policy items in Backup Compliance Policy settings. | 
-**FrequencyType** | **string** | Human-readable label that identifies the frequency type associated with the backup policy. | 
+**FrequencyInterval** | **int** | Number that indicates the frequency interval for a set of snapshots. MongoDB Cloud ignores this setting for non-hourly policy items in Backup Compliance Policy settings. Possible values are &#x60;0&#x60;, &#x60;1&#x60;, &#x60;2&#x60;, &#x60;3&#x60;, &#x60;4&#x60;, &#x60;5&#x60;, &#x60;6&#x60;, &#x60;7&#x60;, &#x60;8&#x60;, &#x60;9&#x60;, &#x60;10&#x60;, &#x60;11&#x60;, &#x60;12&#x60;, &#x60;13&#x60;, &#x60;14&#x60;, &#x60;15&#x60;, &#x60;16&#x60;, &#x60;17&#x60;, &#x60;18&#x60;, &#x60;19&#x60;, &#x60;20&#x60;, &#x60;21&#x60;, &#x60;22&#x60;, &#x60;23&#x60;, &#x60;24&#x60;, &#x60;25&#x60;, &#x60;26&#x60;, &#x60;27&#x60;, &#x60;28&#x60;, and &#x60;40&#x60;. | 
+**FrequencyType** | **string** | Human-readable label that identifies the frequency type associated with the backup policy. Possible values are &#x60;ondemand&#x60;. | 
 **Id** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies this backup policy item. | [optional] [readonly] 
-**RetentionUnit** | **string** | Unit of time in which MongoDB Cloud measures snapshot retention. | 
+**RetentionUnit** | **string** | Unit of time in which MongoDB Cloud measures snapshot retention. Possible values are &#x60;days&#x60;, &#x60;weeks&#x60;, &#x60;months&#x60;, and &#x60;years&#x60;. | 
 **RetentionValue** | **int** | Duration in days, weeks, months, or years that MongoDB Cloud retains the snapshot. For less frequent policy items, MongoDB Cloud requires that you specify a value greater than or equal to the value specified for more frequent policy items.  For example: If the hourly policy item specifies a retention of two days, you must specify two days or greater for the retention of the weekly policy item. | 
 
 ## Methods

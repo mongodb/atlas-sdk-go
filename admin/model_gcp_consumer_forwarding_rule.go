@@ -10,7 +10,7 @@ type GCPConsumerForwardingRule struct {
 	// One Private Internet Protocol version 4 (IPv4) address to which this Google Cloud consumer forwarding rule resolves.
 	// Read only field.
 	IpAddress *string `json:"ipAddress,omitempty"`
-	// State of the MongoDB Cloud endpoint group when MongoDB Cloud received this request.
+	// State of the MongoDB Cloud endpoint group when MongoDB Cloud received this request. Possible values are `INITIATING`, `AVAILABLE`, `FAILED`, and `DELETING`.
 	// Read only field.
 	Status *string `json:"status,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

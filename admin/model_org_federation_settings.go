@@ -13,7 +13,7 @@ type OrgFederationSettings struct {
 	Id *string `json:"id,omitempty"`
 	// Legacy 20-hexadecimal digit string that identifies the identity provider connected to this organization.
 	IdentityProviderId *string `json:"identityProviderId,omitempty"`
-	// String enum that indicates whether the identity provider is active.
+	// String enum that indicates whether the identity provider is active. Possible values are `ACTIVE` and `INACTIVE`.
 	IdentityProviderStatus *string `json:"identityProviderStatus,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

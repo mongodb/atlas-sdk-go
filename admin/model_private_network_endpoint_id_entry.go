@@ -16,13 +16,13 @@ type PrivateNetworkEndpointIdEntry struct {
 	EndpointId string `json:"endpointId"`
 	// Error message describing a failure approving the private endpoint request.
 	ErrorMessage *string `json:"errorMessage,omitempty"`
-	// Human-readable label that identifies the cloud service provider. Atlas Data Lake supports Amazon Web Services and Azure.
+	// Human-readable label that identifies the cloud service provider. Atlas Data Lake supports Amazon Web Services and Azure. Possible values are `AWS` and `AZURE`.
 	Provider *string `json:"provider,omitempty"`
 	// Human-readable label to identify the region of customer's VPC endpoint. If defined, you must also specify a value for `customerEndpointDNSName`.
 	Region *string `json:"region,omitempty"`
-	// Status of the private endpoint connection request.
+	// Status of the private endpoint connection request. Possible values are `PENDING`, `OK`, `FAILED`, and `DELETING`.
 	Status *string `json:"status,omitempty"`
-	// Human-readable label that identifies the resource type associated with this private endpoint.
+	// Human-readable label that identifies the resource type associated with this private endpoint. Possible values are `DATA_LAKE`.
 	Type *string `json:"type,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

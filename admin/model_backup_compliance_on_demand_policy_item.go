@@ -4,14 +4,14 @@ package admin
 
 // BackupComplianceOnDemandPolicyItem Specifications for on-demand policy.
 type BackupComplianceOnDemandPolicyItem struct {
-	// Number that indicates the frequency interval for a set of snapshots. MongoDB Cloud ignores this setting for non-hourly policy items in Backup Compliance Policy settings.
+	// Number that indicates the frequency interval for a set of snapshots. MongoDB Cloud ignores this setting for non-hourly policy items in Backup Compliance Policy settings. Possible values are `0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, `19`, `20`, `21`, `22`, `23`, `24`, `25`, `26`, `27`, `28`, and `40`.
 	FrequencyInterval int `json:"frequencyInterval"`
-	// Human-readable label that identifies the frequency type associated with the backup policy.
+	// Human-readable label that identifies the frequency type associated with the backup policy. Possible values are `ondemand`.
 	FrequencyType string `json:"frequencyType"`
 	// Unique 24-hexadecimal digit string that identifies this backup policy item.
 	// Read only field.
 	Id *string `json:"id,omitempty"`
-	// Unit of time in which MongoDB Cloud measures snapshot retention.
+	// Unit of time in which MongoDB Cloud measures snapshot retention. Possible values are `days`, `weeks`, `months`, and `years`.
 	RetentionUnit string `json:"retentionUnit"`
 	// Duration in days, weeks, months, or years that MongoDB Cloud retains the snapshot. For less frequent policy items, MongoDB Cloud requires that you specify a value greater than or equal to the value specified for more frequent policy items.  For example: If the hourly policy item specifies a retention of two days, you must specify two days or greater for the retention of the weekly policy item.
 	RetentionValue int `json:"retentionValue"`

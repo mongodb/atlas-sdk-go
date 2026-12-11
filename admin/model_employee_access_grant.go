@@ -10,7 +10,7 @@ import (
 type EmployeeAccessGrant struct {
 	// Expiration date for the employee access grant. This parameter expresses its value in the ISO 8601 timestamp format in UTC.
 	ExpirationTime time.Time `json:"expirationTime"`
-	// Level of access to grant to MongoDB Employees.
+	// Level of access to grant to MongoDB Employees. Possible values are `CLUSTER_DATABASE_LOGS`, `CLUSTER_INFRASTRUCTURE`, and `CLUSTER_INFRASTRUCTURE_AND_APP_SERVICES_SYNC_DATA`.
 	GrantType string `json:"grantType"`
 	// List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.
 	// Read only field.

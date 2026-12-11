@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AggregationTemporality** | **string** | The temporality to send to the metric integration. | 
-**AuthType** | **string** | Authentication method the integration uses when exporting metrics to the endpoint. | 
+**AggregationTemporality** | **string** | The temporality to send to the metric integration. Possible values are &#x60;DELTA&#x60; and &#x60;CUMULATIVE&#x60;. | 
+**AuthType** | **string** | Authentication method the integration uses when exporting metrics to the endpoint. Possible values are &#x60;HEADER&#x60; and &#x60;OAUTH2&#x60;. | 
 **Endpoint** | **string** | OpenTelemetry collector endpoint URL. | 
 **HeadersRedacted** | Pointer to [**[]RedactedHeader**](RedactedHeader.md) | HTTP headers for authentication and configuration. Values are redacted and never returned in plaintext. | [optional] [readonly] 
-**IntegrationType** | **string** | Type of metric integration. Identifies which protocol will be used for the integration. | 
+**IntegrationType** | **string** | Type of metric integration. Identifies which protocol will be used for the integration. Possible values are &#x60;OTEL&#x60;. | 
 **MetricIntegrationId** | **string** | Unique identifier of the metric integration configuration. | [readonly] 
 **MetricSelection** | **[]string** | Array of metric categories to export. Determines which types of metrics are sent to the integration. | 
 **Oauth** | Pointer to [**OAuthConfigResponse**](OAuthConfigResponse.md) |  | [optional] 
-**ProviderType** | **string** | The provider type for the metric integration. Identifies the third-party service provider. | 
+**ProviderType** | **string** | The provider type for the metric integration. Identifies the third-party service provider. Possible values are &#x60;CUSTOM&#x60;, &#x60;DATADOG&#x60;, &#x60;DYNATRACE&#x60;, and &#x60;NEW_RELIC&#x60;. | 
 
 ## Methods
 

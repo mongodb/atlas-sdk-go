@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**FieldName** | **string** | Name of the parameter in the target object that MongoDB Cloud checks. The parameter must match all rules for MongoDB Cloud to check for alert configurations. | 
-**Operator** | **string** | Comparison operator to apply when checking the current metric value against **matcher[n].value**. The &#x60;REGEX&#x60; operator only supports inclusive matches. Use the &#x60;NOT_CONTAINS&#x60; operator to exclude values. | 
+**FieldName** | **string** | Name of the parameter in the target object that MongoDB Cloud checks. The parameter must match all rules for MongoDB Cloud to check for alert configurations. Possible values are &#x60;ENDPOINT_ID&#x60;. | 
+**Operator** | **string** | Comparison operator to apply when checking the current metric value against **matcher[n].value**. The &#x60;REGEX&#x60; operator only supports inclusive matches. Use the &#x60;NOT_CONTAINS&#x60; operator to exclude values. Possible values are &#x60;EQUALS&#x60;, &#x60;CONTAINS&#x60;, &#x60;STARTS_WITH&#x60;, &#x60;ENDS_WITH&#x60;, &#x60;NOT_EQUALS&#x60;, &#x60;NOT_CONTAINS&#x60;, and &#x60;REGEX&#x60;. | 
 **Value** | **string** | Value to match or exceed using the specified &#x60;matchers.operator&#x60;. | 
 
 ## Methods

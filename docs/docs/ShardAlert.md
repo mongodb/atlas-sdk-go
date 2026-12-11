@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Message** | **string** | Human-readable description of the condition that triggered this alert. | [readonly] 
-**Severity** | **string** | Severity that MongoDB Cloud assigned to this alert. | [readonly] 
+**Severity** | **string** | Severity that MongoDB Cloud assigned to this alert. Possible values are &#x60;INFO&#x60;, &#x60;WARNING&#x60;, &#x60;ERROR&#x60;, and &#x60;CRITICAL&#x60;. | [readonly] 
 
 ## Methods
 

@@ -26,7 +26,7 @@ type ShardKeyAnalysisResponse struct {
 	// Flag that indicates whether the index supporting the candidate shard key enforces a uniqueness constraint.
 	// Read only field.
 	IsUnique *bool `json:"isUnique,omitempty"`
-	// Whether the shard key value increases or decreases with the order in which documents were inserted. A monotonically changing shard key directs all inserts to one shard. `UNKNOWN` indicates that MongoDB Cloud could not determine monotonicity, which happens when the shard key has no supporting index or the collection is clustered.
+	// Whether the shard key value increases or decreases with the order in which documents were inserted. A monotonically changing shard key directs all inserts to one shard. `UNKNOWN` indicates that MongoDB Cloud could not determine monotonicity, which happens when the shard key has no supporting index or the collection is clustered. Possible values are `MONOTONIC`, `NOT_MONOTONIC`, and `UNKNOWN`.
 	// Read only field.
 	Monotonicity *string `json:"monotonicity,omitempty"`
 	// Shard key values that occur most frequently in the sampled documents, with how often each occurs. MongoDB Cloud returns this parameter only to callers that can read the collection's data, because it carries values out of the collection rather than statistics about them.

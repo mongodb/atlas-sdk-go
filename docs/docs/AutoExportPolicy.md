@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ExportBucketId** | Pointer to **string** | Unique 24-hexadecimal character string that identifies the Export Bucket. | [optional] 
-**FrequencyType** | Pointer to **string** | Human-readable label that indicates the rate at which the export policy item occurs. | [optional] 
+**FrequencyType** | Pointer to **string** | Human-readable label that indicates the rate at which the export policy item occurs. Possible values are &#x60;monthly&#x60; and &#x60;yearly&#x60;. | [optional] 
 
 ## Methods
 

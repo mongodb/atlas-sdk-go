@@ -8,14 +8,14 @@ Name | Type | Description | Notes
 **Collections** | Pointer to [**[]ApiAtlasRestoreCollectionNamespace**](ApiAtlasRestoreCollectionNamespace.md) | List of collections to restore (up to 100 items). | [optional] 
 **DatabaseSuffix** | Pointer to **string** | Optional suffix applied to restored database names. | [optional] 
 **Databases** | Pointer to [**[]ApiAtlasRestoreDatabaseNamespace**](ApiAtlasRestoreDatabaseNamespace.md) | List of databases to restore (up to 100 items). | [optional] 
-**IndexStrategy** | **string** | Strategy for restoring indexes (all, none, or all except TTL). | 
+**IndexStrategy** | **string** | Strategy for restoring indexes (all, none, or all except TTL). Possible values are &#x60;ALL&#x60;, &#x60;NONE&#x60;, and &#x60;ALL_EXCEPT_TTL&#x60;. | 
 **OplogInc** | Pointer to **int** | Oplog increment for point-in-time restore. | [optional] 
 **OplogTs** | Pointer to **int** | Oplog timestamp (seconds part) for point-in-time restore. | [optional] 
 **PointInTimeUtcSeconds** | Pointer to **int** | Point-in-time restore time in seconds since UNIX epoch. | [optional] 
 **SnapshotId** | Pointer to **string** | ID of the snapshot to restore. | [optional] 
 **TargetClusterName** | **string** | Target cluster name. | 
 **TargetGroupId** | **string** | Unique 24-hexadecimal digit string that identifies the target group. | 
-**WriteStrategy** | **string** | Strategy for writing data on the target (create as new or overwrite existing). With &#x60;OVERWRITE_EXISTING&#x60;, any writes to the affected databases or collections during the restore will be lost when the existing namespaces are dropped and replaced. To avoid data loss, stop writes to the affected namespaces before starting the restore. | 
+**WriteStrategy** | **string** | Strategy for writing data on the target (create as new or overwrite existing). With &#x60;OVERWRITE_EXISTING&#x60;, any writes to the affected databases or collections during the restore will be lost when the existing namespaces are dropped and replaced. To avoid data loss, stop writes to the affected namespaces before starting the restore. Possible values are &#x60;CREATE_NEW&#x60; and &#x60;OVERWRITE_EXISTING&#x60;. | 
 
 ## Methods
 

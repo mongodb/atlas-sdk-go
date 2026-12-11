@@ -14,7 +14,7 @@ type DiskBackupSnapshotRestoreJob struct {
 	// Information on the restore job for each replica set in the sharded cluster.
 	// Read only field.
 	Components *[]DiskBackupRestoreMember `json:"components,omitempty"`
-	// Human-readable label that categorizes the restore job to create.
+	// Human-readable label that categorizes the restore job to create. Possible values are `automated`, `download`, and `pointInTime`.
 	DeliveryType string `json:"deliveryType"`
 	// One or more Uniform Resource Locators (URLs) that point to the compressed snapshot files for manual download. MongoDB Cloud returns this parameter when `\"deliveryType\" : \"download\"`.
 	// Read only field.

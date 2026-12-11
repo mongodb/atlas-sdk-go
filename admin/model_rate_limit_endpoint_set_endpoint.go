@@ -4,7 +4,7 @@ package admin
 
 // RateLimitEndpointSetEndpoint struct for RateLimitEndpointSetEndpoint
 type RateLimitEndpointSetEndpoint struct {
-	// The HTTP method of the endpoint.
+	// The HTTP method of the endpoint. Possible values are `GET`, `POST`, `PUT`, `DELETE`, and `PATCH`.
 	Method *string `json:"method,omitempty"`
 	// The URL path of the endpoint.
 	Path *string `json:"path,omitempty"`

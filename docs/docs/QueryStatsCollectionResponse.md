@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Mode** | **string** | Method used to collect &#x60;queryStats&#x60; entries on the cluster&#39;s processes. | [readonly] 
+**Mode** | **string** | Method used to collect &#x60;queryStats&#x60; entries on the cluster&#39;s processes. Possible values are &#x60;RATE_LIMITED&#x60; and &#x60;SAMPLED&#x60;. | [readonly] 
 **SampleRate** | Pointer to **float64** | Fraction of operations recorded. Dividing reported counts by this rate yields an unbiased estimate of the true totals. | [optional] [readonly] 
 **RateLimitPerSecond** | Pointer to **int** | Maximum read queries recorded per second. | [optional] [readonly] 
 

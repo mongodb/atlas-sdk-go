@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Code** | **string** | Reason that the shard key analysis failed. MongoDB Cloud may report additional values in the future without a new resource version, so treat a value this description does not list as a generic failure. | [readonly] 
+**Code** | **string** | Reason that the shard key analysis failed. MongoDB Cloud may report additional values in the future without a new resource version, so treat a value this description does not list as a generic failure. Possible values are &#x60;NAMESPACE_NOT_FOUND&#x60;, &#x60;COLLECTION_EMPTY&#x60;, &#x60;TIMESERIES_COLLECTION_UNSUPPORTED&#x60;, &#x60;SHARD_KEY_MISSING_SUPPORTING_INDEX&#x60;, &#x60;INSUFFICIENT_CARDINALITY_FOR_DISTRIBUTION&#x60;, &#x60;SHARD_KEY_CONTAINS_ARRAY_FIELD&#x60;, &#x60;SUPPORTING_INDEX_NOT_ASCENDING&#x60;, &#x60;SUPPORTING_INDEX_AMBIGUOUS&#x60;, &#x60;SHARD_KEY_ANALYSIS_TIMED_OUT&#x60;, and &#x60;SHARD_KEY_ANALYSIS_FAILED&#x60;. | [readonly] 
 **Message** | **string** | Human-readable explanation of the failure. This message describes the classified failure and is not the raw error text from the cluster. | [readonly] 
-**RetryStrategy** | Pointer to **string** | How to retry a failed shard key analysis. &#x60;BACKOFF&#x60; indicates that resubmitting the same request after a delay may succeed. &#x60;NONE&#x60; indicates that the failure describes the collection or the candidate shard key and that resubmitting the same request will fail the same way. | [optional] [readonly] 
+**RetryStrategy** | Pointer to **string** | How to retry a failed shard key analysis. &#x60;BACKOFF&#x60; indicates that resubmitting the same request after a delay may succeed. &#x60;NONE&#x60; indicates that the failure describes the collection or the candidate shard key and that resubmitting the same request will fail the same way. Possible values are &#x60;BACKOFF&#x60; and &#x60;NONE&#x60;. | [optional] [readonly] 
 **Retryable** | **bool** | Flag that indicates whether submitting the same request again may succeed. This flag is &#x60;false&#x60; when the failure describes the collection or the candidate shard key, because the same request then fails the same way. | [readonly] 
 
 ## Methods

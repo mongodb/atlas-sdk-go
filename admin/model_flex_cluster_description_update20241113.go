@@ -4,7 +4,7 @@ package admin
 
 // FlexClusterDescriptionUpdate20241113 Settings that you can specify when you update a flex cluster.
 type FlexClusterDescriptionUpdate20241113 struct {
-	// Available in Public Preview: Optional field that indicates whether your tenant cluster will be upgraded to Atlas INFINITE or CORE.
+	// Available in Public Preview: Optional field that indicates whether your tenant cluster will be upgraded to Atlas INFINITE or CORE. Possible values are `CORE` and `INFINITE`.
 	DatabaseEdition *string `json:"databaseEdition,omitempty"`
 	// List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.
 	// Read only field.

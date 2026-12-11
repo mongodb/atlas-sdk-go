@@ -4,11 +4,11 @@ package admin
 
 // ShardingInsightsResponse Cluster-level sharding state of one sharded cluster: shard count, balancer state, config server availability, and the configured balancing window.
 type ShardingInsightsResponse struct {
-	// State of the cluster balancer. `BALANCING` means a balancer round is in progress. `IDLE` means the balancer is enabled and no round is in progress. `DISABLED` means the balancer is turned off. `FAILED_TO_DETERMINE` means the balancer state could not be resolved.
+	// State of the cluster balancer. `BALANCING` means a balancer round is in progress. `IDLE` means the balancer is enabled and no round is in progress. `DISABLED` means the balancer is turned off. `FAILED_TO_DETERMINE` means the balancer state could not be resolved. Possible values are `BALANCING`, `IDLE`, `DISABLED`, and `FAILED_TO_DETERMINE`.
 	// Read only field.
 	BalancerState   string                          `json:"balancerState"`
 	BalancingWindow ShardingInsightsBalancingWindow `json:"balancingWindow"`
-	// Availability of the cluster's config servers. `AVAILABLE` means at least one config server reported recently. `UNAVAILABLE` means config servers exist but none has reported recently. `FAILED_TO_DETERMINE` means availability could not be resolved.
+	// Availability of the cluster's config servers. `AVAILABLE` means at least one config server reported recently. `UNAVAILABLE` means config servers exist but none has reported recently. `FAILED_TO_DETERMINE` means availability could not be resolved. Possible values are `AVAILABLE`, `UNAVAILABLE`, and `FAILED_TO_DETERMINE`.
 	// Read only field.
 	ConfigServerStatus string `json:"configServerStatus"`
 	// Number of shards in the cluster.

@@ -4,11 +4,11 @@ package admin
 
 // ApiAtlasSnapshotSchedule struct for ApiAtlasSnapshotSchedule
 type ApiAtlasSnapshotSchedule struct {
-	// Quantity of time expressed in minutes between successive cluster checkpoints. This parameter applies only to sharded clusters. This number determines the granularity of continuous cloud backups for sharded clusters.
+	// Quantity of time expressed in minutes between successive cluster checkpoints. This parameter applies only to sharded clusters. This number determines the granularity of continuous cloud backups for sharded clusters. Possible values are `15`, `30`, and `60`.
 	ClusterCheckpointIntervalMin int `json:"clusterCheckpointIntervalMin"`
 	// Unique 24-hexadecimal digit string that identifies the cluster with the snapshot you want to return.
 	ClusterId string `json:"clusterId"`
-	// Quantity of time to keep daily snapshots. MongoDB Cloud expresses this value in days. Set this value to `0` to disable daily snapshot retention.
+	// Quantity of time to keep daily snapshots. MongoDB Cloud expresses this value in days. Set this value to `0` to disable daily snapshot retention. Possible values are `0`, `3`, `4`, `5`, `6`, `7`, `15`, `30`, `60`, `90`, `120`, `180`, and `360`.
 	DailySnapshotRetentionDays int `json:"dailySnapshotRetentionDays"`
 	// Unique 24-hexadecimal digit string that identifies the project that contains the cluster.
 	// Read only field.
@@ -16,15 +16,15 @@ type ApiAtlasSnapshotSchedule struct {
 	// List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.
 	// Read only field.
 	Links *[]Link `json:"links,omitempty"`
-	// Number of months that MongoDB Cloud must keep monthly snapshots. Set this value to `0` to disable monthly snapshot retention.
+	// Number of months that MongoDB Cloud must keep monthly snapshots. Set this value to `0` to disable monthly snapshot retention. Possible values are `0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12`, `13`, `18`, `24`, and `36`.
 	MonthlySnapshotRetentionMonths int `json:"monthlySnapshotRetentionMonths"`
 	// Number of hours before the current time from which MongoDB Cloud can create a Continuous Cloud Backup snapshot.
 	PointInTimeWindowHours int `json:"pointInTimeWindowHours"`
-	// Number of hours that must elapse before taking another snapshot.
+	// Number of hours that must elapse before taking another snapshot. Possible values are `6`, `8`, `12`, and `24`.
 	SnapshotIntervalHours int `json:"snapshotIntervalHours"`
-	// Number of days that MongoDB Cloud must keep recent snapshots.
+	// Number of days that MongoDB Cloud must keep recent snapshots. Possible values are `2`, `3`, `4`, and `5`.
 	SnapshotRetentionDays int `json:"snapshotRetentionDays"`
-	// Number of weeks that MongoDB Cloud must keep weekly snapshots. Set this value to `0` to disable weekly snapshot retention.
+	// Number of weeks that MongoDB Cloud must keep weekly snapshots. Set this value to `0` to disable weekly snapshot retention. Possible values are `0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `12`, `16`, `20`, `24`, and `52`.
 	WeeklySnapshotRetentionWeeks int `json:"weeklySnapshotRetentionWeeks"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

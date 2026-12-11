@@ -9,7 +9,7 @@ type BaseNetworkPeeringConnectionSettings struct {
 	// Unique 24-hexadecimal digit string that identifies the network peering connection.
 	// Read only field.
 	Id *string `json:"id,omitempty"`
-	// Cloud service provider that serves the requested network peering connection.
+	// Cloud service provider that serves the requested network peering connection. Possible values are `AWS`, `AZURE`, and `GCP`.
 	ProviderName *string `json:"providerName,omitempty"`
 	// Amazon Web Services (AWS) region where the Virtual Peering Connection (VPC) that you peered with the MongoDB Cloud VPC resides. The resource returns `null` if your VPC and the MongoDB Cloud VPC reside in the same region.
 	AccepterRegionName *string `json:"accepterRegionName,omitempty"`
@@ -18,12 +18,12 @@ type BaseNetworkPeeringConnectionSettings struct {
 	// Unique string that identifies the peering connection on AWS.
 	// Read only field.
 	ConnectionId *string `json:"connectionId,omitempty"`
-	// Type of error that can be returned when requesting an Amazon Web Services (AWS) peering connection. The resource returns `null` if the request succeeded.
+	// Type of error that can be returned when requesting an Amazon Web Services (AWS) peering connection. The resource returns `null` if the request succeeded. Possible values are `REJECTED`, `EXPIRED`, and `INVALID_ARGUMENT`.
 	// Read only field.
 	ErrorStateName *string `json:"errorStateName,omitempty"`
 	// Internet Protocol (IP) addresses expressed in Classless Inter-Domain Routing (CIDR) notation of the VPC's subnet that you want to peer with the MongoDB Cloud VPC.
 	RouteTableCidrBlock *string `json:"routeTableCidrBlock,omitempty"`
-	// State of the network peering connection at the time you made the request.
+	// State of the network peering connection at the time you made the request. Possible values are `INITIATING`, `PENDING_ACCEPTANCE`, `FAILED`, `FINALIZING`, `AVAILABLE`, and `TERMINATING`.
 	// Read only field.
 	StatusName *string `json:"statusName,omitempty"`
 	// Unique string that identifies the VPC on Amazon Web Services (AWS) that you want to peer with the MongoDB Cloud VPC.
@@ -37,7 +37,7 @@ type BaseNetworkPeeringConnectionSettings struct {
 	ErrorState *string `json:"errorState,omitempty"`
 	// Human-readable label that identifies the resource group in which the VNet to peer with the MongoDB Cloud VNet resides.
 	ResourceGroupName *string `json:"resourceGroupName,omitempty"`
-	// State of the network peering connection at the time you made the request.
+	// State of the network peering connection at the time you made the request. Possible values are `ADDING_PEER`, `WAITING_FOR_USER`, `AVAILABLE`, `FAILED`, and `DELETING`.
 	// Read only field.
 	Status *string `json:"status,omitempty"`
 	// Human-readable label that identifies the VNet that you want to peer with the MongoDB Cloud VNet.

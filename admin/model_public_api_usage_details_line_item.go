@@ -11,7 +11,7 @@ type PublicApiUsageDetailsLineItem struct {
 	AdditionalData *AdditionalData `json:"additionalData,omitempty"`
 	// Billing date of the line item. This parameter expresses its value in the ISO 8601 timestamp format in UTC.
 	BillDate *time.Time `json:"billDate,omitempty"`
-	// Code identifying the cloud provider this line item's usage is attributed to. Values map as follows: AWS is Amazon Web Services, GCP is Google Cloud, AZURE is Microsoft Azure, and ATLAS is other Atlas usage not tied to a specific cloud provider.
+	// Code identifying the cloud provider this line item's usage is attributed to. Values map as follows: AWS is Amazon Web Services, GCP is Google Cloud, AZURE is Microsoft Azure, and ATLAS is other Atlas usage not tied to a specific cloud provider. Possible values are `AWS`, `GCP`, `AZURE`, and `ATLAS`.
 	// Read only field.
 	CloudProvider *string `json:"cloudProvider,omitempty"`
 	// Cluster associated with the line item.

@@ -8,7 +8,7 @@ import (
 
 // FlexBackupRestoreJobCreate20241113 Details to create one restore job of a flex cluster.
 type FlexBackupRestoreJobCreate20241113 struct {
-	// Means by which this resource returns the snapshot to the requesting MongoDB Cloud user.
+	// Means by which this resource returns the snapshot to the requesting MongoDB Cloud user. Possible values are `RESTORE` and `DOWNLOAD`.
 	// Read only field.
 	DeliveryType *string `json:"deliveryType,omitempty"`
 	// Date and time when the download link no longer works. This parameter expresses its value in the ISO 8601 timestamp format in UTC.
@@ -41,7 +41,7 @@ type FlexBackupRestoreJobCreate20241113 struct {
 	// Internet address from which you can download the compressed snapshot files. The resource returns this parameter when  `\"deliveryType\" : \"DOWNLOAD\"`.
 	// Read only field.
 	SnapshotUrl *string `json:"snapshotUrl,omitempty"`
-	// Phase of the restore workflow for this job at the time this resource made this request.
+	// Phase of the restore workflow for this job at the time this resource made this request. Possible values are `PENDING`, `QUEUED`, `RUNNING`, `FAILED`, and `COMPLETED`.
 	// Read only field.
 	Status *string `json:"status,omitempty"`
 	// Human-readable label that identifies the instance or cluster on the target project to which you want to restore the snapshot. You can restore the snapshot to another flex cluster or dedicated cluster tier.

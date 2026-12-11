@@ -7,7 +7,7 @@ type ServerlessConnectionStringsPrivateEndpointItem struct {
 	// Unique string that the cloud provider uses to identify the private endpoint.
 	// Read only field.
 	EndpointId *string `json:"endpointId,omitempty"`
-	// Cloud provider where the private endpoint is deployed.
+	// Cloud provider where the private endpoint is deployed. Possible values are `AWS` and `AZURE`.
 	// Read only field.
 	ProviderName *string `json:"providerName,omitempty"`
 	// Region where the private endpoint is deployed.

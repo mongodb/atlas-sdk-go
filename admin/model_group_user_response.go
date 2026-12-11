@@ -11,7 +11,7 @@ type GroupUserResponse struct {
 	// Unique 24-hexadecimal digit string that identifies the MongoDB Cloud user.
 	// Read only field.
 	Id string `json:"id"`
-	// String enum that indicates the user's organization membership status: ACTIVE (member), PENDING (invited), `INVITATION_EXPIRED` (invitation expired), or `INVITATION_REJECTED` (invitation declined).
+	// String enum that indicates the user's organization membership status: ACTIVE (member), PENDING (invited), `INVITATION_EXPIRED` (invitation expired), or `INVITATION_REJECTED` (invitation declined). Possible values are `PENDING`, `ACTIVE`, `INVITATION_EXPIRED`, and `INVITATION_REJECTED`.
 	// Read only field.
 	OrgMembershipStatus string `json:"orgMembershipStatus"`
 	// One or more project-level roles assigned to the MongoDB Cloud user.

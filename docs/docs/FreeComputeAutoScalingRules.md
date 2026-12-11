@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MaxInstanceSize** | Pointer to **string** | Maximum instance size to which your cluster can automatically scale. | [optional] 
-**MinInstanceSize** | Pointer to **string** | Minimum instance size to which your cluster can automatically scale. | [optional] 
+**MaxInstanceSize** | Pointer to **string** | Maximum instance size to which your cluster can automatically scale. Possible values are &#x60;M0&#x60;, &#x60;M2&#x60;, and &#x60;M5&#x60;. | [optional] 
+**MinInstanceSize** | Pointer to **string** | Minimum instance size to which your cluster can automatically scale. Possible values are &#x60;M0&#x60;, &#x60;M2&#x60;, and &#x60;M5&#x60;. | [optional] 
 
 ## Methods
 

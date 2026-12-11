@@ -6,7 +6,7 @@ package admin
 type ApiAtlasCollectionRestoreJobIndexStatus struct {
 	// Number of collections that failed to build indexes.
 	FailedCollectionCount *int `json:"failedCollectionCount,omitempty"`
-	// Index build state indicating the status of index creation during or after a restore operation.
+	// Index build state indicating the status of index creation during or after a restore operation. Possible values are `NOT_STARTED`, `IN_PROGRESS`, `SUCCESSFUL`, `FAILED`, and `NOT_RESTORED`.
 	State *string `json:"state,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

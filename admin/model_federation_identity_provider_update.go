@@ -8,18 +8,18 @@ type FederationIdentityProviderUpdate struct {
 	Description *string `json:"description,omitempty"`
 	// Human-readable label that identifies the identity provider.
 	DisplayName *string `json:"displayName,omitempty"`
-	// String enum that indicates the type of the identity provider. Default is WORKFORCE.
+	// String enum that indicates the type of the identity provider. Default is WORKFORCE. Possible values are `WORKFORCE` and `WORKLOAD`.
 	IdpType *string `json:"idpType,omitempty"`
 	// Unique string that identifies the issuer of the SAML Assertion or OIDC metadata/discovery document URL.
 	IssuerUri *string `json:"issuerUri,omitempty"`
-	// String enum that indicates the protocol of the identity provider. Either SAML or OIDC.
+	// String enum that indicates the protocol of the identity provider. Either SAML or OIDC. Possible values are `SAML` and `OIDC`.
 	Protocol *string `json:"protocol,omitempty"`
 	// List that contains the domains associated with the identity provider.
 	AssociatedDomains *[]string          `json:"associatedDomains,omitempty"`
 	PemFileInfo       *PemFileInfoUpdate `json:"pemFileInfo,omitempty"`
-	// SAML Authentication Request Protocol HTTP method binding (POST or REDIRECT) that Federated Authentication uses to send the authentication request.
+	// SAML Authentication Request Protocol HTTP method binding (POST or REDIRECT) that Federated Authentication uses to send the authentication request. Possible values are `HTTP-POST` and `HTTP-REDIRECT`.
 	RequestBinding *string `json:"requestBinding,omitempty"`
-	// Signature algorithm that Federated Authentication uses to encrypt the identity provider signature.
+	// Signature algorithm that Federated Authentication uses to encrypt the identity provider signature. Possible values are `SHA-1` and `SHA-256`.
 	ResponseSignatureAlgorithm *string `json:"responseSignatureAlgorithm,omitempty"`
 	// Custom SSO URL for the identity provider.
 	Slug *string `json:"slug,omitempty"`
@@ -27,11 +27,11 @@ type FederationIdentityProviderUpdate struct {
 	SsoDebugEnabled *bool `json:"ssoDebugEnabled,omitempty"`
 	// URL that points to the receiver of the SAML authentication request.
 	SsoUrl *string `json:"ssoUrl,omitempty"`
-	// String enum that indicates whether the identity provider is active.
+	// String enum that indicates whether the identity provider is active. Possible values are `ACTIVE` and `INACTIVE`.
 	Status *string `json:"status,omitempty"`
 	// Identifier of the intended recipient of the token.
 	Audience *string `json:"audience,omitempty"`
-	// Indicates whether authorization is granted based on group membership or user ID.
+	// Indicates whether authorization is granted based on group membership or user ID. Possible values are `GROUP` and `USER`.
 	AuthorizationType *string `json:"authorizationType,omitempty"`
 	// Client identifier that is assigned to an application by the Identity Provider.
 	ClientId *string `json:"clientId,omitempty"`

@@ -9,10 +9,10 @@ Name | Type | Description | Notes
 **FailureReason** | Pointer to **string** | Reason the report failed. Present only when the report has failed. | [optional] [readonly] 
 **FormatSpecVersion** | Pointer to **string** | Version of the report format specification. | [optional] 
 **InvoiceId** | **string** | Unique 24-hexadecimal digit string that identifies the invoice. | [readonly] 
-**ReportFormat** | **string** | Format of the generated report. | 
+**ReportFormat** | **string** | Format of the generated report. Possible values are &#x60;CSV&#x60;. | 
 **ReportId** | **string** | Unique 24-hexadecimal digit string that identifies the report. | [readonly] 
-**ReportType** | **string** | Type of the generated report. | 
-**State** | **string** | Current state of the report generation. | [readonly] 
+**ReportType** | **string** | Type of the generated report. Possible values are &#x60;FOCUS&#x60;. | 
+**State** | **string** | Current state of the report generation. Possible values are &#x60;PENDING&#x60;, &#x60;RUNNING&#x60;, &#x60;SUCCEEDED&#x60;, and &#x60;FAILED&#x60;. | [readonly] 
 
 ## Methods
 

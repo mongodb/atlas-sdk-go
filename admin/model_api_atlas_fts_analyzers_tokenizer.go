@@ -8,7 +8,7 @@ type ApiAtlasFTSAnalyzersTokenizer struct {
 	MaxGram *int `json:"maxGram,omitempty"`
 	// Characters to include in the shortest token that Atlas Search creates.
 	MinGram *int `json:"minGram,omitempty"`
-	// Human-readable label that identifies this tokenizer type.
+	// Human-readable label that identifies this tokenizer type. Possible values are `whitespace`.
 	Type *string `json:"type,omitempty"`
 	// Index of the character group within the matching expression to extract into tokens. Use `0` to extract all character groups.
 	Group *int `json:"group,omitempty"`

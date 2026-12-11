@@ -10,7 +10,7 @@ type MetricsMeasurement struct {
 	// Human-readable label of the measurement that this data point covers.
 	// Read only field.
 	Name *string `json:"name,omitempty"`
-	// Element used to quantify the measurement. The resource returns units of throughput, storage, and time.
+	// Element used to quantify the measurement. The resource returns units of throughput, storage, and time. Possible values are `BYTES`, `BYTES_PER_SECOND`, `GIGABYTES`, `GIGABYTES_PER_HOUR`, `MEGABYTES_PER_SECOND`, `MICROSECONDS`, `MILLISECONDS`, `PERCENT`, `SCALAR`, and `SCALAR_PER_SECOND`.
 	// Read only field.
 	Units *string `json:"units,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

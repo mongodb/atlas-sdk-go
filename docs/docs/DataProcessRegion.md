@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CloudProvider** | Pointer to **string** | Human-readable label that identifies the Cloud service provider where you store your archived data. | [optional] [readonly] 
-**Region** | Pointer to **string** | Human-readable label that identifies the geographic location of the region where you store your archived data. | [optional] [readonly] 
+**CloudProvider** | Pointer to **string** | Human-readable label that identifies the Cloud service provider where you store your archived data. Possible values are &#x60;AWS&#x60;, &#x60;AZURE&#x60;, and &#x60;GCP&#x60;. | [optional] [readonly] 
+**Region** | Pointer to **string** | Human-readable label that identifies the geographic location of the region where you store your archived data. Possible values are &#x60;CENTRAL_US&#x60; and &#x60;WESTERN_EUROPE&#x60;. | [optional] [readonly] 
 
 ## Methods
 

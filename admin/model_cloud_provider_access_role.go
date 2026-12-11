@@ -8,7 +8,7 @@ import (
 
 // CloudProviderAccessRole Cloud provider access role.
 type CloudProviderAccessRole struct {
-	// Human-readable label that identifies the cloud provider of the role.
+	// Human-readable label that identifies the cloud provider of the role. Possible values are `AWS`, `AZURE`, and `GCP`.
 	ProviderName string `json:"providerName"`
 	// Amazon Resource Name that identifies the Amazon Web Services (AWS) user account that MongoDB Cloud uses when it assumes the Identity and Access Management (IAM) role.
 	// Read only field.
@@ -44,7 +44,7 @@ type CloudProviderAccessRole struct {
 	TenantId *string `json:"tenantId,omitempty"`
 	// Email address for the Google Service Account created by Atlas.
 	GcpServiceAccountForAtlas *string `json:"gcpServiceAccountForAtlas,omitempty"`
-	// Provision status of the service account.
+	// Provision status of the service account. Possible values are `IN_PROGRESS`, `COMPLETE`, `FAILED`, and `NOT_INITIATED`.
 	// Read only field.
 	Status *string `json:"status,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

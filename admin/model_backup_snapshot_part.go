@@ -14,7 +14,7 @@ type BackupSnapshotPart struct {
 	// Date and time when the snapshot completed. This parameter expresses its value in the ISO 8601 timestamp format in UTC.
 	// Read only field.
 	CompletedTime *time.Time `json:"completedTime,omitempty"`
-	// Human-readable label that identifies the method of compression for the snapshot.
+	// Human-readable label that identifies the method of compression for the snapshot. Possible values are `NONE` and `GZIP`.
 	// Read only field.
 	CompressionSetting *string `json:"compressionSetting,omitempty"`
 	// Total size of the data stored on each node in the cluster. This parameter expresses its value in bytes.
@@ -47,7 +47,7 @@ type BackupSnapshotPart struct {
 	// Number that indicates the total size of space allocated for document storage.
 	// Read only field.
 	StorageSizeBytes *int64 `json:"storageSizeBytes,omitempty"`
-	// Human-readable label that identifies the type of server from which MongoDB Cloud took this snapshot.
+	// Human-readable label that identifies the type of server from which MongoDB Cloud took this snapshot. Possible values are `REPLICA_SET`, `CONFIG_SERVER`, `CONFIG_SERVER_REPLICA_SET`, and `CONFIG_SHARD_REPLICA_SET`.
 	// Read only field.
 	TypeName *string `json:"typeName,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

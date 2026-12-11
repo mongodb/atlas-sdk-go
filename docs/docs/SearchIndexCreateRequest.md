@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **CollectionName** | **string** | Label that identifies the collection to create an Atlas Search index in. | 
 **Database** | **string** | Label that identifies the database that contains the collection to create an Atlas Search index in. | 
 **Name** | **string** | Label that identifies this index. Within each namespace, names of all indexes in the namespace must be unique. | 
-**Type** | Pointer to **string** | Type of the index. The default type is search. | [optional] 
+**Type** | Pointer to **string** | Type of the index. The default type is search. Possible values are &#x60;search&#x60; and &#x60;vectorSearch&#x60;. | [optional] 
 **Definition** | Pointer to [**BaseSearchIndexCreateRequestDefinition**](BaseSearchIndexCreateRequestDefinition.md) |  | [optional] 
 
 ## Methods

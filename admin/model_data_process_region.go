@@ -4,10 +4,10 @@ package admin
 
 // DataProcessRegion Settings to configure the region where you wish to store your archived data.
 type DataProcessRegion struct {
-	// Human-readable label that identifies the Cloud service provider where you store your archived data.
+	// Human-readable label that identifies the Cloud service provider where you store your archived data. Possible values are `AWS`, `AZURE`, and `GCP`.
 	// Read only field.
 	CloudProvider *string `json:"cloudProvider,omitempty"`
-	// Human-readable label that identifies the geographic location of the region where you store your archived data.
+	// Human-readable label that identifies the geographic location of the region where you store your archived data. Possible values are `CENTRAL_US` and `WESTERN_EUROPE`.
 	// Read only field.
 	Region *string `json:"region,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

@@ -18,7 +18,7 @@ type ShardKeyAnalysisOperationResponse struct {
 	// Unique 24-hexadecimal digit string that identifies this operation. When the operation succeeds, the analysis it created carries the same identifier.
 	// Read only field.
 	OperationId string `json:"operationId"`
-	// Kind of change the operation makes. Submitting a shard key analysis creates an analysis resource, so the operation type is always `CREATE`.
+	// Kind of change the operation makes. Submitting a shard key analysis creates an analysis resource, so the operation type is always `CREATE`. Possible values are `CREATE`.
 	// Read only field.
 	OperationType string `json:"operationType"`
 	// URI of the analysis this operation created. MongoDB Cloud returns this parameter only when `status` is `SUCCEEDED`.
@@ -27,7 +27,7 @@ type ShardKeyAnalysisOperationResponse struct {
 	// Number of seconds to wait before polling this operation again. MongoDB Cloud returns this parameter only while `status` is not terminal.
 	// Read only field.
 	RetryAfterSeconds *int `json:"retryAfterSeconds,omitempty"`
-	// State of the shard key analysis operation. `PENDING` and `IN_PROGRESS` are non-terminal; `SUCCEEDED`, `FAILED`, `CANCELED` and `SUPERSEDED` are terminal. MongoDB Cloud currently reports only `PENDING`, `SUCCEEDED` and `FAILED`. The remaining values are reserved and may be reported in the future without a new resource version.
+	// State of the shard key analysis operation. `PENDING` and `IN_PROGRESS` are non-terminal; `SUCCEEDED`, `FAILED`, `CANCELED` and `SUPERSEDED` are terminal. MongoDB Cloud currently reports only `PENDING`, `SUCCEEDED` and `FAILED`. The remaining values are reserved and may be reported in the future without a new resource version. Possible values are `PENDING`, `IN_PROGRESS`, `SUCCEEDED`, `FAILED`, `CANCELED`, and `SUPERSEDED`.
 	// Read only field.
 	Status string `json:"status"`
 	// Date and time when this operation last changed state (ISO 8601 format in UTC). Once the operation is terminal, this is when it finished.

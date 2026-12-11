@@ -10,7 +10,7 @@ type SearchIndexCreateRequest struct {
 	Database string `json:"database"`
 	// Label that identifies this index. Within each namespace, names of all indexes in the namespace must be unique.
 	Name string `json:"name"`
-	// Type of the index. The default type is search.
+	// Type of the index. The default type is search. Possible values are `search` and `vectorSearch`.
 	Type       *string                                 `json:"type,omitempty"`
 	Definition *BaseSearchIndexCreateRequestDefinition `json:"definition,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

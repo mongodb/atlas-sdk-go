@@ -6,9 +6,9 @@ package admin
 type ThirdPartyIntegration struct {
 	// Integration id.
 	Id *string `json:"id,omitempty"`
-	// Human-readable label that identifies the service to which you want to integrate with MongoDB Cloud. The value must match the third-party service integration type.
+	// Human-readable label that identifies the service to which you want to integrate with MongoDB Cloud. The value must match the third-party service integration type. Possible values are `MICROSOFT_TEAMS`.
 	Type *string `json:"type,omitempty"`
-	// Two-letter code that indicates which regional URL MongoDB uses to access the OpsGenie API.
+	// Two-letter code that indicates which regional URL MongoDB uses to access the OpsGenie API. Possible values are `US` and `EU`.
 	Region *string `json:"region,omitempty"`
 	// Service key associated with your PagerDuty account.  **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you:  * View or edit the alert through the Atlas UI.  * Query the alert for the notification through the Atlas Administration API.
 	ServiceKey *string `json:"serviceKey,omitempty"`
@@ -55,7 +55,7 @@ type ThirdPartyIntegration struct {
 	Password *string `json:"password,omitempty"`
 	// Toggle sending user provided group and cluster resource tags with the Prometheus metrics.
 	SendUserProvidedResourceTagsEnabled *bool `json:"sendUserProvidedResourceTagsEnabled,omitempty"`
-	// Desired method to discover the Prometheus service.
+	// Desired method to discover the Prometheus service. Possible values are `http` and `file`.
 	ServiceDiscovery *string `json:"serviceDiscovery,omitempty"`
 	// Human-readable label that identifies your Prometheus incoming webhook.
 	Username *string `json:"username,omitempty"`

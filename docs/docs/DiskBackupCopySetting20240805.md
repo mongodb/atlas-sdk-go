@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CloudProvider** | Pointer to **string** | Human-readable label that identifies the cloud provider that stores the snapshot copy. | [optional] 
+**CloudProvider** | Pointer to **string** | Human-readable label that identifies the cloud provider that stores the snapshot copy. Possible values are &#x60;AWS&#x60;, &#x60;AZURE&#x60;, and &#x60;GCP&#x60;. | [optional] 
 **CopyPolicyItems** | Pointer to [**[]DiskBackupCopyPolicyItem**](DiskBackupCopyPolicyItem.md) | List that contains a document for each copy policy item. Allowed only when &#x60;copyPolicyItemsEnabled&#x60; is true. Responses omit this field when &#x60;copyPolicyItemsEnabled&#x60; is false or omitted. | [optional] 
 **Frequencies** | Pointer to **[]string** | Deprecated: use &#x60;copyPolicyItems&#x60;, which defines which snapshots to copy and their retention. Allowed only when &#x60;copyPolicyItemsEnabled&#x60; is false or omitted. Responses omit this field when &#x60;copyPolicyItemsEnabled&#x60; is true. | [optional] 
 **LastNumberOfSnapshots** | Pointer to **int** | Number of most recent snapshots to copy to the target region. If specified, Atlas copies this number of the most recent snapshots rather than using a frequency-based or policy-based copy schedule. This field is mutually exclusive with &#x60;frequencies&#x60; and &#x60;copyPolicyItems&#x60;. | [optional] 

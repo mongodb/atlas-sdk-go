@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **IndexStatus** | Pointer to [**ApiAtlasCollectionRestoreIndexStatus**](ApiAtlasCollectionRestoreIndexStatus.md) |  | [optional] 
 **RestoredDocuments** | Pointer to **int64** | Number of documents restored so far. | [optional] [readonly] 
 **SourceNamespace** | Pointer to **string** | Source namespace that was requested to restore. | [optional] [readonly] 
-**State** | Pointer to **string** | Current state of this collection within the restore job. | [optional] [readonly] 
+**State** | Pointer to **string** | Current state of this collection within the restore job. Possible values are &#x60;NOT_STARTED&#x60;, &#x60;IN_PROGRESS&#x60;, &#x60;FINALIZING&#x60;, &#x60;NOT_FOUND&#x60;, &#x60;UNSUPPORTED&#x60;, &#x60;SUCCESSFUL&#x60;, &#x60;ROLLBACK&#x60;, &#x60;NOT_RESTORED&#x60;, and &#x60;FAILED&#x60;. | [optional] [readonly] 
 **TargetNamespace** | Pointer to **string** | Requested target namespace for the restored collection. | [optional] [readonly] 
 **TotalDocuments** | Pointer to **int64** | Total document count for this collection. | [optional] [readonly] 
 

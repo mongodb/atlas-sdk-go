@@ -16,7 +16,7 @@ type ApiAtlasNonCompliantResource struct {
 	// List of resource policies causing the resource to be considered non-compliant.
 	// Read only field.
 	ResourcePoliciesCausingNonCompliance *[]ApiAtlasResourcePolicyMetadata `json:"resourcePoliciesCausingNonCompliance,omitempty"`
-	// Human-readable label that displays the type of a resource.
+	// Human-readable label that displays the type of a resource. Possible values are `DEPRECATED_PROJECT`, `DEPRECATED_CLUSTER`, `PROJECT`, and `CLUSTER`.
 	// Read only field.
 	ResourceType *string `json:"resourceType,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

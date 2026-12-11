@@ -4,10 +4,10 @@ package admin
 
 // LDAPVerifyConnectivityJobRequestValidation One test that MongoDB Cloud runs to test verification of the provided Lightweight Directory Access Protocol (LDAP) over Transport Layer Security (TLS) configuration details.
 type LDAPVerifyConnectivityJobRequestValidation struct {
-	// Human-readable string that indicates the result of this verification test.
+	// Human-readable string that indicates the result of this verification test. Possible values are `FAIL` and `OK`.
 	// Read only field.
 	Status *string `json:"status,omitempty"`
-	// Human-readable label that identifies this verification test that MongoDB Cloud runs.
+	// Human-readable label that identifies this verification test that MongoDB Cloud runs. Possible values are `AUTHENTICATE`, `AUTHORIZATION_ENABLED`, `CONNECT`, `PARSE_AUTHZ_QUERY`, `QUERY_SERVER`, `SERVER_SPECIFIED`, and `TEMPLATE`.
 	// Read only field.
 	ValidationType *string `json:"validationType,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

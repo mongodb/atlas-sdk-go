@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** | Unique 24-hexadecimal digit string that identifies the MongoDB Cloud user. | [readonly] 
-**OrgMembershipStatus** | **string** | String enum that indicates the user&#39;s organization membership status: ACTIVE (member), PENDING (invited), &#x60;INVITATION_EXPIRED&#x60; (invitation expired), or &#x60;INVITATION_REJECTED&#x60; (invitation declined). | [readonly] 
+**OrgMembershipStatus** | **string** | String enum that indicates the user&#39;s organization membership status: ACTIVE (member), PENDING (invited), &#x60;INVITATION_EXPIRED&#x60; (invitation expired), or &#x60;INVITATION_REJECTED&#x60; (invitation declined). Possible values are &#x60;PENDING&#x60;, &#x60;ACTIVE&#x60;, &#x60;INVITATION_EXPIRED&#x60;, and &#x60;INVITATION_REJECTED&#x60;. | [readonly] 
 **Roles** | [**OrgUserRolesResponse**](OrgUserRolesResponse.md) |  | 
 **TeamIds** | Pointer to **[]string** | List of unique 24-hexadecimal digit strings that identifies the teams to which this MongoDB Cloud user belongs. | [optional] [readonly] 
 **Username** | **string** | Email address that represents the username of the MongoDB Cloud user. | [readonly] 

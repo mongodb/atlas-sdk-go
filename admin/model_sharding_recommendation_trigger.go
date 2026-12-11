@@ -10,10 +10,10 @@ type ShardingRecommendationTrigger struct {
 	// Entity the condition was observed on: a namespace in `<database>.<collection>` form, a host name, or a replica set (shard) name, as identified by `targetType`. Present if and only if `targetType` is present; both are absent for cluster-wide conditions, such as `UNSHARDED_COLLECTION_COUNT`, which are not tied to a single entity. The cluster is already identified in the request path.
 	// Read only field.
 	Target *string `json:"target,omitempty"`
-	// Kind of entity that `target` identifies. Present if and only if `target` is present; both are absent for cluster-wide conditions.
+	// Kind of entity that `target` identifies. Present if and only if `target` is present; both are absent for cluster-wide conditions. Possible values are `REPLICA_SET`, `HOST`, and `NAMESPACE`.
 	// Read only field.
 	TargetType *string `json:"targetType,omitempty"`
-	// Unit of the measured trigger value.
+	// Unit of the measured trigger value. Possible values are `BYTES`, `PERCENT`, `SCALAR`, and `MICROSECONDS`.
 	// Read only field.
 	Unit string `json:"unit"`
 	// Measured value of the trigger metric for this entity. This parameter is absent when no finite measurement was available.

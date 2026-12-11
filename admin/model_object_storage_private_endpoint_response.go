@@ -4,7 +4,7 @@ package admin
 
 // ObjectStoragePrivateEndpointResponse struct for ObjectStoragePrivateEndpointResponse
 type ObjectStoragePrivateEndpointResponse struct {
-	// Human-readable label that identifies the cloud provider.
+	// Human-readable label that identifies the cloud provider. Possible values are `AWS`.
 	CloudProvider *string `json:"cloudProvider,omitempty"`
 	// Error message for failures associated with the Object Storage private endpoint.
 	// Read only field.
@@ -15,12 +15,12 @@ type ObjectStoragePrivateEndpointResponse struct {
 	// Connection name of the Private Endpoint.
 	// Read only field.
 	PrivateEndpointConnectionName *string `json:"privateEndpointConnectionName,omitempty"`
-	// Cloud provider region in which the Object Storage bucket is located. For cross-region endpoints, this differs from `vpcRegionName`, which is the region in which the VPC interface endpoint is deployed.
+	// Cloud provider region in which the Object Storage bucket is located. For cross-region endpoints, this differs from `vpcRegionName`, which is the region in which the VPC interface endpoint is deployed. Possible values are `US_GOV_WEST_1`, `US_GOV_EAST_1`, `US_EAST_1`, `US_EAST_2`, `US_WEST_1`, `US_WEST_2`, `CA_CENTRAL_1`, `EU_NORTH_1`, `EU_WEST_1`, `EU_WEST_2`, `EU_WEST_3`, `EU_CENTRAL_1`, `AP_EAST_1`, `AP_NORTHEAST_1`, `AP_NORTHEAST_2`, `AP_NORTHEAST_3`, `AP_SOUTHEAST_1`, `AP_SOUTHEAST_2`, `AP_SOUTHEAST_3`, `AP_SOUTH_1`, `SA_EAST_1`, `CN_NORTH_1`, `CN_NORTHWEST_1`, `ME_SOUTH_1`, `AF_SOUTH_1`, `EU_SOUTH_1`, and `GLOBAL`.
 	RegionName *string `json:"regionName,omitempty"`
-	// State of the Object Storage private endpoint.
+	// State of the Object Storage private endpoint. Possible values are `INITIATING`, `PENDING_ACCEPTANCE`, `ACTIVE`, `FAILED`, `PENDING_RECREATION`, and `DELETING`.
 	// Read only field.
 	Status *string `json:"status,omitempty"`
-	// Cloud provider region in which the VPC interface endpoint is deployed. Echoes `regionName` for same-region endpoints.
+	// Cloud provider region in which the VPC interface endpoint is deployed. Echoes `regionName` for same-region endpoints. Possible values are `US_GOV_WEST_1`, `US_GOV_EAST_1`, `US_EAST_1`, `US_EAST_2`, `US_WEST_1`, `US_WEST_2`, `CA_CENTRAL_1`, `EU_NORTH_1`, `EU_WEST_1`, `EU_WEST_2`, `EU_WEST_3`, `EU_CENTRAL_1`, `AP_EAST_1`, `AP_NORTHEAST_1`, `AP_NORTHEAST_2`, `AP_NORTHEAST_3`, `AP_SOUTHEAST_1`, `AP_SOUTHEAST_2`, `AP_SOUTHEAST_3`, `AP_SOUTH_1`, `SA_EAST_1`, `CN_NORTH_1`, `CN_NORTHWEST_1`, `ME_SOUTH_1`, `AF_SOUTH_1`, `EU_SOUTH_1`, and `GLOBAL`.
 	VpcRegionName *string `json:"vpcRegionName,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

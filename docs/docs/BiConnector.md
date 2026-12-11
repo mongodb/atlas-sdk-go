@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Enabled** | Pointer to **bool** | Flag that indicates whether MongoDB Connector for Business Intelligence is enabled on the specified cluster. | [optional] 
-**ReadPreference** | Pointer to **string** | Data source node designated for the MongoDB Connector for Business Intelligence on MongoDB Cloud. The MongoDB Connector for Business Intelligence on MongoDB Cloud reads data from the primary, secondary, or analytics node based on your read preferences. Defaults to &#x60;ANALYTICS&#x60; node, or &#x60;SECONDARY&#x60; if there are no &#x60;ANALYTICS&#x60; nodes. | [optional] 
+**ReadPreference** | Pointer to **string** | Data source node designated for the MongoDB Connector for Business Intelligence on MongoDB Cloud. The MongoDB Connector for Business Intelligence on MongoDB Cloud reads data from the primary, secondary, or analytics node based on your read preferences. Defaults to &#x60;ANALYTICS&#x60; node, or &#x60;SECONDARY&#x60; if there are no &#x60;ANALYTICS&#x60; nodes. Possible values are &#x60;PRIMARY&#x60;, &#x60;SECONDARY&#x60;, and &#x60;ANALYTICS&#x60;. | [optional] 
 
 ## Methods
 

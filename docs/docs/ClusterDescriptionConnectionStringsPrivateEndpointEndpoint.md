@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **EndpointId** | Pointer to **string** | Unique string that the cloud provider uses to identify the private endpoint. | [optional] [readonly] 
-**ProviderName** | Pointer to **string** | Cloud provider in which MongoDB Cloud deploys the private endpoint. | [optional] [readonly] 
+**ProviderName** | Pointer to **string** | Cloud provider in which MongoDB Cloud deploys the private endpoint. Possible values are &#x60;AWS&#x60;, &#x60;AZURE&#x60;, and &#x60;GCP&#x60;. | [optional] [readonly] 
 **Region** | Pointer to **string** | Region where the private endpoint is deployed. | [optional] [readonly] 
 
 ## Methods
