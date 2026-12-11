@@ -20,6 +20,16 @@ function applyOneOfTransformations(api) {
     return canApplyOneOfTransformation(obj, api);
   }).filter((e) => !ignoreModels.includes(e.path));
 
+  // transformOneOfProperties clones the children's properties into the parent
+  // as-is, so a nested oneOf (a variant property declared as an object with a
+  // oneOf of a string enum) must collapse before the parent clones it.
+  // Traversal order does not guarantee that, because the variants live in
+  // sibling schemas. Process the deepest paths first; the sort is stable, so
+  // equal depths keep traversal order.
+  oneOfTransformations.sort(
+    (a, b) => b.path.split(".").length - a.path.split(".").length,
+  );
+
   const transformationPaths = oneOfTransformations.map((e) => e.path);
   console.info(
     "# OneOf transformations: " +
