@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **LogTypes** | **[]string** | Array of log types exported by this integration. | 
 **Type** | **string** | Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created. | 
+**EventBackfill** | Pointer to [**EventBackfillRequest**](EventBackfillRequest.md) | Requests a one-time backfill of historical events to this integration&#39;s sink. | [optional] 
 **OtelEndpoint** | Pointer to **string** | OpenTelemetry collector endpoint URL. Must be HTTPS and not exceed 2048 characters. | [optional] 
 **OtelSuppliedHeaders** | Pointer to [**[]OrgLogIntegrationHeader**](OrgLogIntegrationHeader.md) | HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. | [optional] 
 
@@ -65,6 +66,37 @@ and a boolean to check if the value has been set.
 `func (o *OrgLogIntegrationRequest) SetType(v string)`
 
 SetType sets Type field to given value.
+
+### GetEventBackfill
+
+`func (o *OrgLogIntegrationRequest) GetEventBackfill() EventBackfillRequest`
+
+GetEventBackfill returns the EventBackfill field if non-nil, zero value otherwise.
+
+### GetEventBackfillOk
+
+`func (o *OrgLogIntegrationRequest) GetEventBackfillOk() (*EventBackfillRequest, bool)`
+
+GetEventBackfillOk returns a tuple with the EventBackfill field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEventBackfill
+
+`func (o *OrgLogIntegrationRequest) SetEventBackfill(v EventBackfillRequest)`
+
+SetEventBackfill sets EventBackfill field to given value.
+
+### HasEventBackfill
+
+`func (o *OrgLogIntegrationRequest) HasEventBackfill() bool`
+
+HasEventBackfill returns a boolean if a field has been set.
+
+### SetEventBackfillNil
+
+`func (o *OrgLogIntegrationRequest) SetEventBackfillNil()`
+
+SetEventBackfillNil sets EventBackfill to an explicit JSON null when marshaled, overriding any value previously set with SetEventBackfill. Calling SetEventBackfill again clears the null override.
 
 ### GetOtelEndpoint
 

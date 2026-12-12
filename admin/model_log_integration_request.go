@@ -10,6 +10,8 @@ type LogIntegrationRequest struct {
 	Type string `json:"type"`
 	// Name of the bucket to store log files.
 	BucketName *string `json:"bucketName,omitempty"`
+	// Requests a one-time backfill of historical events to this integration's sink.
+	EventBackfill *EventBackfillRequest `json:"eventBackfill,omitempty"`
 	// Unique 24-character hexadecimal string that identifies the AWS IAM role that Atlas uses to access the S3 bucket.
 	IamRoleId *string `json:"iamRoleId,omitempty"`
 	// AWS KMS key ID or ARN for server-side encryption (optional). If not provided, uses bucket default encryption settings.
@@ -153,6 +155,46 @@ func (o *LogIntegrationRequest) SetBucketName(v string) {
 func (o *LogIntegrationRequest) SetBucketNameNil() {
 	o.BucketName = nil
 	o.NullFields = addNullField(o.NullFields, "BucketName")
+}
+
+// GetEventBackfill returns the EventBackfill field value if set, zero value otherwise
+func (o *LogIntegrationRequest) GetEventBackfill() EventBackfillRequest {
+	if o == nil || IsNil(o.EventBackfill) {
+		var ret EventBackfillRequest
+		return ret
+	}
+	return *o.EventBackfill
+}
+
+// GetEventBackfillOk returns a tuple with the EventBackfill field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LogIntegrationRequest) GetEventBackfillOk() (*EventBackfillRequest, bool) {
+	if o == nil || IsNil(o.EventBackfill) {
+		return nil, false
+	}
+
+	return o.EventBackfill, true
+}
+
+// HasEventBackfill returns a boolean if a field has been set.
+func (o *LogIntegrationRequest) HasEventBackfill() bool {
+	if o != nil && !IsNil(o.EventBackfill) {
+		return true
+	}
+
+	return false
+}
+
+// SetEventBackfill gets a reference to the given EventBackfillRequest and assigns it to the EventBackfill field.
+func (o *LogIntegrationRequest) SetEventBackfill(v EventBackfillRequest) {
+	o.EventBackfill = &v
+	o.NullFields = removeNullField(o.NullFields, "EventBackfill")
+}
+
+// SetEventBackfillNil sets EventBackfill to an explicit JSON null when marshaled.
+func (o *LogIntegrationRequest) SetEventBackfillNil() {
+	o.EventBackfill = nil
+	o.NullFields = addNullField(o.NullFields, "EventBackfill")
 }
 
 // GetIamRoleId returns the IamRoleId field value if set, zero value otherwise

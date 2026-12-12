@@ -8,15 +8,15 @@ Method | HTTP request | Description
 [**GetDatabase**](MonitoringAndLogsAPI.md#GetDatabase) | **Get** /api/atlas/v2/groups/{groupId}/processes/{processId}/databases/{databaseName} | Return One Database for One MongoDB Process
 [**GetDatabaseMeasurements**](MonitoringAndLogsAPI.md#GetDatabaseMeasurements) | **Get** /api/atlas/v2/groups/{groupId}/processes/{processId}/databases/{databaseName}/measurements | Return Measurements for One Database in One MongoDB Process
 [**GetGroupProcess**](MonitoringAndLogsAPI.md#GetGroupProcess) | **Get** /api/atlas/v2/groups/{groupId}/processes/{processId} | Return One MongoDB Process by ID
-[**GetIndexMeasurements**](MonitoringAndLogsAPI.md#GetIndexMeasurements) | **Get** /api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics/indexes/{databaseName}/{collectionName}/{indexName}/measurements | Return Atlas Search Metrics for One Index in One Namespace
+[**GetIndexMeasurements**](MonitoringAndLogsAPI.md#GetIndexMeasurements) | **Get** /api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics/indexes/{databaseName}/{collectionName}/{indexName}/measurements | Return MongoDB Search Metrics for One Index in One Namespace
 [**GetProcessDisk**](MonitoringAndLogsAPI.md#GetProcessDisk) | **Get** /api/atlas/v2/groups/{groupId}/processes/{processId}/disks/{partitionName} | Return Measurements for One Disk
 [**GetProcessDiskMeasurements**](MonitoringAndLogsAPI.md#GetProcessDiskMeasurements) | **Get** /api/atlas/v2/groups/{groupId}/processes/{processId}/disks/{partitionName}/measurements | Return Measurements of One Disk for One MongoDB Process
 [**GetProcessMeasurements**](MonitoringAndLogsAPI.md#GetProcessMeasurements) | **Get** /api/atlas/v2/groups/{groupId}/processes/{processId}/measurements | Return Measurements for One MongoDB Process
 [**ListDatabases**](MonitoringAndLogsAPI.md#ListDatabases) | **Get** /api/atlas/v2/groups/{groupId}/processes/{processId}/databases | Return Available Databases for One MongoDB Process
 [**ListGroupProcesses**](MonitoringAndLogsAPI.md#ListGroupProcesses) | **Get** /api/atlas/v2/groups/{groupId}/processes | Return All MongoDB Processes in One Project
-[**ListHostFtsMetrics**](MonitoringAndLogsAPI.md#ListHostFtsMetrics) | **Get** /api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics | Return All Atlas Search Metric Types for One Process
-[**ListIndexMeasurements**](MonitoringAndLogsAPI.md#ListIndexMeasurements) | **Get** /api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics/indexes/{databaseName}/{collectionName}/measurements | Return All Atlas Search Index Metrics for One Namespace
-[**ListMeasurements**](MonitoringAndLogsAPI.md#ListMeasurements) | **Get** /api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics/measurements | Return Atlas Search Hardware and Status Metrics
+[**ListHostFtsMetrics**](MonitoringAndLogsAPI.md#ListHostFtsMetrics) | **Get** /api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics | Return All MongoDB Search Metric Types for One Process
+[**ListIndexMeasurements**](MonitoringAndLogsAPI.md#ListIndexMeasurements) | **Get** /api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics/indexes/{databaseName}/{collectionName}/measurements | Return All MongoDB Search Index Metrics for One Namespace
+[**ListMeasurements**](MonitoringAndLogsAPI.md#ListMeasurements) | **Get** /api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics/measurements | Return MongoDB Search Hardware and Status Metrics
 [**ListProcessDisks**](MonitoringAndLogsAPI.md#ListProcessDisks) | **Get** /api/atlas/v2/groups/{groupId}/processes/{processId}/disks | Return Available Disks for One MongoDB Process
 
 
@@ -38,7 +38,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -128,7 +128,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -214,7 +214,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -310,7 +310,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -380,7 +380,7 @@ Name | Type | Description  | Notes
 
 > MeasurementsIndexes GetIndexMeasurements(ctx, processId, indexName, databaseName, collectionName, groupId).Granularity(granularity).Metrics(metrics).Period(period).Start(start).End(end).Execute()
 
-Return Atlas Search Metrics for One Index in One Namespace
+Return MongoDB Search Metrics for One Index in One Namespace
 
 
 ### Example
@@ -393,7 +393,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -495,7 +495,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -581,7 +581,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -677,7 +677,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -770,7 +770,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -859,7 +859,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -932,7 +932,7 @@ Name | Type | Description  | Notes
 
 > CloudSearchMetrics ListHostFtsMetrics(ctx, processId, groupId).Execute()
 
-Return All Atlas Search Metric Types for One Process
+Return All MongoDB Search Metric Types for One Process
 
 
 ### Example
@@ -945,7 +945,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -1015,7 +1015,7 @@ Name | Type | Description  | Notes
 
 > MeasurementsIndexes ListIndexMeasurements(ctx, processId, databaseName, collectionName, groupId).Granularity(granularity).Metrics(metrics).Period(period).Start(start).End(end).Execute()
 
-Return All Atlas Search Index Metrics for One Namespace
+Return All MongoDB Search Index Metrics for One Namespace
 
 
 ### Example
@@ -1028,7 +1028,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -1114,7 +1114,7 @@ Name | Type | Description  | Notes
 
 > MeasurementsNonIndex ListMeasurements(ctx, processId, groupId).Granularity(granularity).Metrics(metrics).Period(period).Start(start).End(end).Execute()
 
-Return Atlas Search Hardware and Status Metrics
+Return MongoDB Search Hardware and Status Metrics
 
 
 ### Example
@@ -1127,7 +1127,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -1220,7 +1220,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {

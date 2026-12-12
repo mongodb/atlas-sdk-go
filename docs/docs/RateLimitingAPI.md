@@ -26,7 +26,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -114,7 +114,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {

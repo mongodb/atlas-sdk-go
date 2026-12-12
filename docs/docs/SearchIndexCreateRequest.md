@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CollectionName** | **string** | Label that identifies the collection to create an Atlas Search index in. | 
-**Database** | **string** | Label that identifies the database that contains the collection to create an Atlas Search index in. | 
+**CollectionName** | **string** | Label that identifies the collection to create a MongoDB Search index in. | 
+**Database** | **string** | Label that identifies the database that contains the collection to create a MongoDB Search index in. | 
 **Name** | **string** | Label that identifies this index. Within each namespace, names of all indexes in the namespace must be unique. | 
 **Type** | Pointer to **string** | Type of the index. The default type is search. | [optional] 
 **Definition** | Pointer to [**BaseSearchIndexCreateRequestDefinition**](BaseSearchIndexCreateRequestDefinition.md) |  | [optional] 

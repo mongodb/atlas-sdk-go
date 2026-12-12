@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **LogTypes** | **[]string** | Array of log types exported by this integration. | 
 **Type** | **string** | Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created. | 
 **BucketName** | Pointer to **string** | Name of the bucket to store log files. | [optional] 
+**EventBackfill** | Pointer to [**EventBackfillRequest**](EventBackfillRequest.md) | Requests a one-time backfill of historical events to this integration&#39;s sink. | [optional] 
 **IamRoleId** | Pointer to **string** | Unique 24-character hexadecimal string that identifies the AWS IAM role that Atlas uses to access the S3 bucket. | [optional] 
 **KmsKey** | Pointer to **string** | AWS KMS key ID or ARN for server-side encryption (optional). If not provided, uses bucket default encryption settings. | [optional] 
 **PrefixPath** | Pointer to **string** | Path prefix where the log files will be stored. Atlas will add further sub-directories based on the log type. | [optional] 
@@ -108,6 +109,37 @@ HasBucketName returns a boolean if a field has been set.
 `func (o *LogIntegrationRequest) SetBucketNameNil()`
 
 SetBucketNameNil sets BucketName to an explicit JSON null when marshaled, overriding any value previously set with SetBucketName. Calling SetBucketName again clears the null override.
+
+### GetEventBackfill
+
+`func (o *LogIntegrationRequest) GetEventBackfill() EventBackfillRequest`
+
+GetEventBackfill returns the EventBackfill field if non-nil, zero value otherwise.
+
+### GetEventBackfillOk
+
+`func (o *LogIntegrationRequest) GetEventBackfillOk() (*EventBackfillRequest, bool)`
+
+GetEventBackfillOk returns a tuple with the EventBackfill field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEventBackfill
+
+`func (o *LogIntegrationRequest) SetEventBackfill(v EventBackfillRequest)`
+
+SetEventBackfill sets EventBackfill field to given value.
+
+### HasEventBackfill
+
+`func (o *LogIntegrationRequest) HasEventBackfill() bool`
+
+HasEventBackfill returns a boolean if a field has been set.
+
+### SetEventBackfillNil
+
+`func (o *LogIntegrationRequest) SetEventBackfillNil()`
+
+SetEventBackfillNil sets EventBackfill to an explicit JSON null when marshaled, overriding any value previously set with SetEventBackfill. Calling SetEventBackfill again clears the null override.
 
 ### GetIamRoleId
 

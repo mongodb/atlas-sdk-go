@@ -5,15 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CreatedByUser** | Pointer to [**ApiAtlasUserMetadata**](ApiAtlasUserMetadata.md) |  | [optional] 
-**CreatedDate** | Pointer to **time.Time** | Date and time in UTC when the atlas resource policy was created. | [optional] [readonly] 
-**Description** | Pointer to **string** | Description of the atlas resource policy. | [optional] [readonly] 
-**Id** | Pointer to **string** | Unique 24-hexadecimal character string that identifies the atlas resource policy. | [optional] [readonly] 
+**CreatedDate** | Pointer to **time.Time** | Date and time in UTC when the atlas resource policy was created. | [optional] 
+**Description** | Pointer to **string** | Description of the atlas resource policy. | [optional] 
+**Id** | Pointer to **string** | Unique 24-hexadecimal character string that identifies the atlas resource policy. | [optional] 
 **LastUpdatedByUser** | Pointer to [**ApiAtlasUserMetadata**](ApiAtlasUserMetadata.md) |  | [optional] 
-**LastUpdatedDate** | Pointer to **time.Time** | Date and time in UTC when the atlas resource policy was last updated. | [optional] [readonly] 
-**Name** | Pointer to **string** | Human-readable label that describes the atlas resource policy. | [optional] [readonly] 
-**OrgId** | Pointer to **string** | Unique 24-hexadecimal character string that identifies the organization the atlas resource policy belongs to. | [optional] [readonly] 
-**Policies** | Pointer to [**[]ApiAtlasPolicy**](ApiAtlasPolicy.md) | List of policies that make up the atlas resource policy. | [optional] [readonly] 
-**Version** | Pointer to **string** | A string that identifies the version of the atlas resource policy. | [optional] [readonly] 
+**LastUpdatedDate** | Pointer to **time.Time** | Date and time in UTC when the atlas resource policy was last updated. | [optional] 
+**Name** | Pointer to **string** | Human-readable label that describes the atlas resource policy. | [optional] 
+**OrgId** | Pointer to **string** | Unique 24-hexadecimal character string that identifies the organization the atlas resource policy belongs to. | [optional] 
+**Policies** | Pointer to [**[]ApiAtlasPolicy**](ApiAtlasPolicy.md) | List of policies that make up the atlas resource policy. | [optional] 
+**Version** | Pointer to **string** | A string that identifies the version of the atlas resource policy. | [optional] 
 
 ## Methods
 

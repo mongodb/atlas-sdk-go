@@ -17,7 +17,7 @@ type MeasurementsNonIndex struct {
 	// Unique 24-hexadecimal digit string that identifies the project. The project contains MongoDB processes that you want to return. The MongoDB process can be either the `mongod` or `mongos`.
 	// Read only field.
 	GroupId *string `json:"groupId,omitempty"`
-	// List that contains the Atlas Search hardware measurements.
+	// List that contains the MongoDB Search hardware measurements.
 	// Read only field.
 	HardwareMeasurements *[]MetricsMeasurement `json:"hardwareMeasurements,omitempty"`
 	// List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.
@@ -29,7 +29,7 @@ type MeasurementsNonIndex struct {
 	// Date and time that specifies when to start retrieving measurements. If you set **start**, you must set **end**. You can't set this parameter and **period** in the same request. This parameter expresses its value in the ISO 8601 timestamp format in UTC.
 	// Read only field.
 	Start *time.Time `json:"start,omitempty"`
-	// List that contains the Atlas Search status measurements.
+	// List that contains the MongoDB Search status measurements.
 	// Read only field.
 	StatusMeasurements *[]MetricsMeasurement `json:"statusMeasurements,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

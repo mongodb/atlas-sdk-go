@@ -113,9 +113,9 @@ type MonitoringAndLogsAPI interface {
 	GetGroupProcessExecute(r GetGroupProcessApiRequest) (*ApiHostViewAtlas, *http.Response, error)
 
 	/*
-		GetIndexMeasurements Return Atlas Search Metrics for One Index in One Namespace
+		GetIndexMeasurements Return MongoDB Search Metrics for One Index in One Namespace
 
-		Returns the Atlas Search metrics data series within the provided time range for one namespace and index name on the specified process. You must have the Project Read Only or higher role to view the Atlas Search metric types.
+		Returns the MongoDB Search metrics data series within the provided time range for one namespace and index name on the specified process. You must have the Project Read Only or higher role to view the MongoDB Search metric types.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param processId Combination of hostname and IANA port that serves the MongoDB process. The host must be the hostname, fully qualified domain name (FQDN), or Internet Protocol address (IPv4 or IPv6) of the host that runs the MongoDB process (mongod or mongos). The port must be the IANA port on which the MongoDB process listens for requests.
@@ -127,7 +127,7 @@ type MonitoringAndLogsAPI interface {
 	*/
 	GetIndexMeasurements(ctx context.Context, processId string, indexName string, databaseName string, collectionName string, groupId string) GetIndexMeasurementsApiRequest
 	/*
-		GetIndexMeasurements Return Atlas Search Metrics for One Index in One Namespace
+		GetIndexMeasurements Return MongoDB Search Metrics for One Index in One Namespace
 
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -270,9 +270,9 @@ type MonitoringAndLogsAPI interface {
 	ListGroupProcessesExecute(r ListGroupProcessesApiRequest) (*PaginatedHostViewAtlas, *http.Response, error)
 
 	/*
-		ListHostFtsMetrics Return All Atlas Search Metric Types for One Process
+		ListHostFtsMetrics Return All MongoDB Search Metric Types for One Process
 
-		Returns all Atlas Search metric types available for one process in the specified project. You must have the Project Read Only or higher role to view the Atlas Search metric types.
+		Returns all MongoDB Search metric types available for one process in the specified project. You must have the Project Read Only or higher role to view the MongoDB Search metric types.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param processId Combination of hostname and IANA port that serves the MongoDB process. The host must be the hostname, fully qualified domain name (FQDN), or Internet Protocol address (IPv4 or IPv6) of the host that runs the MongoDB process (mongod or mongos). The port must be the IANA port on which the MongoDB process listens for requests.
@@ -281,7 +281,7 @@ type MonitoringAndLogsAPI interface {
 	*/
 	ListHostFtsMetrics(ctx context.Context, processId string, groupId string) ListHostFtsMetricsApiRequest
 	/*
-		ListHostFtsMetrics Return All Atlas Search Metric Types for One Process
+		ListHostFtsMetrics Return All MongoDB Search Metric Types for One Process
 
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -294,9 +294,9 @@ type MonitoringAndLogsAPI interface {
 	ListHostFtsMetricsExecute(r ListHostFtsMetricsApiRequest) (*CloudSearchMetrics, *http.Response, error)
 
 	/*
-		ListIndexMeasurements Return All Atlas Search Index Metrics for One Namespace
+		ListIndexMeasurements Return All MongoDB Search Index Metrics for One Namespace
 
-		Returns the Atlas Search index metrics within the specified time range for one namespace in the specified process.
+		Returns the MongoDB Search index metrics within the specified time range for one namespace in the specified process.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param processId Combination of hostname and IANA port that serves the MongoDB process. The host must be the hostname, fully qualified domain name (FQDN), or Internet Protocol address (IPv4 or IPv6) of the host that runs the MongoDB process (mongod or mongos). The port must be the IANA port on which the MongoDB process listens for requests.
@@ -307,7 +307,7 @@ type MonitoringAndLogsAPI interface {
 	*/
 	ListIndexMeasurements(ctx context.Context, processId string, databaseName string, collectionName string, groupId string) ListIndexMeasurementsApiRequest
 	/*
-		ListIndexMeasurements Return All Atlas Search Index Metrics for One Namespace
+		ListIndexMeasurements Return All MongoDB Search Index Metrics for One Namespace
 
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -320,9 +320,9 @@ type MonitoringAndLogsAPI interface {
 	ListIndexMeasurementsExecute(r ListIndexMeasurementsApiRequest) (*MeasurementsIndexes, *http.Response, error)
 
 	/*
-		ListMeasurements Return Atlas Search Hardware and Status Metrics
+		ListMeasurements Return MongoDB Search Hardware and Status Metrics
 
-		Returns the Atlas Search hardware and status data series within the provided time range for one process in the specified project. You must have the Project Read Only or higher role to view the Atlas Search metric types.
+		Returns the MongoDB Search hardware and status data series within the provided time range for one process in the specified project. You must have the Project Read Only or higher role to view the MongoDB Search metric types.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param processId Combination of hostname and IANA port that serves the MongoDB process. The host must be the hostname, fully qualified domain name (FQDN), or Internet Protocol address (IPv4 or IPv6) of the host that runs the MongoDB process (mongod or mongos). The port must be the IANA port on which the MongoDB process listens for requests.
@@ -331,7 +331,7 @@ type MonitoringAndLogsAPI interface {
 	*/
 	ListMeasurements(ctx context.Context, processId string, groupId string) ListMeasurementsApiRequest
 	/*
-		ListMeasurements Return Atlas Search Hardware and Status Metrics
+		ListMeasurements Return MongoDB Search Hardware and Status Metrics
 
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -1092,9 +1092,9 @@ func (r GetIndexMeasurementsApiRequest) Execute() (*MeasurementsIndexes, *http.R
 }
 
 /*
-GetIndexMeasurements Return Atlas Search Metrics for One Index in One Namespace
+GetIndexMeasurements Return MongoDB Search Metrics for One Index in One Namespace
 
-Returns the Atlas Search metrics data series within the provided time range for one namespace and index name on the specified process. You must have the Project Read Only or higher role to view the Atlas Search metric types.
+Returns the MongoDB Search metrics data series within the provided time range for one namespace and index name on the specified process. You must have the Project Read Only or higher role to view the MongoDB Search metric types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param processId Combination of hostname and IANA port that serves the MongoDB process. The host must be the hostname, fully qualified domain name (FQDN), or Internet Protocol address (IPv4 or IPv6) of the host that runs the MongoDB process (mongod or mongos). The port must be the IANA port on which the MongoDB process listens for requests.
@@ -2162,9 +2162,9 @@ func (r ListHostFtsMetricsApiRequest) Execute() (*CloudSearchMetrics, *http.Resp
 }
 
 /*
-ListHostFtsMetrics Return All Atlas Search Metric Types for One Process
+ListHostFtsMetrics Return All MongoDB Search Metric Types for One Process
 
-Returns all Atlas Search metric types available for one process in the specified project. You must have the Project Read Only or higher role to view the Atlas Search metric types.
+Returns all MongoDB Search metric types available for one process in the specified project. You must have the Project Read Only or higher role to view the MongoDB Search metric types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param processId Combination of hostname and IANA port that serves the MongoDB process. The host must be the hostname, fully qualified domain name (FQDN), or Internet Protocol address (IPv4 or IPv6) of the host that runs the MongoDB process (mongod or mongos). The port must be the IANA port on which the MongoDB process listens for requests.
@@ -2342,9 +2342,9 @@ func (r ListIndexMeasurementsApiRequest) Execute() (*MeasurementsIndexes, *http.
 }
 
 /*
-ListIndexMeasurements Return All Atlas Search Index Metrics for One Namespace
+ListIndexMeasurements Return All MongoDB Search Index Metrics for One Namespace
 
-Returns the Atlas Search index metrics within the specified time range for one namespace in the specified process.
+Returns the MongoDB Search index metrics within the specified time range for one namespace in the specified process.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param processId Combination of hostname and IANA port that serves the MongoDB process. The host must be the hostname, fully qualified domain name (FQDN), or Internet Protocol address (IPv4 or IPv6) of the host that runs the MongoDB process (mongod or mongos). The port must be the IANA port on which the MongoDB process listens for requests.
@@ -2556,9 +2556,9 @@ func (r ListMeasurementsApiRequest) Execute() (*MeasurementsNonIndex, *http.Resp
 }
 
 /*
-ListMeasurements Return Atlas Search Hardware and Status Metrics
+ListMeasurements Return MongoDB Search Hardware and Status Metrics
 
-Returns the Atlas Search hardware and status data series within the provided time range for one process in the specified project. You must have the Project Read Only or higher role to view the Atlas Search metric types.
+Returns the MongoDB Search hardware and status data series within the provided time range for one process in the specified project. You must have the Project Read Only or higher role to view the MongoDB Search metric types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param processId Combination of hostname and IANA port that serves the MongoDB process. The host must be the hostname, fully qualified domain name (FQDN), or Internet Protocol address (IPv4 or IPv6) of the host that runs the MongoDB process (mongod or mongos). The port must be the IANA port on which the MongoDB process listens for requests.

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MetricName** | **string** | Human-readable label that identifies this Atlas Search hardware, status, or index measurement. | [readonly] 
-**Units** | **string** | Unit of measurement that applies to this Atlas Search metric. | [readonly] 
+**MetricName** | **string** | Human-readable label that identifies this MongoDB Search hardware, status, or index measurement. | [readonly] 
+**Units** | **string** | Unit of measurement that applies to this MongoDB Search metric. | [readonly] 
 
 ## Methods
 

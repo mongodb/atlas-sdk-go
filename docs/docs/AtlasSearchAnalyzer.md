@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **CharFilters** | Pointer to [**[]any**](any.md) | Filters that examine text one character at a time and perform filtering operations. | [optional] 
 **Name** | **string** | Name that identifies the custom analyzer. Names must be unique within an index, and must not start with any of the following strings: - &#x60;lucene.&#x60; - &#x60;builtin.&#x60; - &#x60;mongodb.&#x60; | 
 **TokenFilters** | Pointer to [**[]any**](any.md) | Filter that performs operations such as:  - Stemming, which reduces related words, such as \&quot;talking\&quot;, \&quot;talked\&quot;, and \&quot;talks\&quot; to their root word \&quot;talk\&quot;.  - Redaction, which is the removal of sensitive information from public documents. | [optional] 
-**Tokenizer** | [**any**](interface{}.md) | Tokenizer that you want to use to create tokens. Tokens determine how Atlas Search splits up text into discrete chunks for indexing. | 
+**Tokenizer** | [**any**](interface{}.md) | Tokenizer that you want to use to create tokens. Tokens determine how MongoDB Search splits up text into discrete chunks for indexing. | 
 
 ## Methods
 

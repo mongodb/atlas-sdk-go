@@ -7,10 +7,15 @@ Name | Type | Description | Notes
 **CloudProvider** | Pointer to **string** | Human-readable label that identifies the cloud provider. | [optional] 
 **ErrorMessage** | Pointer to **string** | Error message for failures associated with the Object Storage private endpoint. | [optional] [readonly] 
 **Id** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies the Private Endpoint Service. | [optional] [readonly] 
-**PrivateEndpointConnectionName** | Pointer to **string** | Connection name of the Private Endpoint. | [optional] [readonly] 
-**RegionName** | Pointer to **string** | Cloud provider region in which the Object Storage bucket is located. For cross-region endpoints, this differs from &#x60;vpcRegionName&#x60;, which is the region in which the VPC interface endpoint is deployed. | [optional] 
 **Status** | Pointer to **string** | State of the Object Storage private endpoint. | [optional] [readonly] 
-**VpcRegionName** | Pointer to **string** | Cloud provider region in which the VPC interface endpoint is deployed. Echoes &#x60;regionName&#x60; for same-region endpoints. | [optional] 
+**PrivateEndpointConnectionName** | Pointer to **string** | Connection name of the Private Endpoint. | [optional] [readonly] 
+**RegionName** | Pointer to **string** | Physical location where MongoDB Cloud deploys your AWS-hosted MongoDB cluster nodes. The region you choose can affect network latency for clients accessing your databases. When MongoDB Cloud deploys a dedicated cluster, it checks if a VPC or VPC connection exists for that provider and region. If not, MongoDB Cloud creates them as part of the deployment. MongoDB Cloud assigns the VPC a CIDR block. To limit a new VPC peering connection to one CIDR block and region, create the connection first. Deploy the cluster after the connection starts. | [optional] 
+**VpcRegionName** | Pointer to **string** | Physical location where MongoDB Cloud deploys your Azure-hosted MongoDB cluster nodes. The region you choose can affect network latency for clients accessing your databases. When MongoDB Cloud deploys a dedicated cluster, it checks if a VPC or VPC connection exists for that provider and region. If not, MongoDB Cloud creates them as part of the deployment. MongoDB Cloud assigns the VPC a CIDR block. To limit a new VPC peering connection to one CIDR block and region, create the connection first. Deploy the cluster after the connection starts. Contact MongoDB to become an early adopter. | [optional] 
+**PrivateEndpointResourceId** | Pointer to **string** | Cloud provider resource ID of the private endpoint. Returned for Azure private endpoints once the endpoint has been provisioned. | [optional] [readonly] 
+**RoleId** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies the Cloud Provider Access role used to provision the private endpoint and re-validate storage account access. Returned for Azure private endpoints only. | [optional] 
+**ServiceUrl** | Pointer to **string** | URL of the Azure Storage Account for the private endpoint, exactly as supplied at creation. Returned for Azure private endpoints only. | [optional] 
+**StorageAccountName** | Pointer to **string** | Name of the Azure Storage Account the private endpoint is attached to. Returned for Azure private endpoints only. | [optional] [readonly] 
+**StorageAccountResourceId** | Pointer to **string** | ARM resource ID of the Azure Storage Account that the private endpoint connects to. Returned for Azure private endpoints only. | [optional] 
 
 ## Methods
 
@@ -124,6 +129,37 @@ HasId returns a boolean if a field has been set.
 
 SetIdNil sets Id to an explicit JSON null when marshaled, overriding any value previously set with SetId. Calling SetId again clears the null override.
 
+### GetStatus
+
+`func (o *ObjectStoragePrivateEndpointResponse) GetStatus() string`
+
+GetStatus returns the Status field if non-nil, zero value otherwise.
+
+### GetStatusOk
+
+`func (o *ObjectStoragePrivateEndpointResponse) GetStatusOk() (*string, bool)`
+
+GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStatus
+
+`func (o *ObjectStoragePrivateEndpointResponse) SetStatus(v string)`
+
+SetStatus sets Status field to given value.
+
+### HasStatus
+
+`func (o *ObjectStoragePrivateEndpointResponse) HasStatus() bool`
+
+HasStatus returns a boolean if a field has been set.
+
+### SetStatusNil
+
+`func (o *ObjectStoragePrivateEndpointResponse) SetStatusNil()`
+
+SetStatusNil sets Status to an explicit JSON null when marshaled, overriding any value previously set with SetStatus. Calling SetStatus again clears the null override.
+
 ### GetPrivateEndpointConnectionName
 
 `func (o *ObjectStoragePrivateEndpointResponse) GetPrivateEndpointConnectionName() string`
@@ -186,37 +222,6 @@ HasRegionName returns a boolean if a field has been set.
 
 SetRegionNameNil sets RegionName to an explicit JSON null when marshaled, overriding any value previously set with SetRegionName. Calling SetRegionName again clears the null override.
 
-### GetStatus
-
-`func (o *ObjectStoragePrivateEndpointResponse) GetStatus() string`
-
-GetStatus returns the Status field if non-nil, zero value otherwise.
-
-### GetStatusOk
-
-`func (o *ObjectStoragePrivateEndpointResponse) GetStatusOk() (*string, bool)`
-
-GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetStatus
-
-`func (o *ObjectStoragePrivateEndpointResponse) SetStatus(v string)`
-
-SetStatus sets Status field to given value.
-
-### HasStatus
-
-`func (o *ObjectStoragePrivateEndpointResponse) HasStatus() bool`
-
-HasStatus returns a boolean if a field has been set.
-
-### SetStatusNil
-
-`func (o *ObjectStoragePrivateEndpointResponse) SetStatusNil()`
-
-SetStatusNil sets Status to an explicit JSON null when marshaled, overriding any value previously set with SetStatus. Calling SetStatus again clears the null override.
-
 ### GetVpcRegionName
 
 `func (o *ObjectStoragePrivateEndpointResponse) GetVpcRegionName() string`
@@ -247,6 +252,161 @@ HasVpcRegionName returns a boolean if a field has been set.
 `func (o *ObjectStoragePrivateEndpointResponse) SetVpcRegionNameNil()`
 
 SetVpcRegionNameNil sets VpcRegionName to an explicit JSON null when marshaled, overriding any value previously set with SetVpcRegionName. Calling SetVpcRegionName again clears the null override.
+
+### GetPrivateEndpointResourceId
+
+`func (o *ObjectStoragePrivateEndpointResponse) GetPrivateEndpointResourceId() string`
+
+GetPrivateEndpointResourceId returns the PrivateEndpointResourceId field if non-nil, zero value otherwise.
+
+### GetPrivateEndpointResourceIdOk
+
+`func (o *ObjectStoragePrivateEndpointResponse) GetPrivateEndpointResourceIdOk() (*string, bool)`
+
+GetPrivateEndpointResourceIdOk returns a tuple with the PrivateEndpointResourceId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrivateEndpointResourceId
+
+`func (o *ObjectStoragePrivateEndpointResponse) SetPrivateEndpointResourceId(v string)`
+
+SetPrivateEndpointResourceId sets PrivateEndpointResourceId field to given value.
+
+### HasPrivateEndpointResourceId
+
+`func (o *ObjectStoragePrivateEndpointResponse) HasPrivateEndpointResourceId() bool`
+
+HasPrivateEndpointResourceId returns a boolean if a field has been set.
+
+### SetPrivateEndpointResourceIdNil
+
+`func (o *ObjectStoragePrivateEndpointResponse) SetPrivateEndpointResourceIdNil()`
+
+SetPrivateEndpointResourceIdNil sets PrivateEndpointResourceId to an explicit JSON null when marshaled, overriding any value previously set with SetPrivateEndpointResourceId. Calling SetPrivateEndpointResourceId again clears the null override.
+
+### GetRoleId
+
+`func (o *ObjectStoragePrivateEndpointResponse) GetRoleId() string`
+
+GetRoleId returns the RoleId field if non-nil, zero value otherwise.
+
+### GetRoleIdOk
+
+`func (o *ObjectStoragePrivateEndpointResponse) GetRoleIdOk() (*string, bool)`
+
+GetRoleIdOk returns a tuple with the RoleId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRoleId
+
+`func (o *ObjectStoragePrivateEndpointResponse) SetRoleId(v string)`
+
+SetRoleId sets RoleId field to given value.
+
+### HasRoleId
+
+`func (o *ObjectStoragePrivateEndpointResponse) HasRoleId() bool`
+
+HasRoleId returns a boolean if a field has been set.
+
+### SetRoleIdNil
+
+`func (o *ObjectStoragePrivateEndpointResponse) SetRoleIdNil()`
+
+SetRoleIdNil sets RoleId to an explicit JSON null when marshaled, overriding any value previously set with SetRoleId. Calling SetRoleId again clears the null override.
+
+### GetServiceUrl
+
+`func (o *ObjectStoragePrivateEndpointResponse) GetServiceUrl() string`
+
+GetServiceUrl returns the ServiceUrl field if non-nil, zero value otherwise.
+
+### GetServiceUrlOk
+
+`func (o *ObjectStoragePrivateEndpointResponse) GetServiceUrlOk() (*string, bool)`
+
+GetServiceUrlOk returns a tuple with the ServiceUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetServiceUrl
+
+`func (o *ObjectStoragePrivateEndpointResponse) SetServiceUrl(v string)`
+
+SetServiceUrl sets ServiceUrl field to given value.
+
+### HasServiceUrl
+
+`func (o *ObjectStoragePrivateEndpointResponse) HasServiceUrl() bool`
+
+HasServiceUrl returns a boolean if a field has been set.
+
+### SetServiceUrlNil
+
+`func (o *ObjectStoragePrivateEndpointResponse) SetServiceUrlNil()`
+
+SetServiceUrlNil sets ServiceUrl to an explicit JSON null when marshaled, overriding any value previously set with SetServiceUrl. Calling SetServiceUrl again clears the null override.
+
+### GetStorageAccountName
+
+`func (o *ObjectStoragePrivateEndpointResponse) GetStorageAccountName() string`
+
+GetStorageAccountName returns the StorageAccountName field if non-nil, zero value otherwise.
+
+### GetStorageAccountNameOk
+
+`func (o *ObjectStoragePrivateEndpointResponse) GetStorageAccountNameOk() (*string, bool)`
+
+GetStorageAccountNameOk returns a tuple with the StorageAccountName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStorageAccountName
+
+`func (o *ObjectStoragePrivateEndpointResponse) SetStorageAccountName(v string)`
+
+SetStorageAccountName sets StorageAccountName field to given value.
+
+### HasStorageAccountName
+
+`func (o *ObjectStoragePrivateEndpointResponse) HasStorageAccountName() bool`
+
+HasStorageAccountName returns a boolean if a field has been set.
+
+### SetStorageAccountNameNil
+
+`func (o *ObjectStoragePrivateEndpointResponse) SetStorageAccountNameNil()`
+
+SetStorageAccountNameNil sets StorageAccountName to an explicit JSON null when marshaled, overriding any value previously set with SetStorageAccountName. Calling SetStorageAccountName again clears the null override.
+
+### GetStorageAccountResourceId
+
+`func (o *ObjectStoragePrivateEndpointResponse) GetStorageAccountResourceId() string`
+
+GetStorageAccountResourceId returns the StorageAccountResourceId field if non-nil, zero value otherwise.
+
+### GetStorageAccountResourceIdOk
+
+`func (o *ObjectStoragePrivateEndpointResponse) GetStorageAccountResourceIdOk() (*string, bool)`
+
+GetStorageAccountResourceIdOk returns a tuple with the StorageAccountResourceId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStorageAccountResourceId
+
+`func (o *ObjectStoragePrivateEndpointResponse) SetStorageAccountResourceId(v string)`
+
+SetStorageAccountResourceId sets StorageAccountResourceId field to given value.
+
+### HasStorageAccountResourceId
+
+`func (o *ObjectStoragePrivateEndpointResponse) HasStorageAccountResourceId() bool`
+
+HasStorageAccountResourceId returns a boolean if a field has been set.
+
+### SetStorageAccountResourceIdNil
+
+`func (o *ObjectStoragePrivateEndpointResponse) SetStorageAccountResourceIdNil()`
+
+SetStorageAccountResourceIdNil sets StorageAccountResourceId to an explicit JSON null when marshaled, overriding any value previously set with SetStorageAccountResourceId. Calling SetStorageAccountResourceId again clears the null override.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
