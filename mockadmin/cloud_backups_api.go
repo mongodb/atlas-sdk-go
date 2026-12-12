@@ -5,7 +5,7 @@ package mockadmin
 import (
 	context "context"
 
-	admin "go.mongodb.org/atlas-sdk/v20250312029/admin"
+	admin "go.mongodb.org/atlas-sdk/v20261209001/admin"
 
 	http "net/http"
 
@@ -5714,24 +5714,24 @@ func (_c *CloudBackupsAPI_UpdateBackupExportBucket_Call) RunAndReturn(run func(c
 }
 
 // UpdateBackupExportBucketExecute provides a mock function with given fields: r
-func (_m *CloudBackupsAPI) UpdateBackupExportBucketExecute(r admin.UpdateBackupExportBucketApiRequest) (*admin.DiskBackupSnapshotAWSExportBucketResponse, *http.Response, error) {
+func (_m *CloudBackupsAPI) UpdateBackupExportBucketExecute(r admin.UpdateBackupExportBucketApiRequest) (*admin.DiskBackupSnapshotExportBucketResponse, *http.Response, error) {
 	ret := _m.Called(r)
 
 	if len(ret) == 0 {
 		panic("no return value specified for UpdateBackupExportBucketExecute")
 	}
 
-	var r0 *admin.DiskBackupSnapshotAWSExportBucketResponse
+	var r0 *admin.DiskBackupSnapshotExportBucketResponse
 	var r1 *http.Response
 	var r2 error
-	if rf, ok := ret.Get(0).(func(admin.UpdateBackupExportBucketApiRequest) (*admin.DiskBackupSnapshotAWSExportBucketResponse, *http.Response, error)); ok {
+	if rf, ok := ret.Get(0).(func(admin.UpdateBackupExportBucketApiRequest) (*admin.DiskBackupSnapshotExportBucketResponse, *http.Response, error)); ok {
 		return rf(r)
 	}
-	if rf, ok := ret.Get(0).(func(admin.UpdateBackupExportBucketApiRequest) *admin.DiskBackupSnapshotAWSExportBucketResponse); ok {
+	if rf, ok := ret.Get(0).(func(admin.UpdateBackupExportBucketApiRequest) *admin.DiskBackupSnapshotExportBucketResponse); ok {
 		r0 = rf(r)
 	} else {
 		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*admin.DiskBackupSnapshotAWSExportBucketResponse)
+			r0 = ret.Get(0).(*admin.DiskBackupSnapshotExportBucketResponse)
 		}
 	}
 
@@ -5770,12 +5770,12 @@ func (_c *CloudBackupsAPI_UpdateBackupExportBucketExecute_Call) Run(run func(r a
 	return _c
 }
 
-func (_c *CloudBackupsAPI_UpdateBackupExportBucketExecute_Call) Return(_a0 *admin.DiskBackupSnapshotAWSExportBucketResponse, _a1 *http.Response, _a2 error) *CloudBackupsAPI_UpdateBackupExportBucketExecute_Call {
+func (_c *CloudBackupsAPI_UpdateBackupExportBucketExecute_Call) Return(_a0 *admin.DiskBackupSnapshotExportBucketResponse, _a1 *http.Response, _a2 error) *CloudBackupsAPI_UpdateBackupExportBucketExecute_Call {
 	_c.Call.Return(_a0, _a1, _a2)
 	return _c
 }
 
-func (_c *CloudBackupsAPI_UpdateBackupExportBucketExecute_Call) RunAndReturn(run func(admin.UpdateBackupExportBucketApiRequest) (*admin.DiskBackupSnapshotAWSExportBucketResponse, *http.Response, error)) *CloudBackupsAPI_UpdateBackupExportBucketExecute_Call {
+func (_c *CloudBackupsAPI_UpdateBackupExportBucketExecute_Call) RunAndReturn(run func(admin.UpdateBackupExportBucketApiRequest) (*admin.DiskBackupSnapshotExportBucketResponse, *http.Response, error)) *CloudBackupsAPI_UpdateBackupExportBucketExecute_Call {
 	_c.Call.Return(run)
 	return _c
 }

@@ -5,7 +5,7 @@ package mockadmin
 import (
 	context "context"
 
-	admin "go.mongodb.org/atlas-sdk/v20250312029/admin"
+	admin "go.mongodb.org/atlas-sdk/v20261209001/admin"
 
 	http "net/http"
 

@@ -1,4 +1,4 @@
-package admin // import "go.mongodb.org/atlas-sdk/v20250312029/admin"
+package admin // import "go.mongodb.org/atlas-sdk/v20261209001/admin"
 
 import (
 	"context"
@@ -7,9 +7,9 @@ import (
 	"strings"
 
 	"github.com/mongodb-forks/digest"
-	"go.mongodb.org/atlas-sdk/v20250312029/auth"
-	"go.mongodb.org/atlas-sdk/v20250312029/auth/clientcredentials"
-	"go.mongodb.org/atlas-sdk/v20250312029/internal/core"
+	"go.mongodb.org/atlas-sdk/v20261209001/auth"
+	"go.mongodb.org/atlas-sdk/v20261209001/auth/clientcredentials"
+	"go.mongodb.org/atlas-sdk/v20261209001/internal/core"
 )
 
 const (
