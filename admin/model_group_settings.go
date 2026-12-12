@@ -28,6 +28,10 @@ type GroupSettings struct {
 	IsRealtimePerformancePanelEnabled *bool `json:"isRealtimePerformancePanelEnabled,omitempty"`
 	// Flag that indicates whether to enable the Schema Advisor for the specified project.
 	IsSchemaAdvisorEnabled *bool `json:"isSchemaAdvisorEnabled,omitempty"`
+	// Flag that indicates whether Atlas alerts are enabled for project operations contacts. You can set this preference independently of whether any operations contacts are configured. Atlas omits this field from the response when the project has no operations contacts and no saved preference.
+	OperationsContactAlertsEnabled *bool `json:"operationsContactAlertsEnabled,omitempty"`
+	// Email addresses registered as project operations contacts, treated as an unordered set. The set must be non-empty and contain no exact duplicates; addresses that differ only in case are treated as distinct. The combined length of all addresses must not exceed 1,024 characters. Pass an explicit null to clear the existing operations contacts.
+	OperationsContacts *[]string `json:"operationsContacts,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.
 	NullFields []string `json:"-"`
@@ -48,6 +52,8 @@ func NewGroupSettings() *GroupSettings {
 	this := GroupSettings{}
 	var isDataExplorerGenAISampleDocumentPassingEnabled bool = false
 	this.IsDataExplorerGenAISampleDocumentPassingEnabled = &isDataExplorerGenAISampleDocumentPassingEnabled
+	var operationsContactAlertsEnabled bool = false
+	this.OperationsContactAlertsEnabled = &operationsContactAlertsEnabled
 	return &this
 }
 
@@ -58,6 +64,8 @@ func NewGroupSettingsWithDefaults() *GroupSettings {
 	this := GroupSettings{}
 	var isDataExplorerGenAISampleDocumentPassingEnabled bool = false
 	this.IsDataExplorerGenAISampleDocumentPassingEnabled = &isDataExplorerGenAISampleDocumentPassingEnabled
+	var operationsContactAlertsEnabled bool = false
+	this.OperationsContactAlertsEnabled = &operationsContactAlertsEnabled
 	return &this
 }
 
@@ -539,4 +547,84 @@ func (o *GroupSettings) SetIsSchemaAdvisorEnabled(v bool) {
 func (o *GroupSettings) SetIsSchemaAdvisorEnabledNil() {
 	o.IsSchemaAdvisorEnabled = nil
 	o.NullFields = addNullField(o.NullFields, "IsSchemaAdvisorEnabled")
+}
+
+// GetOperationsContactAlertsEnabled returns the OperationsContactAlertsEnabled field value if set, zero value otherwise
+func (o *GroupSettings) GetOperationsContactAlertsEnabled() bool {
+	if o == nil || IsNil(o.OperationsContactAlertsEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.OperationsContactAlertsEnabled
+}
+
+// GetOperationsContactAlertsEnabledOk returns a tuple with the OperationsContactAlertsEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GroupSettings) GetOperationsContactAlertsEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.OperationsContactAlertsEnabled) {
+		return nil, false
+	}
+
+	return o.OperationsContactAlertsEnabled, true
+}
+
+// HasOperationsContactAlertsEnabled returns a boolean if a field has been set.
+func (o *GroupSettings) HasOperationsContactAlertsEnabled() bool {
+	if o != nil && !IsNil(o.OperationsContactAlertsEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetOperationsContactAlertsEnabled gets a reference to the given bool and assigns it to the OperationsContactAlertsEnabled field.
+func (o *GroupSettings) SetOperationsContactAlertsEnabled(v bool) {
+	o.OperationsContactAlertsEnabled = &v
+	o.NullFields = removeNullField(o.NullFields, "OperationsContactAlertsEnabled")
+}
+
+// SetOperationsContactAlertsEnabledNil sets OperationsContactAlertsEnabled to an explicit JSON null when marshaled.
+func (o *GroupSettings) SetOperationsContactAlertsEnabledNil() {
+	o.OperationsContactAlertsEnabled = nil
+	o.NullFields = addNullField(o.NullFields, "OperationsContactAlertsEnabled")
+}
+
+// GetOperationsContacts returns the OperationsContacts field value if set, zero value otherwise
+func (o *GroupSettings) GetOperationsContacts() []string {
+	if o == nil || IsNil(o.OperationsContacts) {
+		var ret []string
+		return ret
+	}
+	return *o.OperationsContacts
+}
+
+// GetOperationsContactsOk returns a tuple with the OperationsContacts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GroupSettings) GetOperationsContactsOk() (*[]string, bool) {
+	if o == nil || IsNil(o.OperationsContacts) {
+		return nil, false
+	}
+
+	return o.OperationsContacts, true
+}
+
+// HasOperationsContacts returns a boolean if a field has been set.
+func (o *GroupSettings) HasOperationsContacts() bool {
+	if o != nil && !IsNil(o.OperationsContacts) {
+		return true
+	}
+
+	return false
+}
+
+// SetOperationsContacts gets a reference to the given []string and assigns it to the OperationsContacts field.
+func (o *GroupSettings) SetOperationsContacts(v []string) {
+	o.OperationsContacts = &v
+	o.NullFields = removeNullField(o.NullFields, "OperationsContacts")
+}
+
+// SetOperationsContactsNil sets OperationsContacts to an explicit JSON null when marshaled.
+func (o *GroupSettings) SetOperationsContactsNil() {
+	o.OperationsContacts = nil
+	o.NullFields = addNullField(o.NullFields, "OperationsContacts")
 }

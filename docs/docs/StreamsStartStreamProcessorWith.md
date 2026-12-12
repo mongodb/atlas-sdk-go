@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Autoscaling** | Pointer to [**StreamsAutoscaling**](StreamsAutoscaling.md) |  | [optional] 
 **Failover** | Pointer to [**StreamsStartProcessorFailover**](StreamsStartProcessorFailover.md) |  | [optional] 
 **Links** | Pointer to [**[]Link**](Link.md) | List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships. | [optional] [readonly] 
-**ResumeFromCheckpoint** | Pointer to **bool** | When true or not specified, the stream processor resumes from its last checkpoint. When false, the stream processor starts fresh. | [optional] 
+**ResumeFromCheckpoint** | Pointer to **bool** | When true or not specified, the stream processor resumes from its last checkpoint. When false, the stream processor starts fresh. If &#x60;failover.clearCheckpoint&#x60; is also set, this field takes precedence; &#x60;true&#x60; together with &#x60;failover.clearCheckpoint: true&#x60; on a FORCED failover is rejected as a conflict. | [optional] 
 **StartAtOperationTime** | Pointer to **time.Time** | The operation time after which the change stream source should begin reporting. This parameter expresses its value in the ISO 8601 timestamp format in UTC. | [optional] 
 **Tier** | Pointer to **string** | Baseline processing tier requested by the user. | [optional] 
 

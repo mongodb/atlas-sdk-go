@@ -6,7 +6,7 @@ package admin
 type SearchMappings struct {
 	// Indicates whether the index uses static, default dynamic, or configurable dynamic mappings. Set to `true` to enable dynamic mapping with default type set or define object to specify the name of the configured type sets for dynamic mapping. If you specify configurable dynamic mappings, you must define the referred type sets in the `typeSets` field. Set to `false` to use only static mappings through `mappings.fields`.
 	Dynamic any `json:"dynamic,omitempty"`
-	// One or more field specifications for the Atlas Search index. Required if `mappings.dynamic` is omitted or set to `false`.
+	// One or more field specifications for the MongoDB Search index. Required if `mappings.dynamic` is omitted or set to `false`.
 	Fields *map[string]any `json:"fields,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

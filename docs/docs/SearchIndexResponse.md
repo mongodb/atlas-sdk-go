@@ -4,9 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CollectionName** | Pointer to **string** | Label that identifies the collection that contains one or more Atlas Search indexes. | [optional] 
-**Database** | Pointer to **string** | Label that identifies the database that contains the collection with one or more Atlas Search indexes. | [optional] 
-**IndexID** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies this Atlas Search index. | [optional] 
+**CollectionName** | Pointer to **string** | Label that identifies the collection that contains one or more MongoDB Search indexes. | [optional] 
+**Database** | Pointer to **string** | Label that identifies the database that contains the collection with one or more MongoDB Search indexes. | [optional] 
+**EffectiveNumPartitions** | **int** | Number of partitions the index is configured to use. | [readonly] 
+**IndexID** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies this MongoDB Search index. | [optional] 
 **LatestDefinition** | Pointer to [**BaseSearchIndexResponseLatestDefinition**](BaseSearchIndexResponseLatestDefinition.md) |  | [optional] 
 **LatestDefinitionVersion** | Pointer to [**SearchIndexDefinitionVersion**](SearchIndexDefinitionVersion.md) |  | [optional] 
 **Name** | Pointer to **string** | Label that identifies this index. Within each namespace, the names of all indexes must be unique. | [optional] 
@@ -21,7 +22,7 @@ Name | Type | Description | Notes
 
 ### NewSearchIndexResponse
 
-`func NewSearchIndexResponse() *SearchIndexResponse`
+`func NewSearchIndexResponse(effectiveNumPartitions int, ) *SearchIndexResponse`
 
 NewSearchIndexResponse instantiates a new SearchIndexResponse object
 This constructor will assign default values to properties that have it defined,
@@ -97,6 +98,25 @@ HasDatabase returns a boolean if a field has been set.
 `func (o *SearchIndexResponse) SetDatabaseNil()`
 
 SetDatabaseNil sets Database to an explicit JSON null when marshaled, overriding any value previously set with SetDatabase. Calling SetDatabase again clears the null override.
+
+### GetEffectiveNumPartitions
+
+`func (o *SearchIndexResponse) GetEffectiveNumPartitions() int`
+
+GetEffectiveNumPartitions returns the EffectiveNumPartitions field if non-nil, zero value otherwise.
+
+### GetEffectiveNumPartitionsOk
+
+`func (o *SearchIndexResponse) GetEffectiveNumPartitionsOk() (*int, bool)`
+
+GetEffectiveNumPartitionsOk returns a tuple with the EffectiveNumPartitions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEffectiveNumPartitions
+
+`func (o *SearchIndexResponse) SetEffectiveNumPartitions(v int)`
+
+SetEffectiveNumPartitions sets EffectiveNumPartitions field to given value.
 
 ### GetIndexID
 

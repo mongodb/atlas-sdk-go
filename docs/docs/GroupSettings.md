@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **IsPerformanceAdvisorEnabled** | Pointer to **bool** | Flag that indicates whether to enable the Performance Advisor and Profiler for the specified project. | [optional] 
 **IsRealtimePerformancePanelEnabled** | Pointer to **bool** | Flag that indicates whether to enable the Real Time Performance Panel for the specified project. | [optional] 
 **IsSchemaAdvisorEnabled** | Pointer to **bool** | Flag that indicates whether to enable the Schema Advisor for the specified project. | [optional] 
+**OperationsContactAlertsEnabled** | Pointer to **bool** | Flag that indicates whether Atlas alerts are enabled for project operations contacts. You can set this preference independently of whether any operations contacts are configured. Atlas omits this field from the response when the project has no operations contacts and no saved preference. | [optional] [default to false]
+**OperationsContacts** | Pointer to **[]string** | Email addresses registered as project operations contacts, treated as an unordered set. The set must be non-empty and contain no exact duplicates; addresses that differ only in case are treated as distinct. The combined length of all addresses must not exceed 1,024 characters. Pass an explicit null to clear the existing operations contacts. | [optional] 
 
 ## Methods
 
@@ -407,6 +409,68 @@ HasIsSchemaAdvisorEnabled returns a boolean if a field has been set.
 `func (o *GroupSettings) SetIsSchemaAdvisorEnabledNil()`
 
 SetIsSchemaAdvisorEnabledNil sets IsSchemaAdvisorEnabled to an explicit JSON null when marshaled, overriding any value previously set with SetIsSchemaAdvisorEnabled. Calling SetIsSchemaAdvisorEnabled again clears the null override.
+
+### GetOperationsContactAlertsEnabled
+
+`func (o *GroupSettings) GetOperationsContactAlertsEnabled() bool`
+
+GetOperationsContactAlertsEnabled returns the OperationsContactAlertsEnabled field if non-nil, zero value otherwise.
+
+### GetOperationsContactAlertsEnabledOk
+
+`func (o *GroupSettings) GetOperationsContactAlertsEnabledOk() (*bool, bool)`
+
+GetOperationsContactAlertsEnabledOk returns a tuple with the OperationsContactAlertsEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOperationsContactAlertsEnabled
+
+`func (o *GroupSettings) SetOperationsContactAlertsEnabled(v bool)`
+
+SetOperationsContactAlertsEnabled sets OperationsContactAlertsEnabled field to given value.
+
+### HasOperationsContactAlertsEnabled
+
+`func (o *GroupSettings) HasOperationsContactAlertsEnabled() bool`
+
+HasOperationsContactAlertsEnabled returns a boolean if a field has been set.
+
+### SetOperationsContactAlertsEnabledNil
+
+`func (o *GroupSettings) SetOperationsContactAlertsEnabledNil()`
+
+SetOperationsContactAlertsEnabledNil sets OperationsContactAlertsEnabled to an explicit JSON null when marshaled, overriding any value previously set with SetOperationsContactAlertsEnabled. Calling SetOperationsContactAlertsEnabled again clears the null override.
+
+### GetOperationsContacts
+
+`func (o *GroupSettings) GetOperationsContacts() []string`
+
+GetOperationsContacts returns the OperationsContacts field if non-nil, zero value otherwise.
+
+### GetOperationsContactsOk
+
+`func (o *GroupSettings) GetOperationsContactsOk() (*[]string, bool)`
+
+GetOperationsContactsOk returns a tuple with the OperationsContacts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOperationsContacts
+
+`func (o *GroupSettings) SetOperationsContacts(v []string)`
+
+SetOperationsContacts sets OperationsContacts field to given value.
+
+### HasOperationsContacts
+
+`func (o *GroupSettings) HasOperationsContacts() bool`
+
+HasOperationsContacts returns a boolean if a field has been set.
+
+### SetOperationsContactsNil
+
+`func (o *GroupSettings) SetOperationsContactsNil()`
+
+SetOperationsContactsNil sets OperationsContacts to an explicit JSON null when marshaled, overriding any value previously set with SetOperationsContacts. Calling SetOperationsContacts again clears the null override.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

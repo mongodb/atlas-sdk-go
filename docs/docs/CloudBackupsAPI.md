@@ -3066,7 +3066,7 @@ Name | Type | Description  | Notes
 
 ## UpdateBackupExportBucket
 
-> DiskBackupSnapshotAWSExportBucketResponse UpdateBackupExportBucket(ctx, groupId, exportBucketId, updateRequirePrivateNetworkingRequest UpdateRequirePrivateNetworkingRequest).Execute()
+> DiskBackupSnapshotExportBucketResponse UpdateBackupExportBucket(ctx, groupId, exportBucketId, updateRequirePrivateNetworkingRequest UpdateRequirePrivateNetworkingRequest).Execute()
 
 Update One Export Bucket Private Networking Settings
 
@@ -3107,7 +3107,7 @@ func main() {
         }
         return
     }
-    // response from `UpdateBackupExportBucket`: DiskBackupSnapshotAWSExportBucketResponse
+    // response from `UpdateBackupExportBucket`: DiskBackupSnapshotExportBucketResponse
     fmt.Fprintf(os.Stdout, "Response from `CloudBackupsAPI.UpdateBackupExportBucket`: %v (%v)\n", resp, r)
 }
 ```
@@ -3134,7 +3134,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**DiskBackupSnapshotAWSExportBucketResponse**](DiskBackupSnapshotAWSExportBucketResponse.md)
+[**DiskBackupSnapshotExportBucketResponse**](DiskBackupSnapshotExportBucketResponse.md)
 
 ### Authorization
 [DigestAuth](../README.md#Authentication)

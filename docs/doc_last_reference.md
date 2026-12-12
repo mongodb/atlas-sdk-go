@@ -38,24 +38,24 @@ Class        | Method        | HTTP request  | Description   |
 *AlertsAPI* | [GetAlert](./docs/AlertsAPI.md#getalert) | **Get** /api/atlas/v2/groups/{groupId}/alerts/{alertId} | Return One Alert from One Project |
 *AlertsAPI* | [GetAlertConfigAlerts](./docs/AlertsAPI.md#getalertconfigalerts) | **Get** /api/atlas/v2/groups/{groupId}/alertConfigs/{alertConfigId}/alerts | Return All Open Alerts for One Alert Configuration |
 *AlertsAPI* | [ListAlerts](./docs/AlertsAPI.md#listalerts) | **Get** /api/atlas/v2/groups/{groupId}/alerts | Return All Alerts from One Project |
-*AtlasSearchAPI* | [CreateClusterFtsIndex](./docs/AtlasSearchAPI.md#createclusterftsindex) | **Post** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes | Create One Atlas Search Index |
+*AtlasSearchAPI* | [CreateClusterFtsIndex](./docs/AtlasSearchAPI.md#createclusterftsindex) | **Post** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes | Create One MongoDB Search Index |
 *AtlasSearchAPI* | [CreateClusterSearchDeployment](./docs/AtlasSearchAPI.md#createclustersearchdeployment) | **Post** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/deployment | Create Search Nodes |
-*AtlasSearchAPI* | [CreateClusterSearchIndex](./docs/AtlasSearchAPI.md#createclustersearchindex) | **Post** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes | Create One Atlas Search Index |
-*AtlasSearchAPI* | [DeleteClusterFtsIndex](./docs/AtlasSearchAPI.md#deleteclusterftsindex) | **Delete** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{indexId} | Remove One Atlas Search Index |
+*AtlasSearchAPI* | [CreateClusterSearchIndex](./docs/AtlasSearchAPI.md#createclustersearchindex) | **Post** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes | Create One MongoDB Search Index |
+*AtlasSearchAPI* | [DeleteClusterFtsIndex](./docs/AtlasSearchAPI.md#deleteclusterftsindex) | **Delete** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{indexId} | Remove One MongoDB Search Index |
 *AtlasSearchAPI* | [DeleteClusterSearchDeployment](./docs/AtlasSearchAPI.md#deleteclustersearchdeployment) | **Delete** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/deployment | Delete Search Nodes |
-*AtlasSearchAPI* | [DeleteClusterSearchIndex](./docs/AtlasSearchAPI.md#deleteclustersearchindex) | **Delete** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{indexId} | Remove One Atlas Search Index by ID |
-*AtlasSearchAPI* | [DeleteIndexByName](./docs/AtlasSearchAPI.md#deleteindexbyname) | **Delete** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName}/{indexName} | Remove One Atlas Search Index by Name |
-*AtlasSearchAPI* | [GetClusterFtsIndex](./docs/AtlasSearchAPI.md#getclusterftsindex) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{indexId} | Return One Atlas Search Index |
+*AtlasSearchAPI* | [DeleteClusterSearchIndex](./docs/AtlasSearchAPI.md#deleteclustersearchindex) | **Delete** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{indexId} | Remove One MongoDB Search Index by ID |
+*AtlasSearchAPI* | [DeleteIndexByName](./docs/AtlasSearchAPI.md#deleteindexbyname) | **Delete** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName}/{indexName} | Remove One MongoDB Search Index by Name |
+*AtlasSearchAPI* | [GetClusterFtsIndex](./docs/AtlasSearchAPI.md#getclusterftsindex) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{indexId} | Return One MongoDB Search Index |
 *AtlasSearchAPI* | [GetClusterSearchDeployment](./docs/AtlasSearchAPI.md#getclustersearchdeployment) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/deployment | Return All Search Nodes |
-*AtlasSearchAPI* | [GetClusterSearchIndex](./docs/AtlasSearchAPI.md#getclustersearchindex) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{indexId} | Return One Atlas Search Index by ID |
-*AtlasSearchAPI* | [GetIndexByName](./docs/AtlasSearchAPI.md#getindexbyname) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName}/{indexName} | Return One Atlas Search Index by Name |
-*AtlasSearchAPI* | [ListClusterFtsIndex](./docs/AtlasSearchAPI.md#listclusterftsindex) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{databaseName}/{collectionName} | Return All Atlas Search Indexes for One Collection |
-*AtlasSearchAPI* | [ListClusterSearchIndexes](./docs/AtlasSearchAPI.md#listclustersearchindexes) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes | Return All Atlas Search Indexes for One Cluster |
-*AtlasSearchAPI* | [ListSearchIndex](./docs/AtlasSearchAPI.md#listsearchindex) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName} | Return All Atlas Search Indexes for One Collection |
-*AtlasSearchAPI* | [UpdateClusterFtsIndex](./docs/AtlasSearchAPI.md#updateclusterftsindex) | **Patch** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{indexId} | Update One Atlas Search Index |
+*AtlasSearchAPI* | [GetClusterSearchIndex](./docs/AtlasSearchAPI.md#getclustersearchindex) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{indexId} | Return One MongoDB Search Index by ID |
+*AtlasSearchAPI* | [GetIndexByName](./docs/AtlasSearchAPI.md#getindexbyname) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName}/{indexName} | Return One MongoDB Search Index by Name |
+*AtlasSearchAPI* | [ListClusterFtsIndex](./docs/AtlasSearchAPI.md#listclusterftsindex) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{databaseName}/{collectionName} | Return All MongoDB Search Indexes for One Collection |
+*AtlasSearchAPI* | [ListClusterSearchIndexes](./docs/AtlasSearchAPI.md#listclustersearchindexes) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes | Return All MongoDB Search Indexes for One Cluster |
+*AtlasSearchAPI* | [ListSearchIndex](./docs/AtlasSearchAPI.md#listsearchindex) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName} | Return All MongoDB Search Indexes for One Collection |
+*AtlasSearchAPI* | [UpdateClusterFtsIndex](./docs/AtlasSearchAPI.md#updateclusterftsindex) | **Patch** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{indexId} | Update One MongoDB Search Index |
 *AtlasSearchAPI* | [UpdateClusterSearchDeployment](./docs/AtlasSearchAPI.md#updateclustersearchdeployment) | **Patch** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/deployment | Update Search Nodes |
-*AtlasSearchAPI* | [UpdateClusterSearchIndex](./docs/AtlasSearchAPI.md#updateclustersearchindex) | **Patch** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{indexId} | Update One Atlas Search Index by ID |
-*AtlasSearchAPI* | [UpdateIndexByName](./docs/AtlasSearchAPI.md#updateindexbyname) | **Patch** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName}/{indexName} | Update One Atlas Search Index by Name |
+*AtlasSearchAPI* | [UpdateClusterSearchIndex](./docs/AtlasSearchAPI.md#updateclustersearchindex) | **Patch** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{indexId} | Update One MongoDB Search Index by ID |
+*AtlasSearchAPI* | [UpdateIndexByName](./docs/AtlasSearchAPI.md#updateindexbyname) | **Patch** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName}/{indexName} | Update One MongoDB Search Index by Name |
 *AuditingAPI* | [GetGroupAuditLog](./docs/AuditingAPI.md#getgroupauditlog) | **Get** /api/atlas/v2/groups/{groupId}/auditLog | Return Auditing Configuration for One Project |
 *AuditingAPI* | [UpdateAuditLog](./docs/AuditingAPI.md#updateauditlog) | **Patch** /api/atlas/v2/groups/{groupId}/auditLog | Update Auditing Configuration for One Project |
 *CloudBackupsAPI* | [CancelBackupRestoreJob](./docs/CloudBackupsAPI.md#cancelbackuprestorejob) | **Delete** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/backup/restoreJobs/{restoreJobId} | Cancel One Restore Job for One Cluster |
@@ -278,15 +278,15 @@ Class        | Method        | HTTP request  | Description   |
 *MonitoringAndLogsAPI* | [GetDatabase](./docs/MonitoringAndLogsAPI.md#getdatabase) | **Get** /api/atlas/v2/groups/{groupId}/processes/{processId}/databases/{databaseName} | Return One Database for One MongoDB Process |
 *MonitoringAndLogsAPI* | [GetDatabaseMeasurements](./docs/MonitoringAndLogsAPI.md#getdatabasemeasurements) | **Get** /api/atlas/v2/groups/{groupId}/processes/{processId}/databases/{databaseName}/measurements | Return Measurements for One Database in One MongoDB Process |
 *MonitoringAndLogsAPI* | [GetGroupProcess](./docs/MonitoringAndLogsAPI.md#getgroupprocess) | **Get** /api/atlas/v2/groups/{groupId}/processes/{processId} | Return One MongoDB Process by ID |
-*MonitoringAndLogsAPI* | [GetIndexMeasurements](./docs/MonitoringAndLogsAPI.md#getindexmeasurements) | **Get** /api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics/indexes/{databaseName}/{collectionName}/{indexName}/measurements | Return Atlas Search Metrics for One Index in One Namespace |
+*MonitoringAndLogsAPI* | [GetIndexMeasurements](./docs/MonitoringAndLogsAPI.md#getindexmeasurements) | **Get** /api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics/indexes/{databaseName}/{collectionName}/{indexName}/measurements | Return MongoDB Search Metrics for One Index in One Namespace |
 *MonitoringAndLogsAPI* | [GetProcessDisk](./docs/MonitoringAndLogsAPI.md#getprocessdisk) | **Get** /api/atlas/v2/groups/{groupId}/processes/{processId}/disks/{partitionName} | Return Measurements for One Disk |
 *MonitoringAndLogsAPI* | [GetProcessDiskMeasurements](./docs/MonitoringAndLogsAPI.md#getprocessdiskmeasurements) | **Get** /api/atlas/v2/groups/{groupId}/processes/{processId}/disks/{partitionName}/measurements | Return Measurements of One Disk for One MongoDB Process |
 *MonitoringAndLogsAPI* | [GetProcessMeasurements](./docs/MonitoringAndLogsAPI.md#getprocessmeasurements) | **Get** /api/atlas/v2/groups/{groupId}/processes/{processId}/measurements | Return Measurements for One MongoDB Process |
 *MonitoringAndLogsAPI* | [ListDatabases](./docs/MonitoringAndLogsAPI.md#listdatabases) | **Get** /api/atlas/v2/groups/{groupId}/processes/{processId}/databases | Return Available Databases for One MongoDB Process |
 *MonitoringAndLogsAPI* | [ListGroupProcesses](./docs/MonitoringAndLogsAPI.md#listgroupprocesses) | **Get** /api/atlas/v2/groups/{groupId}/processes | Return All MongoDB Processes in One Project |
-*MonitoringAndLogsAPI* | [ListHostFtsMetrics](./docs/MonitoringAndLogsAPI.md#listhostftsmetrics) | **Get** /api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics | Return All Atlas Search Metric Types for One Process |
-*MonitoringAndLogsAPI* | [ListIndexMeasurements](./docs/MonitoringAndLogsAPI.md#listindexmeasurements) | **Get** /api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics/indexes/{databaseName}/{collectionName}/measurements | Return All Atlas Search Index Metrics for One Namespace |
-*MonitoringAndLogsAPI* | [ListMeasurements](./docs/MonitoringAndLogsAPI.md#listmeasurements) | **Get** /api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics/measurements | Return Atlas Search Hardware and Status Metrics |
+*MonitoringAndLogsAPI* | [ListHostFtsMetrics](./docs/MonitoringAndLogsAPI.md#listhostftsmetrics) | **Get** /api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics | Return All MongoDB Search Metric Types for One Process |
+*MonitoringAndLogsAPI* | [ListIndexMeasurements](./docs/MonitoringAndLogsAPI.md#listindexmeasurements) | **Get** /api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics/indexes/{databaseName}/{collectionName}/measurements | Return All MongoDB Search Index Metrics for One Namespace |
+*MonitoringAndLogsAPI* | [ListMeasurements](./docs/MonitoringAndLogsAPI.md#listmeasurements) | **Get** /api/atlas/v2/groups/{groupId}/hosts/{processId}/fts/metrics/measurements | Return MongoDB Search Hardware and Status Metrics |
 *MonitoringAndLogsAPI* | [ListProcessDisks](./docs/MonitoringAndLogsAPI.md#listprocessdisks) | **Get** /api/atlas/v2/groups/{groupId}/processes/{processId}/disks | Return Available Disks for One MongoDB Process |
 *NetworkPeeringAPI* | [CreateGroupContainer](./docs/NetworkPeeringAPI.md#creategroupcontainer) | **Post** /api/atlas/v2/groups/{groupId}/containers | Create One Network Peering Container |
 *NetworkPeeringAPI* | [CreateGroupPeer](./docs/NetworkPeeringAPI.md#creategrouppeer) | **Post** /api/atlas/v2/groups/{groupId}/peers | Create One Network Peering Connection |
@@ -614,11 +614,12 @@ Class        | Method        | HTTP request  | Description   |
  - [ApiPrivateDownloadDeliveryUrl](./docs/ApiPrivateDownloadDeliveryUrl.md)
  - [ApiPublicUsageDetailsQueryRequest](./docs/ApiPublicUsageDetailsQueryRequest.md)
  - [ApiSearchAutoScaling](./docs/ApiSearchAutoScaling.md)
+ - [ApiSearchAutoScalingRequest](./docs/ApiSearchAutoScalingRequest.md)
  - [ApiSearchComputeAutoScaling](./docs/ApiSearchComputeAutoScaling.md)
+ - [ApiSearchDeployment20261209Response](./docs/ApiSearchDeployment20261209Response.md)
  - [ApiSearchDeploymentEffectiveSpec](./docs/ApiSearchDeploymentEffectiveSpec.md)
  - [ApiSearchDeploymentRequest](./docs/ApiSearchDeploymentRequest.md)
  - [ApiSearchDeploymentRequestSpec](./docs/ApiSearchDeploymentRequestSpec.md)
- - [ApiSearchDeploymentResponse](./docs/ApiSearchDeploymentResponse.md)
  - [ApiSearchDeploymentSpec](./docs/ApiSearchDeploymentSpec.md)
  - [AssociatedInvoice](./docs/AssociatedInvoice.md)
  - [AtlasClusterOutageSimulationOutageFilter](./docs/AtlasClusterOutageSimulationOutageFilter.md)
@@ -757,7 +758,6 @@ Class        | Method        | HTTP request  | Description   |
  - [DiskBackupShardedClusterSnapshot](./docs/DiskBackupShardedClusterSnapshot.md)
  - [DiskBackupShardedClusterSnapshotMember](./docs/DiskBackupShardedClusterSnapshotMember.md)
  - [DiskBackupSnapshot](./docs/DiskBackupSnapshot.md)
- - [DiskBackupSnapshotAWSExportBucketResponse](./docs/DiskBackupSnapshotAWSExportBucketResponse.md)
  - [DiskBackupSnapshotExportBucketRequest](./docs/DiskBackupSnapshotExportBucketRequest.md)
  - [DiskBackupSnapshotExportBucketResponse](./docs/DiskBackupSnapshotExportBucketResponse.md)
  - [DiskBackupSnapshotRestoreJob](./docs/DiskBackupSnapshotRestoreJob.md)
@@ -772,6 +772,7 @@ Class        | Method        | HTTP request  | Description   |
  - [EnvelopedDropIndexSuggestionsResponse](./docs/EnvelopedDropIndexSuggestionsResponse.md)
  - [EnvelopedPerformanceAdvisorResponse](./docs/EnvelopedPerformanceAdvisorResponse.md)
  - [EnvelopedSchemaAdvisorResponse](./docs/EnvelopedSchemaAdvisorResponse.md)
+ - [EventBackfillRequest](./docs/EventBackfillRequest.md)
  - [EventTypeDetails](./docs/EventTypeDetails.md)
  - [EventViewForNdsGroup](./docs/EventViewForNdsGroup.md)
  - [EventViewForOrg](./docs/EventViewForOrg.md)

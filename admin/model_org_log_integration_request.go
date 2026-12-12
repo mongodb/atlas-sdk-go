@@ -8,6 +8,8 @@ type OrgLogIntegrationRequest struct {
 	LogTypes []string `json:"logTypes"`
 	// Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created.
 	Type string `json:"type"`
+	// Requests a one-time backfill of historical events to this integration's sink.
+	EventBackfill *EventBackfillRequest `json:"eventBackfill,omitempty"`
 	// OpenTelemetry collector endpoint URL. Must be HTTPS and not exceed 2048 characters.
 	OtelEndpoint *string `json:"otelEndpoint,omitempty"`
 	// HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB.
@@ -89,6 +91,46 @@ func (o *OrgLogIntegrationRequest) GetTypeOk() (*string, bool) {
 // SetType sets field value
 func (o *OrgLogIntegrationRequest) SetType(v string) {
 	o.Type = v
+}
+
+// GetEventBackfill returns the EventBackfill field value if set, zero value otherwise
+func (o *OrgLogIntegrationRequest) GetEventBackfill() EventBackfillRequest {
+	if o == nil || IsNil(o.EventBackfill) {
+		var ret EventBackfillRequest
+		return ret
+	}
+	return *o.EventBackfill
+}
+
+// GetEventBackfillOk returns a tuple with the EventBackfill field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrgLogIntegrationRequest) GetEventBackfillOk() (*EventBackfillRequest, bool) {
+	if o == nil || IsNil(o.EventBackfill) {
+		return nil, false
+	}
+
+	return o.EventBackfill, true
+}
+
+// HasEventBackfill returns a boolean if a field has been set.
+func (o *OrgLogIntegrationRequest) HasEventBackfill() bool {
+	if o != nil && !IsNil(o.EventBackfill) {
+		return true
+	}
+
+	return false
+}
+
+// SetEventBackfill gets a reference to the given EventBackfillRequest and assigns it to the EventBackfill field.
+func (o *OrgLogIntegrationRequest) SetEventBackfill(v EventBackfillRequest) {
+	o.EventBackfill = &v
+	o.NullFields = removeNullField(o.NullFields, "EventBackfill")
+}
+
+// SetEventBackfillNil sets EventBackfill to an explicit JSON null when marshaled.
+func (o *OrgLogIntegrationRequest) SetEventBackfillNil() {
+	o.EventBackfill = nil
+	o.NullFields = addNullField(o.NullFields, "EventBackfill")
 }
 
 // GetOtelEndpoint returns the OtelEndpoint field value if set, zero value otherwise

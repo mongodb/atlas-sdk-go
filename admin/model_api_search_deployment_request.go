@@ -4,8 +4,7 @@ package admin
 
 // ApiSearchDeploymentRequest struct for ApiSearchDeploymentRequest
 type ApiSearchDeploymentRequest struct {
-	// Settings that let Atlas change the Search Node tier on its own. Bounds apply to the whole deployment, and Atlas scales each region and shard independently within them. Omit to keep autoscaling off.
-	AutoScaling *ApiSearchAutoScaling `json:"autoScaling,omitempty"`
+	AutoScaling *ApiSearchAutoScalingRequest `json:"autoScaling,omitempty"`
 	// Default number of Search Nodes per region. Applied to a region without an explicit override.
 	DefaultNodeCount *int `json:"defaultNodeCount,omitempty"`
 	// List of settings that configure the Search Nodes for your cluster. Provide one element per region when configuring asymmetric deployments; a single element applies to all regions.
@@ -41,9 +40,9 @@ func NewApiSearchDeploymentRequestWithDefaults() *ApiSearchDeploymentRequest {
 }
 
 // GetAutoScaling returns the AutoScaling field value if set, zero value otherwise
-func (o *ApiSearchDeploymentRequest) GetAutoScaling() ApiSearchAutoScaling {
+func (o *ApiSearchDeploymentRequest) GetAutoScaling() ApiSearchAutoScalingRequest {
 	if o == nil || IsNil(o.AutoScaling) {
-		var ret ApiSearchAutoScaling
+		var ret ApiSearchAutoScalingRequest
 		return ret
 	}
 	return *o.AutoScaling
@@ -51,7 +50,7 @@ func (o *ApiSearchDeploymentRequest) GetAutoScaling() ApiSearchAutoScaling {
 
 // GetAutoScalingOk returns a tuple with the AutoScaling field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApiSearchDeploymentRequest) GetAutoScalingOk() (*ApiSearchAutoScaling, bool) {
+func (o *ApiSearchDeploymentRequest) GetAutoScalingOk() (*ApiSearchAutoScalingRequest, bool) {
 	if o == nil || IsNil(o.AutoScaling) {
 		return nil, false
 	}
@@ -68,8 +67,8 @@ func (o *ApiSearchDeploymentRequest) HasAutoScaling() bool {
 	return false
 }
 
-// SetAutoScaling gets a reference to the given ApiSearchAutoScaling and assigns it to the AutoScaling field.
-func (o *ApiSearchDeploymentRequest) SetAutoScaling(v ApiSearchAutoScaling) {
+// SetAutoScaling gets a reference to the given ApiSearchAutoScalingRequest and assigns it to the AutoScaling field.
+func (o *ApiSearchDeploymentRequest) SetAutoScaling(v ApiSearchAutoScalingRequest) {
 	o.AutoScaling = &v
 	o.NullFields = removeNullField(o.NullFields, "AutoScaling")
 }

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ClearCheckpoint** | Pointer to **bool** | If true, clears the checkpoint so the failover processor does not resume from it. Applies only to FORCED failover; clearing may cause duplicate or missing records in the output. | [optional] 
+**ClearCheckpoint** | Pointer to **bool** | Deprecated: use the top-level &#x60;resumeFromCheckpoint&#x60; field set to &#x60;false&#x60; instead. If true, clears the checkpoint so the failover processor does not resume from it. Applies only to FORCED failover; clearing may cause duplicate or missing records in the output. If &#x60;resumeFromCheckpoint&#x60; is also set, it takes precedence; &#x60;resumeFromCheckpoint: true&#x60; together with &#x60;clearCheckpoint: true&#x60; on a FORCED failover is rejected as a conflict. | [optional] 
 **DryRun** | Pointer to **bool** | If true, simulates the operation without making any changes. | [optional] 
 **Mode** | Pointer to **string** | Strategy for the processor: GRACEFUL - attempt to stop the processor, error if processor cannot be stopped. if stop was successful, start the processor in the new region with the latest checkpoint.  FORCED - attempt to stop the processor, proceed to starting the processor in the new region with checkpoints disabled regardless of whether or not the stop succeeds. | [optional] 
 **Region** | **string** | Cloud provider region where the stream processor should be started in failover mode. The region must be a valid region for the stream processor&#39;s cloud provider and must be included in the tenant&#39;s configured failover regions, or it may be the tenant&#39;s default (primary) region. | 
