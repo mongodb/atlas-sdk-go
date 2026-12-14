@@ -5,14 +5,14 @@
   "private": "true",
   "main": "transformer/src/index.js",
   "dependencies": {
-    "yargs": "^18.2.0",
+    "yargs": "^18.2.1",
     "yaml": "2.9.1"
   },
   "devDependencies": {
-    "@openapitools/openapi-generator-cli": "2.44.0",
+    "@openapitools/openapi-generator-cli": "2.44.1",
     "jest": "30.5.2",
     "replace-in-file": "^9.0.0",
-    "prettier": "3.10.1"
+    "prettier": "3.10.2"
   },
   "overrides": {
     "glob": "^14.0.7",
