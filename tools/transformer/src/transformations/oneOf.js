@@ -28,8 +28,8 @@ function applyOneOfTransformations(api) {
 
   for (let { path } of oneOfTransformations) {
     const obj = getObjectFromYamlPath(path, api);
-    // Collapsing an ancestor may already have collapsed this object while
-    // flattening it into itself.
+    // Skip nodes already collapsed on demand, as a $ref child of another
+    // oneOf or as a property nested in a parent that cloned it.
     if (!obj.oneOf) {
       continue;
     }
@@ -54,7 +54,8 @@ function transformOneOf(objectPath, api) {
 // first, so a union referencing another union, or a parent cloning a variant
 // property that is itself a oneOf, always sees the already-collapsed shape
 // regardless of processing order. Seen objects are skipped to terminate
-// reference cycles between unions.
+// reference cycles between unions; cyclic unions are best-effort and may keep
+// a nested oneOf in the clone.
 function transformOneOfObject(parentObject, api, seen) {
   seen.add(parentObject);
 

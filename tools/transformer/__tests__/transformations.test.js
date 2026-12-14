@@ -506,8 +506,9 @@ describe("applyOneOfTransformations", () => {
   });
 
   test("collapses a referenced string-enum union before the oneOf that references it", () => {
-    // The referencing property-level oneOf is deeper than the union it points
-    // at, so a depth-first ordering would merge the union uncollapsed and throw.
+    // A union referenced by a property-level oneOf must be collapsed before
+    // that oneOf merges it, whatever order the nodes are traversed in.
+    // Merging it uncollapsed throws because it has no properties or allOf.
     const api = {
       components: {
         schemas: {
@@ -536,10 +537,11 @@ describe("applyOneOfTransformations", () => {
   test("keeps the properties of a referenced component that has its own oneOf", () => {
     // Merging the referenced component before its own oneOf collapses would
     // silently drop the properties it pulls in from its variants.
+    // Only the outer oneOf is transformed: the inner one must collapse on demand.
     transformOneOf(".components.schemas.StreamsConnection", api);
 
     expect(
-      Object.keys(api.components.schemas.StreamsConnection.properties).sort(),
-    ).toEqual(["catalogProvider", "catalogUrl", "databricks"]);
+      api.components.schemas.StreamsConnection.properties,
+    ).toMatchInlineSnapshot(cases.NestedOneOfInlineAllOfProperties);
   });
 });
