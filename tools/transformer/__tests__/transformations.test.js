@@ -504,4 +504,42 @@ describe("applyOneOfTransformations", () => {
       type: "string",
     });
   });
+
+  test("collapses a referenced string-enum union before the oneOf that references it", () => {
+    // The referencing property-level oneOf is deeper than the union it points
+    // at, so a depth-first ordering would merge the union uncollapsed and throw.
+    const api = {
+      components: {
+        schemas: {
+          RegionUnion: {
+            oneOf: [{ enum: ["US_EAST_1", "US_WEST_1"], type: "string" }],
+          },
+          Consumer: {
+            properties: {
+              regionName: {
+                oneOf: [{ $ref: "#/components/schemas/RegionUnion" }],
+              },
+            },
+            type: "object",
+          },
+        },
+      },
+    };
+
+    expect(() => applyOneOfTransformations(api)).not.toThrow();
+    expect(api.components.schemas.Consumer.properties.regionName).toEqual({
+      enum: ["US_EAST_1", "US_WEST_1"],
+      type: "string",
+    });
+  });
+
+  test("keeps the properties of a referenced component that has its own oneOf", () => {
+    // Merging the referenced component before its own oneOf collapses would
+    // silently drop the properties it pulls in from its variants.
+    transformOneOf(".components.schemas.StreamsConnection", api);
+
+    expect(
+      Object.keys(api.components.schemas.StreamsConnection.properties).sort(),
+    ).toEqual(["catalogProvider", "catalogUrl", "databricks"]);
+  });
 });
