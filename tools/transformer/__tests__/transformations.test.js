@@ -528,6 +528,31 @@ describe("applyOneOfTransformations", () => {
     });
   });
 
+  test.each([
+    ["Branch declared before Node", ["Branch", "Node"]],
+    ["Node declared before Branch", ["Node", "Branch"]],
+  ])("completes on a recursive union, %s", (_name, declarationOrder) => {
+    const definitions = {
+      Branch: {
+        properties: {
+          child: { oneOf: [{ $ref: "#/components/schemas/Node" }] },
+        },
+        type: "object",
+      },
+      Node: {
+        oneOf: [{ $ref: "#/components/schemas/Branch" }],
+        type: "object",
+      },
+    };
+    const schemas = Object.fromEntries(
+      declarationOrder.map((name) => [name, definitions[name]]),
+    );
+
+    expect(() =>
+      applyOneOfTransformations({ components: { schemas } }),
+    ).not.toThrow();
+  });
+
   test("keeps the properties of a referenced component that has its own oneOf", () => {
     // Only the outer oneOf is transformed; the inner one must collapse on
     // demand, otherwise its variants' properties are dropped.
