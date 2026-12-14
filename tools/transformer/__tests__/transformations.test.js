@@ -315,11 +315,9 @@ describe("cloudProviderAccessFeatureUsageTransformation", () => {
 });
 
 describe("applyOneOfTransformations", () => {
-  // Mirrors ObjectStoragePrivateEndpoint* in the Atlas spec: a discriminated
-  // parent whose variants declare regionName and vpcRegionName as an object
-  // wrapping a oneOf of a string enum.
-  // Schema order matches the Atlas spec: variants are declared before the
-  // parent, and getAllObjects processes schemas in reverse declaration order.
+  // Mirrors ObjectStoragePrivateEndpoint*: variants declare regionName and
+  // vpcRegionName as an object wrapping a oneOf of a string enum.
+  // Variants come before the parent, as in the Atlas spec.
   const buildObjectStorageApi = () => ({
     components: {
       schemas: {
@@ -422,15 +420,14 @@ describe("applyOneOfTransformations", () => {
     const properties =
       api.components.schemas.ObjectStoragePrivateEndpointRequest.properties;
 
-    // regionName only exists on the AWS variant, so its enum survives intact.
+    // Only the AWS variant declares regionName.
     expect(properties.regionName).toEqual({
       description: "AWS region of the S3 bucket.",
       enum: ["US_EAST_1", "US_WEST_1"],
       type: "string",
     });
 
-    // vpcRegionName exists on both variants and the last variant in the
-    // parent's oneOf wins, as with every other duplicated property.
+    // Both variants declare vpcRegionName; the last one in the oneOf wins.
     expect(properties.vpcRegionName).toEqual({
       description: "Azure region of the VPC interface endpoint.",
       enum: ["US_CENTRAL", "EUROPE_WEST"],
@@ -439,10 +436,8 @@ describe("applyOneOfTransformations", () => {
   });
 
   test("collapses a parent's own oneOf enum before merging variants that declare it too", () => {
-    // Mirrors EARPrivateEndpoint: the parent declares regionName the same way
-    // its variants do, and both variant names sort before the parent's name.
-    // Collapsing the parent's own regionName first would make the variant
-    // merge throw a string/object type mismatch.
+    // Mirrors EARPrivateEndpoint: the parent declares regionName like its
+    // variants do. Collapsing only the parent's own first throws a type mismatch.
     const region = (enumValue, description) => ({
       description,
       oneOf: [{ enum: [enumValue], type: "string" }],
@@ -506,9 +501,8 @@ describe("applyOneOfTransformations", () => {
   });
 
   test("collapses a referenced string-enum union before the oneOf that references it", () => {
-    // A union referenced by a property-level oneOf must be collapsed before
-    // that oneOf merges it, whatever order the nodes are traversed in.
-    // Merging it uncollapsed throws because it has no properties or allOf.
+    // The union must collapse before the oneOf that references it, otherwise
+    // the merge throws (no properties or allOf).
     const api = {
       components: {
         schemas: {
@@ -535,9 +529,8 @@ describe("applyOneOfTransformations", () => {
   });
 
   test("keeps the properties of a referenced component that has its own oneOf", () => {
-    // Merging the referenced component before its own oneOf collapses would
-    // silently drop the properties it pulls in from its variants.
-    // Only the outer oneOf is transformed: the inner one must collapse on demand.
+    // Only the outer oneOf is transformed; the inner one must collapse on
+    // demand, otherwise its variants' properties are dropped.
     transformOneOf(".components.schemas.StreamsConnection", api);
 
     expect(

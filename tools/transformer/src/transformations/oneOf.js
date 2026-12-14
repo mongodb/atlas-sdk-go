@@ -28,8 +28,7 @@ function applyOneOfTransformations(api) {
 
   for (let { path } of oneOfTransformations) {
     const obj = getObjectFromYamlPath(path, api);
-    // Skip nodes already collapsed on demand, as a $ref child of another
-    // oneOf or as a property nested in a parent that cloned it.
+    // Skip nodes already collapsed on demand.
     if (!obj.oneOf) {
       continue;
     }
@@ -50,12 +49,8 @@ function transformOneOf(objectPath, api) {
   transformOneOfObject(parentObject, api, new Set());
 }
 
-// Collapses a oneOf object into a flat schema. Collapses the oneOfs it reads
-// first, so a union referencing another union, or a parent cloning a variant
-// property that is itself a oneOf, always sees the already-collapsed shape
-// regardless of processing order. Seen objects are skipped to terminate
-// reference cycles between unions; cyclic unions are best-effort and may keep
-// a nested oneOf in the clone.
+// Collapses a oneOf into a flat schema, collapsing the oneOfs it reads first so
+// the result does not depend on processing order. `seen` stops reference cycles.
 function transformOneOfObject(parentObject, api, seen) {
   seen.add(parentObject);
 
@@ -192,8 +187,7 @@ function buildDiscriminatorExtension(parentObject, api) {
 
 // Moves all the properties of the children into the parent
 function transformOneOfProperties(parentObject, api, seen = new Set()) {
-  // Collapse the parent's own nested oneOfs first so the duplicate check
-  // below compares final shapes.
+  // Collapse nested oneOfs first so the duplicate check compares final shapes.
   collapseNestedOneOfs(parentObject.properties, api, seen);
 
   // Capture discriminator metadata before it gets deleted
@@ -248,9 +242,7 @@ function transformOneOfProperties(parentObject, api, seen = new Set()) {
   delete parentObject.oneOf;
 }
 
-// Collapses every oneOf nested inside a properties object before the parent
-// clones it, for example a variant property declared as an object with a
-// oneOf of a string enum.
+// Collapses the oneOfs nested in a properties object before a parent clones it.
 function collapseNestedOneOfs(properties, api, seen) {
   if (!properties) {
     return;
