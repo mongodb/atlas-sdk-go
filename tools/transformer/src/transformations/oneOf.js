@@ -27,12 +27,10 @@ function applyOneOfTransformations(api) {
   );
 
   for (let { path } of oneOfTransformations) {
-    const obj = getObjectFromYamlPath(path, api);
     // Skip nodes already collapsed on demand.
-    if (!obj.oneOf) {
-      continue;
+    if (getObjectFromYamlPath(path, api).oneOf) {
+      transformOneOf(path, api);
     }
-    transformOneOfObject(obj, api, new Set());
   }
   return api;
 }
