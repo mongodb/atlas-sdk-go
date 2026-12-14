@@ -59,6 +59,16 @@ function transformOneOfObject(parentObject, api, seen) {
     getObjectFromReference(childRef, api),
   );
 
+  // A child that is still being collapsed has no properties yet. Leave this
+  // oneOf for the main loop, which reaches it once the child is done.
+  if (
+    childObjects.some(
+      (child) => child !== parentObject && child.oneOf && seen.has(child),
+    )
+  ) {
+    return;
+  }
+
   for (let childObject of childObjects) {
     if (childObject.oneOf && !seen.has(childObject)) {
       transformOneOfObject(childObject, api, seen);
