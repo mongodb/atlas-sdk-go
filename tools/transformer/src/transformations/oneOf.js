@@ -20,16 +20,6 @@ function applyOneOfTransformations(api) {
     return canApplyOneOfTransformation(obj, api);
   }).filter((e) => !ignoreModels.includes(e.path));
 
-  // transformOneOfProperties clones the children's properties into the parent
-  // as-is, so a nested oneOf (a variant property declared as an object with a
-  // oneOf of a string enum) must collapse before the parent clones it.
-  // Traversal order does not guarantee that, because the variants live in
-  // sibling schemas. Process the deepest paths first; the sort is stable, so
-  // equal depths keep traversal order.
-  oneOfTransformations.sort(
-    (a, b) => b.path.split(".").length - a.path.split(".").length,
-  );
-
   const transformationPaths = oneOfTransformations.map((e) => e.path);
   console.info(
     "# OneOf transformations: " +
@@ -37,7 +27,13 @@ function applyOneOfTransformations(api) {
   );
 
   for (let { path } of oneOfTransformations) {
-    transformOneOf(path, api);
+    const obj = getObjectFromYamlPath(path, api);
+    // Collapsing an ancestor may already have collapsed this object while
+    // flattening it into itself.
+    if (!obj.oneOf) {
+      continue;
+    }
+    transformOneOfObject(obj, api, new Set());
   }
   return api;
 }
@@ -51,10 +47,28 @@ function transformOneOf(objectPath, api) {
     throw new Error(`Invalid object for OneOf Transformation: ${parentName}`);
   }
 
+  transformOneOfObject(parentObject, api, new Set());
+}
+
+// Collapses a oneOf object into a flat schema. Collapses the oneOfs it reads
+// first, so a union referencing another union, or a parent cloning a variant
+// property that is itself a oneOf, always sees the already-collapsed shape
+// regardless of processing order. Seen objects are skipped to terminate
+// reference cycles between unions.
+function transformOneOfObject(parentObject, api, seen) {
+  seen.add(parentObject);
+
   // Expand references
   const childObjects = parentObject.oneOf.map((childRef) =>
     getObjectFromReference(childRef, api),
   );
+
+  for (let childObject of childObjects) {
+    if (childObject.oneOf && !seen.has(childObject)) {
+      transformOneOfObject(childObject, api, seen);
+    }
+  }
+
   const isEnum = childObjects.reduce(
     (isEnum, childObject) => isEnum && childObject.enum,
     true,
@@ -63,7 +77,7 @@ function transformOneOf(objectPath, api) {
   if (isEnum) {
     transformOneOfEnum(parentObject, api);
   } else {
-    transformOneOfProperties(parentObject, api);
+    transformOneOfProperties(parentObject, api, seen);
   }
 }
 
@@ -176,7 +190,11 @@ function buildDiscriminatorExtension(parentObject, api) {
 }
 
 // Moves all the properties of the children into the parent
-function transformOneOfProperties(parentObject, api) {
+function transformOneOfProperties(parentObject, api, seen = new Set()) {
+  // Collapse the parent's own nested oneOfs first so the duplicate check
+  // below compares final shapes.
+  collapseNestedOneOfs(parentObject.properties, api, seen);
+
   // Capture discriminator metadata before it gets deleted
   // Enables terraform auto-generation to support plan-phase validations of required and allowed properties associated to each type
   const discriminatorExtension = buildDiscriminatorExtension(parentObject, api);
@@ -209,6 +227,7 @@ function transformOneOfProperties(parentObject, api) {
       throw new Error(`${JSON.stringify(childObject, "", 2)}`);
     }
     console.debug(`${childObject.title}: moving child properties into parent`);
+    collapseNestedOneOfs(childObject.properties, api, seen);
     handleDuplicates(parentObject, childObject);
     const childProperties = JSON.parse(JSON.stringify(childObject.properties));
 
@@ -226,6 +245,21 @@ function transformOneOfProperties(parentObject, api) {
   // Remove invalid fields
   delete parentObject.discriminator;
   delete parentObject.oneOf;
+}
+
+// Collapses every oneOf nested inside a properties object before the parent
+// clones it, for example a variant property declared as an object with a
+// oneOf of a string enum.
+function collapseNestedOneOfs(properties, api, seen) {
+  if (!properties) {
+    return;
+  }
+  const nested = getAllObjects(properties, (obj) => !!obj.oneOf);
+  for (const { obj } of nested) {
+    if (!seen.has(obj)) {
+      transformOneOfObject(obj, api, seen);
+    }
+  }
 }
 
 function handleDuplicates(parentObject, childObject) {
