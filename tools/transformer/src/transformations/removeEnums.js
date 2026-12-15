@@ -8,7 +8,16 @@ const removeField = require("../engine/removeField");
  * @returns the sentence describing the possible values
  */
 function enumValuesToSentence(values) {
-  const formatted = values.map((value) => "`" + String(value) + "`");
+  // Null and undefined carry no usable value, so they are skipped; objects
+  // and arrays become their JSON form instead of "[object Object]".
+  const formatted = values
+    .filter((value) => value !== null && value !== undefined)
+    .map(
+      (value) =>
+        "`" +
+        (typeof value === "object" ? JSON.stringify(value) : String(value)) +
+        "`",
+    );
   if (formatted.length === 1) {
     return "Possible values are " + formatted[0] + ".";
   }
@@ -32,7 +41,7 @@ function appendEnumValuesToDescription(obj, enumValues = obj.enum) {
   }
   if (
     typeof obj.description === "string" &&
-    /possible values?/i.test(obj.description)
+    /possible values?(\s+(are|is|include)\b|:)/i.test(obj.description)
   ) {
     return;
   }
@@ -72,6 +81,21 @@ function applyRemoveEnumsTransformations(api) {
     // element values must be annotated there as well.
     if (obj.items && Array.isArray(obj.items.enum)) {
       appendEnumValuesToDescription(obj, obj.items.enum);
+    }
+    // Request-builder doc comments, @param lines and the API docs render the
+    // parameter's own description, not its schema's, so the allowed values
+    // must be annotated there as well. Covers inline parameters and
+    // components.parameters alike, since the walk visits both.
+    if (
+      typeof obj.in === "string" &&
+      obj.schema &&
+      typeof obj.schema === "object"
+    ) {
+      const schema = obj.schema;
+      appendEnumValuesToDescription(
+        obj,
+        Array.isArray(schema.enum) ? schema.enum : schema.items?.enum,
+      );
     }
     for (const prop in obj) {
       if (obj.hasOwnProperty(prop)) {
