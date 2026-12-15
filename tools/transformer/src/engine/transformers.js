@@ -49,6 +49,34 @@ function detectDuplicates(objArray) {
   return duplicates;
 }
 
+// Unions the direct enum values of two schemas that describe the same
+// property across alternative oneOf/anyOf variants. Flattening keeps the
+// child property over the parent's, which would otherwise discard the
+// earlier variants' allowed values and leave the generated "Possible
+// values are ..." descriptions with an incomplete list.
+function mergeEnumValues(parentProperty, childProperty) {
+  if (
+    Array.isArray(parentProperty?.enum) &&
+    Array.isArray(childProperty?.enum)
+  ) {
+    const merged = new Set([...parentProperty.enum, ...childProperty.enum]);
+    childProperty.enum = [...merged];
+  }
+}
+
+// For every property present in both the parent and the incoming child's
+// properties, unions their enum values. Call before spreading the child's
+// properties over the parent's, which would otherwise keep the last
+// variant's enum and lose the earlier variants' allowed values.
+function mergeVariantEnums(parentObject, childProperties) {
+  for (const [key, childProperty] of Object.entries(childProperties)) {
+    const parentProperty = parentObject.properties?.[key];
+    if (parentProperty) {
+      mergeEnumValues(parentProperty, childProperty);
+    }
+  }
+}
+
 function expandReference(obj, apiObject) {
   if (!obj || !obj["$ref"]) {
     return obj;
@@ -143,6 +171,8 @@ function resolveOpenAPIReference(openapi, ref) {
 module.exports = {
   removeParentFromAllOf,
   detectDuplicates,
+  mergeEnumValues,
+  mergeVariantEnums,
   mergeObjects,
   filterObjectProperties,
   flattenAllOfObject,

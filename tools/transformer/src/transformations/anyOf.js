@@ -4,7 +4,10 @@ const {
   getObjectFromYamlPath,
   getAllObjects,
 } = require("../engine/readers");
-const { detectDuplicates } = require("../engine/transformers");
+const {
+  detectDuplicates,
+  mergeVariantEnums,
+} = require("../engine/transformers");
 
 /**
  * Transforms provided API JSON file using anyOf transformation
@@ -121,6 +124,9 @@ function transformAnyOfProperties(parentObject, api) {
         `## ${duplicatesSource} - Detected properties that would be overriden: ${duplicates}\n`,
       );
     }
+    // A property that appears in several variants may allow different values
+    // in each of them, so keep the union instead of the last variant's enum.
+    mergeVariantEnums(parentObject, childProperties);
     parentObject.properties = {
       ...parentObject.properties,
       ...childProperties,

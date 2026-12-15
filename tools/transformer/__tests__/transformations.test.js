@@ -9,6 +9,7 @@ const {
   applyOneOfTransformations,
   applyOperationIdOverrides,
   applyServersValidation,
+  applyRemoveEnumsTransformations,
 } = require("../src/transformations");
 const cases = require("./transformations-snapshots");
 const {
@@ -50,6 +51,65 @@ test("Transform nested anyOf preserves inline allOf properties", () => {
   expect(
     api.components.schemas.AnyOfConnection.properties,
   ).toMatchInlineSnapshot(cases.NestedAnyOfInlineAllOfProperties);
+});
+
+test("Transform oneOf model unions the enum values of duplicate properties", () => {
+  const api = {
+    components: {
+      schemas: {
+        ThirdPartyIntegration: {
+          oneOf: [
+            {
+              title: "AwsLogIntegration",
+              properties: {
+                type: { type: "string", enum: ["AWS_S3", "GCS"] },
+              },
+            },
+            {
+              title: "AzureLogIntegration",
+              properties: {
+                type: { type: "string", enum: ["AZURE_LOG_EXPORT"] },
+              },
+            },
+          ],
+        },
+      },
+    },
+  };
+  applyOneOfTransformations(api);
+  expect(
+    api.components.schemas.ThirdPartyIntegration.properties.type.enum,
+  ).toEqual(["AWS_S3", "GCS", "AZURE_LOG_EXPORT"]);
+});
+
+test("Transform anyOf model unions the enum values of duplicate properties", () => {
+  const api = {
+    components: {
+      schemas: {
+        Tokenizer: {
+          anyOf: [
+            {
+              title: "WhitespaceTokenizer",
+              properties: {
+                type: { type: "string", enum: ["WHITESPACE"] },
+              },
+            },
+            {
+              title: "NgramTokenizer",
+              properties: {
+                type: { type: "string", enum: ["NGRAM"] },
+              },
+            },
+          ],
+        },
+      },
+    },
+  };
+  applyAnyOfTransformations(api);
+  expect(api.components.schemas.Tokenizer.properties.type.enum).toEqual([
+    "WHITESPACE",
+    "NGRAM",
+  ]);
 });
 
 test("Transform oneOf model with discriminator emits x-xgen-discriminator extension", () => {
@@ -175,6 +235,247 @@ describe("applyServersValidation", () => {
     expect(() => applyServersValidation(operationServers)).toThrow(
       /servers block at operation level/,
     );
+  });
+});
+
+describe("applyRemoveEnumsTransformations", () => {
+  test("appends enum values to the description of every property", () => {
+    applyRemoveEnumsTransformations(api);
+    expect(
+      api.components.schemas.ApiAtlasClusterDescriptionV15View.properties,
+    ).toMatchInlineSnapshot(cases.EnumDescriptionsProperties);
+  });
+
+  test("creates the description when the property has none", () => {
+    const schema = {
+      type: "string",
+      enum: ["REPLICASET", "SHARDED", "GEOSHARDED"],
+    };
+    applyRemoveEnumsTransformations({
+      components: { schemas: { Schema: schema } },
+    });
+    expect(schema.description).toEqual(
+      "Possible values are `REPLICASET`, `SHARDED`, and `GEOSHARDED`.",
+    );
+    expect(schema.enum).toBeUndefined();
+  });
+
+  test("appends to an existing description", () => {
+    const schema = {
+      description: "Classification of the cluster's role.",
+      type: "string",
+      enum: ["REPLICASET", "SHARDED"],
+    };
+    applyRemoveEnumsTransformations({
+      components: { schemas: { Schema: schema } },
+    });
+    expect(schema.description).toEqual(
+      "Classification of the cluster's role. Possible values are `REPLICASET` and `SHARDED`.",
+    );
+  });
+
+  test("leaves descriptions that already mention possible values untouched", () => {
+    const schema = {
+      description:
+        "Policy that controls delegated access. Possible values are `DISALLOWED` and `READ_WRITE`.",
+      type: "string",
+      enum: ["DISALLOWED", "READ_WRITE"],
+    };
+    applyRemoveEnumsTransformations({
+      components: { schemas: { Schema: schema } },
+    });
+    expect(schema.description).toEqual(
+      "Policy that controls delegated access. Possible values are `DISALLOWED` and `READ_WRITE`.",
+    );
+  });
+
+  test("annotates enums nested in items and oneOf entries", () => {
+    const schema = {
+      type: "object",
+      properties: {
+        regionName: {
+          type: "object",
+          oneOf: [
+            { title: "AWS Regions", type: "string", enum: ["US_EAST_1"] },
+            { title: "Azure Regions", type: "string", enum: ["US_CENTRAL"] },
+          ],
+        },
+        versions: {
+          type: "array",
+          items: { type: "string", enum: ["4.0", "4.2"] },
+        },
+      },
+    };
+    applyRemoveEnumsTransformations({
+      components: { schemas: { Schema: schema } },
+    });
+    expect(schema).toMatchInlineSnapshot(cases.NestedEnumDescriptions);
+  });
+
+  test("annotates the array property with the enum values of its items", () => {
+    const schema = {
+      type: "object",
+      properties: {
+        logTypes: {
+          description: "Array of log types exported by this integration.",
+          type: "array",
+          items: { type: "string", enum: ["MONGOD", "MONGOS"] },
+        },
+      },
+    };
+    applyRemoveEnumsTransformations({
+      components: { schemas: { Schema: schema } },
+    });
+    expect(schema.properties.logTypes.description).toEqual(
+      "Array of log types exported by this integration. Possible values are `MONGOD` and `MONGOS`.",
+    );
+    expect(schema.properties.logTypes.items.description).toEqual(
+      "Possible values are `MONGOD` and `MONGOS`.",
+    );
+  });
+
+  test("annotates the parameter's own description, not only its schema", () => {
+    const schema = {
+      components: { schemas: {} },
+      paths: {
+        "/groups/{groupId}": {
+          get: {
+            operationId: "getGroup",
+            parameters: [
+              {
+                name: "view",
+                in: "query",
+                description: "The view of the group.",
+                schema: { type: "string", enum: ["ADMIN", "TENANT"] },
+              },
+              {
+                name: "m",
+                in: "query",
+                description: "Types of measurement to request.",
+                schema: {
+                  type: "array",
+                  items: {
+                    type: "string",
+                    enum: ["ASSERT_MSG", "OP_COUNTERS"],
+                  },
+                },
+              },
+              {
+                name: "groupId",
+                in: "path",
+                required: true,
+                description:
+                  "Unique 24-hexadecimal digit string that identifies the group.",
+                schema: { type: "string", enum: ["ABC123"] },
+              },
+            ],
+          },
+        },
+      },
+    };
+    applyRemoveEnumsTransformations(schema);
+    const parameters = schema.paths["/groups/{groupId}"].get.parameters;
+    expect(parameters[0].description).toEqual(
+      "The view of the group. Possible values are `ADMIN` and `TENANT`.",
+    );
+    expect(parameters[1].description).toEqual(
+      "Types of measurement to request. Possible values are `ASSERT_MSG` and `OP_COUNTERS`.",
+    );
+    expect(parameters[2].description).toEqual(
+      "Unique 24-hexadecimal digit string that identifies the group. Possible values are `ABC123`.",
+    );
+    // The schema's own description is annotated too (pinned: intentional,
+    // it is harmless and some docs pages render it).
+    expect(parameters[0].schema.description).toEqual(
+      "Possible values are `ADMIN` and `TENANT`.",
+    );
+    expect(parameters[1].schema.items.description).toEqual(
+      "Possible values are `ASSERT_MSG` and `OP_COUNTERS`.",
+    );
+    for (const parameter of parameters) {
+      expect(parameter.schema.enum).toBeUndefined();
+    }
+  });
+
+  test("appends only the values missing from a partial list", () => {
+    const schema = {
+      description: "Possible values are `M0`, `M2`, and `M5`.",
+      type: "string",
+      enum: ["M0", "M2", "M5", "M10", "M40"],
+    };
+    applyRemoveEnumsTransformations({
+      components: { schemas: { Schema: schema } },
+    });
+    expect(schema.description).toEqual(
+      "Possible values are `M0`, `M2`, and `M5`. Additional possible values are `M10` and `M40`.",
+    );
+  });
+
+  test("adds a period between the description and the sentence when missing", () => {
+    const schema = {
+      description: "Name of the cluster",
+      type: "string",
+      enum: ["CLUSTER_1"],
+    };
+    applyRemoveEnumsTransformations({
+      components: { schemas: { Schema: schema } },
+    });
+    expect(schema.description).toEqual(
+      "Name of the cluster. Possible values are `CLUSTER_1`.",
+    );
+  });
+
+  test("annotates descriptions that only mention possible values in passing", () => {
+    const schema = {
+      description: "Not all possible values apply here.",
+      type: "string",
+      enum: ["DISALLOWED", "READ_WRITE"],
+    };
+    applyRemoveEnumsTransformations({
+      components: { schemas: { Schema: schema } },
+    });
+    expect(schema.description).toEqual(
+      "Not all possible values apply here. Possible values are `DISALLOWED` and `READ_WRITE`.",
+    );
+  });
+
+  test("leaves the 'Possible values:' colon form untouched", () => {
+    const schema = {
+      description:
+        "Role of the cluster. Possible values: `NONE` (regular user cluster), `SYSTEM` (internal).",
+      type: "string",
+      enum: ["NONE", "SYSTEM"],
+    };
+    applyRemoveEnumsTransformations({
+      components: { schemas: { Schema: schema } },
+    });
+    expect(schema.description).toEqual(
+      "Role of the cluster. Possible values: `NONE` (regular user cluster), `SYSTEM` (internal).",
+    );
+  });
+
+  test("skips null enum values and stringifies objects", () => {
+    const schema = {
+      type: "string",
+      enum: ["A", null, { b: 2 }],
+    };
+    applyRemoveEnumsTransformations({
+      components: { schemas: { Schema: schema } },
+    });
+    expect(schema.description).toEqual(
+      'Possible values are `A` and `{"b":2}`.',
+    );
+  });
+
+  test("handles non-string enum values", () => {
+    const schema = {
+      type: "integer",
+      enum: [0, 7],
+    };
+    applyRemoveEnumsTransformations({
+      components: { schemas: { Schema: schema } },
+    });
+    expect(schema.description).toEqual("Possible values are `0` and `7`.");
   });
 });
 
