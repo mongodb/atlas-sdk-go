@@ -185,5 +185,3 @@ The Atlas Go SDK doesn't provide its own linter.
 ### Linting Issues
 
 We don't recommend using the `bodyclose` rule as it reports an many false positives with Atlas GO SDK and other libraries.
-
-To learn more, see [bodyclose](https://github.com/timakin/bodyclose/issues/39).
