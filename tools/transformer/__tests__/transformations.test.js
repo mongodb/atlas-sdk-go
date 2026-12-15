@@ -384,9 +384,45 @@ describe("applyRemoveEnumsTransformations", () => {
     expect(parameters[2].description).toEqual(
       "Unique 24-hexadecimal digit string that identifies the group. Possible values are `ABC123`.",
     );
+    // The schema's own description is annotated too (pinned: intentional,
+    // it is harmless and some docs pages render it).
+    expect(parameters[0].schema.description).toEqual(
+      "Possible values are `ADMIN` and `TENANT`.",
+    );
+    expect(parameters[1].schema.items.description).toEqual(
+      "Possible values are `ASSERT_MSG` and `OP_COUNTERS`.",
+    );
     for (const parameter of parameters) {
       expect(parameter.schema.enum).toBeUndefined();
     }
+  });
+
+  test("appends only the values missing from a partial list", () => {
+    const schema = {
+      description: "Possible values are `M0`, `M2`, and `M5`.",
+      type: "string",
+      enum: ["M0", "M2", "M5", "M10", "M40"],
+    };
+    applyRemoveEnumsTransformations({
+      components: { schemas: { Schema: schema } },
+    });
+    expect(schema.description).toEqual(
+      "Possible values are `M0`, `M2`, and `M5`. Additional possible values are `M10` and `M40`.",
+    );
+  });
+
+  test("adds a period between the description and the sentence when missing", () => {
+    const schema = {
+      description: "Name of the cluster",
+      type: "string",
+      enum: ["CLUSTER_1"],
+    };
+    applyRemoveEnumsTransformations({
+      components: { schemas: { Schema: schema } },
+    });
+    expect(schema.description).toEqual(
+      "Name of the cluster. Possible values are `CLUSTER_1`.",
+    );
   });
 
   test("annotates descriptions that only mention possible values in passing", () => {

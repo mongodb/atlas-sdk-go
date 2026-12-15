@@ -7,7 +7,10 @@ const {
 } = require("../engine/readers");
 const { ignoreModels } = require("../oneOf.ignore.json");
 const { ignoredProperties } = require("../duplicate.ignore.json");
-const { detectDuplicates, mergeEnumValues } = require("../engine/transformers");
+const {
+  detectDuplicates,
+  mergeVariantEnums,
+} = require("../engine/transformers");
 
 /**
  * Transforms provided API JSON file using oneOf transformation
@@ -204,12 +207,7 @@ function transformOneOfProperties(parentObject, api) {
 
     // A property that appears in several variants may allow different values
     // in each of them, so keep the union instead of the last variant's enum.
-    for (const [key, childProperty] of Object.entries(childProperties)) {
-      const parentProperty = parentObject.properties?.[key];
-      if (parentProperty) {
-        mergeEnumValues(parentProperty, childProperty);
-      }
-    }
+    mergeVariantEnums(parentObject, childProperties);
 
     parentObject.properties = {
       ...parentObject.properties,

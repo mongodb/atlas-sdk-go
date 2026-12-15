@@ -1,56 +1,87 @@
 const removeField = require("../engine/removeField");
 
 /**
+ * Renders a single enum value the way it appears in a description sentence:
+ * backticked, with null/undefined and objects handled explicitly.
+ * @param {*} value enum value
+ * @returns the formatted value, including the surrounding backticks
+ */
+function formatEnumValue(value) {
+  return (
+    "`" +
+    (value !== null && typeof value === "object"
+      ? JSON.stringify(value)
+      : String(value)) +
+    "`"
+  );
+}
+
+/**
  * Formats the enum values as a sentence that can be appended to a description,
  * e.g. `Possible values are `AWS`, `AZURE`, and `GCP`.` The wording and
  * backticks follow the style already used in the upstream spec descriptions.
  * @param {*} values enum values
+ * @param {string} leadIn lead-in phrase of the sentence
  * @returns the sentence describing the possible values
  */
-function enumValuesToSentence(values) {
-  // Null and undefined carry no usable value, so they are skipped; objects
-  // and arrays become their JSON form instead of "[object Object]".
+function enumValuesToSentence(values, leadIn = "Possible values are") {
+  // Null and undefined carry no usable value, so they are skipped.
   const formatted = values
     .filter((value) => value !== null && value !== undefined)
-    .map(
-      (value) =>
-        "`" +
-        (typeof value === "object" ? JSON.stringify(value) : String(value)) +
-        "`",
-    );
+    .map(formatEnumValue);
+  if (formatted.length === 0) {
+    return "";
+  }
   if (formatted.length === 1) {
-    return "Possible values are " + formatted[0] + ".";
+    return leadIn + " " + formatted[0] + ".";
   }
   const last = formatted[formatted.length - 1];
   const head = formatted.slice(0, -1).join(", ");
   if (formatted.length === 2) {
-    return "Possible values are " + head + " and " + last + ".";
+    return leadIn + " " + head + " and " + last + ".";
   }
-  return "Possible values are " + head + ", and " + last + ".";
+  return leadIn + " " + head + ", and " + last + ".";
 }
 
 /**
  * Appends the possible values to the description of the given schema object,
- * creating the description when it is missing. Descriptions that already
- * document the possible values are left untouched.
+ * creating the description when it is missing. Values that the description
+ * already lists are not repeated: a description that lists every value is
+ * left untouched, and one that lists only some of them (e.g. the description
+ * of a single variant, kept while the union of all variants' values is
+ * deleted) gets the missing ones appended.
  * @param {*} obj schema object holding an enum
  */
 function appendEnumValuesToDescription(obj, enumValues = obj.enum) {
   if (!Array.isArray(enumValues) || enumValues.length === 0) {
     return;
   }
-  if (
-    typeof obj.description === "string" &&
-    /possible values?(\s+(are|is|include)\b|:)/i.test(obj.description)
-  ) {
+  const meaningful = enumValues.filter(
+    (value) => value !== null && value !== undefined,
+  );
+  if (meaningful.length === 0) {
     return;
   }
-  const sentence = enumValuesToSentence(enumValues);
-  if (typeof obj.description === "string" && obj.description.length > 0) {
-    obj.description = obj.description.replace(/\s+$/, "") + " " + sentence;
-  } else {
-    obj.description = sentence;
+  if (typeof obj.description !== "string" || obj.description.length === 0) {
+    obj.description = enumValuesToSentence(meaningful);
+    return;
   }
+  const description = obj.description.replace(/\s+$/, "");
+  const missing = meaningful.filter(
+    (value) => !description.includes(formatEnumValue(value)),
+  );
+  if (missing.length === 0) {
+    return;
+  }
+  const leadIn =
+    missing.length < meaningful.length
+      ? "Additional possible values are"
+      : "Possible values are";
+  // Keep sentence punctuation intact; a description without any gets a
+  // period so the sentence boundary stays visible.
+  const separator = /[.!?]$/.test(description) ? " " : ". ";
+  obj.description =
+    description + separator + enumValuesToSentence(missing, leadIn);
 }
 
 /**

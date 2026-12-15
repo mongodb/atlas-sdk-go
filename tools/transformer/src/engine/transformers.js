@@ -64,6 +64,19 @@ function mergeEnumValues(parentProperty, childProperty) {
   }
 }
 
+// For every property present in both the parent and the incoming child's
+// properties, unions their enum values. Call before spreading the child's
+// properties over the parent's, which would otherwise keep the last
+// variant's enum and lose the earlier variants' allowed values.
+function mergeVariantEnums(parentObject, childProperties) {
+  for (const [key, childProperty] of Object.entries(childProperties)) {
+    const parentProperty = parentObject.properties?.[key];
+    if (parentProperty) {
+      mergeEnumValues(parentProperty, childProperty);
+    }
+  }
+}
+
 function expandReference(obj, apiObject) {
   if (!obj || !obj["$ref"]) {
     return obj;
@@ -159,6 +172,7 @@ module.exports = {
   removeParentFromAllOf,
   detectDuplicates,
   mergeEnumValues,
+  mergeVariantEnums,
   mergeObjects,
   filterObjectProperties,
   flattenAllOfObject,
