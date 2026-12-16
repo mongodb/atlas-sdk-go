@@ -614,3 +614,253 @@ describe("cloudProviderAccessFeatureUsageTransformation", () => {
     ).toEqual(["bucketName", "groupId", "name"]);
   });
 });
+
+describe("applyOneOfTransformations", () => {
+  // Mirrors ObjectStoragePrivateEndpoint*: variants declare regionName and
+  // vpcRegionName as an object wrapping a oneOf of a string enum.
+  // Variants come before the parent, as in the Atlas spec.
+  const buildObjectStorageApi = () => ({
+    components: {
+      schemas: {
+        ObjectStoragePrivateEndpointAWSRequest: {
+          allOf: [
+            {
+              properties: {
+                cloudProvider: { enum: ["AWS"], type: "string" },
+              },
+              type: "object",
+            },
+            {
+              properties: {
+                regionName: {
+                  description: "AWS region of the S3 bucket.",
+                  oneOf: [
+                    {
+                      description: "AWS Regions.",
+                      enum: ["US_EAST_1", "US_WEST_1"],
+                      type: "string",
+                    },
+                  ],
+                  type: "object",
+                },
+                vpcRegionName: {
+                  description: "AWS region of the VPC interface endpoint.",
+                  oneOf: [
+                    {
+                      description: "AWS Regions.",
+                      enum: ["US_EAST_1", "US_WEST_1"],
+                      type: "string",
+                    },
+                  ],
+                  type: "object",
+                },
+              },
+              type: "object",
+            },
+          ],
+          type: "object",
+        },
+        ObjectStoragePrivateEndpointAzureRequest: {
+          allOf: [
+            {
+              properties: {
+                cloudProvider: { enum: ["AZURE"], type: "string" },
+              },
+              type: "object",
+            },
+            {
+              properties: {
+                vpcRegionName: {
+                  description: "Azure region of the VPC interface endpoint.",
+                  oneOf: [
+                    {
+                      description: "Azure Regions.",
+                      enum: ["US_CENTRAL", "EUROPE_WEST"],
+                      type: "string",
+                    },
+                  ],
+                  type: "object",
+                },
+              },
+              type: "object",
+            },
+          ],
+          type: "object",
+        },
+        ObjectStoragePrivateEndpointRequest: {
+          description: "Object Storage private endpoint request.",
+          discriminator: {
+            mapping: {
+              AWS: "#/components/schemas/ObjectStoragePrivateEndpointAWSRequest",
+              AZURE:
+                "#/components/schemas/ObjectStoragePrivateEndpointAzureRequest",
+            },
+            propertyName: "cloudProvider",
+          },
+          oneOf: [
+            {
+              $ref: "#/components/schemas/ObjectStoragePrivateEndpointAWSRequest",
+            },
+            {
+              $ref: "#/components/schemas/ObjectStoragePrivateEndpointAzureRequest",
+            },
+          ],
+          properties: {
+            cloudProvider: { enum: ["AWS", "AZURE"], type: "string" },
+          },
+          type: "object",
+        },
+      },
+    },
+  });
+
+  test("collapses variant properties that wrap a oneOf of a string enum", () => {
+    const api = buildObjectStorageApi();
+    applyOneOfTransformations(api);
+
+    const properties =
+      api.components.schemas.ObjectStoragePrivateEndpointRequest.properties;
+
+    // Only the AWS variant declares regionName.
+    expect(properties.regionName).toEqual({
+      description: "AWS region of the S3 bucket.",
+      enum: ["US_EAST_1", "US_WEST_1"],
+      type: "string",
+    });
+
+    // Both variants declare vpcRegionName; the last one in the oneOf wins.
+    expect(properties.vpcRegionName).toEqual({
+      description: "Azure region of the VPC interface endpoint.",
+      enum: ["US_CENTRAL", "EUROPE_WEST"],
+      type: "string",
+    });
+  });
+
+  test("collapses a parent's own oneOf enum before merging variants that declare it too", () => {
+    // Mirrors EARPrivateEndpoint: the parent declares regionName like its
+    // variants do. Collapsing only the parent's own first throws a type mismatch.
+    const region = (enumValue, description) => ({
+      description,
+      oneOf: [{ enum: [enumValue], type: "string" }],
+      type: "object",
+    });
+    const api = {
+      components: {
+        schemas: {
+          AWSKMSEARPrivateEndpoint: {
+            allOf: [
+              {
+                properties: {
+                  regionName: region("US_EAST_1", "AWS region."),
+                },
+              },
+            ],
+            title: "AWS KMS EAR Private Endpoint",
+            type: "object",
+          },
+          AzureKeyVaultEARPrivateEndpoint: {
+            allOf: [
+              {
+                properties: {
+                  regionName: region("US_CENTRAL", "Azure region."),
+                },
+              },
+            ],
+            title: "Azure Key Vault EAR Private Endpoint",
+            type: "object",
+          },
+          EARPrivateEndpoint: {
+            oneOf: [
+              {
+                $ref: "#/components/schemas/AzureKeyVaultEARPrivateEndpoint",
+              },
+              { $ref: "#/components/schemas/AWSKMSEARPrivateEndpoint" },
+            ],
+            properties: {
+              cloudProvider: { enum: ["AZURE", "AWS"], type: "string" },
+              regionName: region(
+                "US_CENTRAL",
+                "Merged Azure and AWS region enums.",
+              ),
+            },
+            type: "object",
+          },
+        },
+      },
+    };
+
+    expect(() => applyOneOfTransformations(api)).not.toThrow();
+
+    // The last variant in the parent's oneOf overwrites the property.
+    expect(
+      api.components.schemas.EARPrivateEndpoint.properties.regionName,
+    ).toEqual({
+      description: "AWS region.",
+      enum: ["US_EAST_1"],
+      type: "string",
+    });
+  });
+
+  test("collapses a referenced string-enum union before the oneOf that references it", () => {
+    // The union must collapse before the oneOf that references it, otherwise
+    // the merge throws (no properties or allOf).
+    const api = {
+      components: {
+        schemas: {
+          RegionUnion: {
+            oneOf: [{ enum: ["US_EAST_1", "US_WEST_1"], type: "string" }],
+          },
+          Consumer: {
+            properties: {
+              regionName: {
+                oneOf: [{ $ref: "#/components/schemas/RegionUnion" }],
+              },
+            },
+            type: "object",
+          },
+        },
+      },
+    };
+
+    expect(() => applyOneOfTransformations(api)).not.toThrow();
+    expect(api.components.schemas.Consumer.properties.regionName).toEqual({
+      enum: ["US_EAST_1", "US_WEST_1"],
+      type: "string",
+    });
+  });
+
+  test.each([
+    ["Branch declared before Node", ["Branch", "Node"]],
+    ["Node declared before Branch", ["Node", "Branch"]],
+  ])("completes on a recursive union, %s", (_name, declarationOrder) => {
+    const definitions = {
+      Branch: {
+        properties: {
+          child: { oneOf: [{ $ref: "#/components/schemas/Node" }] },
+        },
+        type: "object",
+      },
+      Node: {
+        oneOf: [{ $ref: "#/components/schemas/Branch" }],
+        type: "object",
+      },
+    };
+    const schemas = Object.fromEntries(
+      declarationOrder.map((name) => [name, definitions[name]]),
+    );
+
+    expect(() =>
+      applyOneOfTransformations({ components: { schemas } }),
+    ).not.toThrow();
+  });
+
+  test("keeps the properties of a referenced component that has its own oneOf", () => {
+    // Only the outer oneOf is transformed; the inner one must collapse on
+    // demand, otherwise its variants' properties are dropped.
+    transformOneOf(".components.schemas.StreamsConnection", api);
+
+    expect(
+      api.components.schemas.StreamsConnection.properties,
+    ).toMatchInlineSnapshot(cases.NestedOneOfInlineAllOfProperties);
+  });
+});
