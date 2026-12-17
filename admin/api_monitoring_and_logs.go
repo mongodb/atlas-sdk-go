@@ -21,7 +21,7 @@ type MonitoringAndLogsAPI interface {
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
 		@param hostName Human-readable label that identifies the host that stores the log files that you want to download.
-		@param logName Human-readable label that identifies the log file that you want to return. To return audit logs, enable *Database Auditing* for the specified project.
+		@param logName Human-readable label that identifies the log file that you want to return. To return audit logs, enable *Database Auditing* for the specified project. Possible values are `mongodb`, `mongos`, `mongodb-audit-log`, and `mongos-audit-log`.
 		@return DownloadClusterLogApiRequest
 	*/
 	DownloadClusterLog(ctx context.Context, groupId string, hostName string, logName string) DownloadClusterLogApiRequest
@@ -113,9 +113,9 @@ type MonitoringAndLogsAPI interface {
 	GetGroupProcessExecute(r GetGroupProcessApiRequest) (*ApiHostViewAtlas, *http.Response, error)
 
 	/*
-		GetIndexMeasurements Return Atlas Search Metrics for One Index in One Namespace
+		GetIndexMeasurements Return MongoDB Search Metrics for One Index in One Namespace
 
-		Returns the Atlas Search metrics data series within the provided time range for one namespace and index name on the specified process. You must have the Project Read Only or higher role to view the Atlas Search metric types.
+		Returns the MongoDB Search metrics data series within the provided time range for one namespace and index name on the specified process. You must have the Project Read Only or higher role to view the MongoDB Search metric types.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param processId Combination of hostname and IANA port that serves the MongoDB process. The host must be the hostname, fully qualified domain name (FQDN), or Internet Protocol address (IPv4 or IPv6) of the host that runs the MongoDB process (mongod or mongos). The port must be the IANA port on which the MongoDB process listens for requests.
@@ -127,7 +127,7 @@ type MonitoringAndLogsAPI interface {
 	*/
 	GetIndexMeasurements(ctx context.Context, processId string, indexName string, databaseName string, collectionName string, groupId string) GetIndexMeasurementsApiRequest
 	/*
-		GetIndexMeasurements Return Atlas Search Metrics for One Index in One Namespace
+		GetIndexMeasurements Return MongoDB Search Metrics for One Index in One Namespace
 
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -270,9 +270,9 @@ type MonitoringAndLogsAPI interface {
 	ListGroupProcessesExecute(r ListGroupProcessesApiRequest) (*PaginatedHostViewAtlas, *http.Response, error)
 
 	/*
-		ListHostFtsMetrics Return All Atlas Search Metric Types for One Process
+		ListHostFtsMetrics Return All MongoDB Search Metric Types for One Process
 
-		Returns all Atlas Search metric types available for one process in the specified project. You must have the Project Read Only or higher role to view the Atlas Search metric types.
+		Returns all MongoDB Search metric types available for one process in the specified project. You must have the Project Read Only or higher role to view the MongoDB Search metric types.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param processId Combination of hostname and IANA port that serves the MongoDB process. The host must be the hostname, fully qualified domain name (FQDN), or Internet Protocol address (IPv4 or IPv6) of the host that runs the MongoDB process (mongod or mongos). The port must be the IANA port on which the MongoDB process listens for requests.
@@ -281,7 +281,7 @@ type MonitoringAndLogsAPI interface {
 	*/
 	ListHostFtsMetrics(ctx context.Context, processId string, groupId string) ListHostFtsMetricsApiRequest
 	/*
-		ListHostFtsMetrics Return All Atlas Search Metric Types for One Process
+		ListHostFtsMetrics Return All MongoDB Search Metric Types for One Process
 
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -294,9 +294,9 @@ type MonitoringAndLogsAPI interface {
 	ListHostFtsMetricsExecute(r ListHostFtsMetricsApiRequest) (*CloudSearchMetrics, *http.Response, error)
 
 	/*
-		ListIndexMeasurements Return All Atlas Search Index Metrics for One Namespace
+		ListIndexMeasurements Return All MongoDB Search Index Metrics for One Namespace
 
-		Returns the Atlas Search index metrics within the specified time range for one namespace in the specified process.
+		Returns the MongoDB Search index metrics within the specified time range for one namespace in the specified process.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param processId Combination of hostname and IANA port that serves the MongoDB process. The host must be the hostname, fully qualified domain name (FQDN), or Internet Protocol address (IPv4 or IPv6) of the host that runs the MongoDB process (mongod or mongos). The port must be the IANA port on which the MongoDB process listens for requests.
@@ -307,7 +307,7 @@ type MonitoringAndLogsAPI interface {
 	*/
 	ListIndexMeasurements(ctx context.Context, processId string, databaseName string, collectionName string, groupId string) ListIndexMeasurementsApiRequest
 	/*
-		ListIndexMeasurements Return All Atlas Search Index Metrics for One Namespace
+		ListIndexMeasurements Return All MongoDB Search Index Metrics for One Namespace
 
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -320,9 +320,9 @@ type MonitoringAndLogsAPI interface {
 	ListIndexMeasurementsExecute(r ListIndexMeasurementsApiRequest) (*MeasurementsIndexes, *http.Response, error)
 
 	/*
-		ListMeasurements Return Atlas Search Hardware and Status Metrics
+		ListMeasurements Return MongoDB Search Hardware and Status Metrics
 
-		Returns the Atlas Search hardware and status data series within the provided time range for one process in the specified project. You must have the Project Read Only or higher role to view the Atlas Search metric types.
+		Returns the MongoDB Search hardware and status data series within the provided time range for one process in the specified project. You must have the Project Read Only or higher role to view the MongoDB Search metric types.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param processId Combination of hostname and IANA port that serves the MongoDB process. The host must be the hostname, fully qualified domain name (FQDN), or Internet Protocol address (IPv4 or IPv6) of the host that runs the MongoDB process (mongod or mongos). The port must be the IANA port on which the MongoDB process listens for requests.
@@ -331,7 +331,7 @@ type MonitoringAndLogsAPI interface {
 	*/
 	ListMeasurements(ctx context.Context, processId string, groupId string) ListMeasurementsApiRequest
 	/*
-		ListMeasurements Return Atlas Search Hardware and Status Metrics
+		ListMeasurements Return MongoDB Search Hardware and Status Metrics
 
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -425,7 +425,7 @@ Returns a compressed (.gz) log file that contains a range of log messages for th
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
 	@param hostName Human-readable label that identifies the host that stores the log files that you want to download.
-	@param logName Human-readable label that identifies the log file that you want to return. To return audit logs, enable *Database Auditing* for the specified project.
+	@param logName Human-readable label that identifies the log file that you want to return. To return audit logs, enable *Database Auditing* for the specified project. Possible values are `mongodb`, `mongos`, `mongodb-audit-log`, and `mongos-audit-log`.
 	@return DownloadClusterLogApiRequest
 */
 func (a *MonitoringAndLogsAPIService) DownloadClusterLog(ctx context.Context, groupId string, hostName string, logName string) DownloadClusterLogApiRequest {
@@ -722,7 +722,7 @@ func (r GetDatabaseMeasurementsApiRequest) Granularity(granularity string) GetDa
 	return r
 }
 
-// One or more types of measurement to request for this MongoDB process. If omitted, the resource returns all measurements. To specify multiple values for &#x60;m&#x60;, repeat the &#x60;m&#x60; parameter for each value. Specify measurements that apply to the specified host. MongoDB Cloud returns an error if you specified any invalid measurements.
+// One or more types of measurement to request for this MongoDB process. If omitted, the resource returns all measurements. To specify multiple values for `m`, repeat the `m` parameter for each value. Specify measurements that apply to the specified host. MongoDB Cloud returns an error if you specified any invalid measurements. Possible values are `DATABASE_AVERAGE_OBJECT_SIZE`, `DATABASE_COLLECTION_COUNT`, `DATABASE_DATA_SIZE`, `DATABASE_STORAGE_SIZE`, `DATABASE_INDEX_SIZE`, `DATABASE_INDEX_COUNT`, `DATABASE_EXTENT_COUNT`, `DATABASE_OBJECT_COUNT`, and `DATABASE_VIEW_COUNT`.
 func (r GetDatabaseMeasurementsApiRequest) M(m []string) GetDatabaseMeasurementsApiRequest {
 	r.m = &m
 	return r
@@ -1063,7 +1063,7 @@ func (r GetIndexMeasurementsApiRequest) Granularity(granularity string) GetIndex
 	return r
 }
 
-// List that contains the measurements that MongoDB Atlas reports for the associated data series.
+// List that contains the measurements that MongoDB Atlas reports for the associated data series. Possible values are `INDEX_SIZE_ON_DISK`, `NUMBER_OF_DELETES`, `NUMBER_OF_ERROR_QUERIES`, `NUMBER_OF_GETMORE_COMMANDS`, `NUMBER_OF_INDEX_FIELDS`, `NUMBER_OF_INSERTS`, `NUMBER_OF_SUCCESS_QUERIES`, `NUMBER_OF_UPDATES`, `REPLICATION_LAG`, and `TOTAL_NUMBER_OF_QUERIES`.
 func (r GetIndexMeasurementsApiRequest) Metrics(metrics []string) GetIndexMeasurementsApiRequest {
 	r.metrics = &metrics
 	return r
@@ -1092,9 +1092,9 @@ func (r GetIndexMeasurementsApiRequest) Execute() (*MeasurementsIndexes, *http.R
 }
 
 /*
-GetIndexMeasurements Return Atlas Search Metrics for One Index in One Namespace
+GetIndexMeasurements Return MongoDB Search Metrics for One Index in One Namespace
 
-Returns the Atlas Search metrics data series within the provided time range for one namespace and index name on the specified process. You must have the Project Read Only or higher role to view the Atlas Search metric types.
+Returns the MongoDB Search metrics data series within the provided time range for one namespace and index name on the specified process. You must have the Project Read Only or higher role to view the MongoDB Search metric types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param processId Combination of hostname and IANA port that serves the MongoDB process. The host must be the hostname, fully qualified domain name (FQDN), or Internet Protocol address (IPv4 or IPv6) of the host that runs the MongoDB process (mongod or mongos). The port must be the IANA port on which the MongoDB process listens for requests.
@@ -1430,7 +1430,7 @@ func (r GetProcessDiskMeasurementsApiRequest) Granularity(granularity string) Ge
 	return r
 }
 
-// One or more types of measurement to request for this MongoDB process. If omitted, the resource returns all measurements. To specify multiple values for &#x60;m&#x60;, repeat the &#x60;m&#x60; parameter for each value. Specify measurements that apply to the specified host. MongoDB Cloud returns an error if you specified any invalid measurements.
+// One or more types of measurement to request for this MongoDB process. If omitted, the resource returns all measurements. To specify multiple values for `m`, repeat the `m` parameter for each value. Specify measurements that apply to the specified host. MongoDB Cloud returns an error if you specified any invalid measurements. Possible values are `DISK_PARTITION_IOPS_READ`, `MAX_DISK_PARTITION_IOPS_READ`, `DISK_PARTITION_IOPS_WRITE`, `MAX_DISK_PARTITION_IOPS_WRITE`, `DISK_PARTITION_IOPS_TOTAL`, `MAX_DISK_PARTITION_IOPS_TOTAL`, `DISK_PARTITION_LATENCY_READ`, `MAX_DISK_PARTITION_LATENCY_READ`, `DISK_PARTITION_LATENCY_WRITE`, `MAX_DISK_PARTITION_LATENCY_WRITE`, `DISK_PARTITION_SPACE_FREE`, `MAX_DISK_PARTITION_SPACE_FREE`, `DISK_PARTITION_SPACE_USED`, `MAX_DISK_PARTITION_SPACE_USED`, `DISK_PARTITION_SPACE_PERCENT_FREE`, `MAX_DISK_PARTITION_SPACE_PERCENT_FREE`, `DISK_PARTITION_SPACE_PERCENT_USED`, `MAX_DISK_PARTITION_SPACE_PERCENT_USED`, `DISK_PARTITION_THROUGHPUT_READ`, `DISK_PARTITION_THROUGHPUT_WRITE`, and `DISK_QUEUE_DEPTH`.
 func (r GetProcessDiskMeasurementsApiRequest) M(m []string) GetProcessDiskMeasurementsApiRequest {
 	r.m = &m
 	return r
@@ -1637,7 +1637,7 @@ func (r GetProcessMeasurementsApiRequest) Granularity(granularity string) GetPro
 	return r
 }
 
-// One or more types of measurement to request for this MongoDB process. If omitted, the resource returns all measurements. To specify multiple values for &#x60;m&#x60;, repeat the &#x60;m&#x60; parameter for each value. Specify measurements that apply to the specified host. MongoDB Cloud returns an error if you specified any invalid measurements.
+// One or more types of measurement to request for this MongoDB process. If omitted, the resource returns all measurements. To specify multiple values for `m`, repeat the `m` parameter for each value. Specify measurements that apply to the specified host. MongoDB Cloud returns an error if you specified any invalid measurements. Possible values are `ASSERT_MSG`, `ASSERT_REGULAR`, `ASSERT_USER`, `ASSERT_WARNING`, `BACKGROUND_FLUSH_AVG`, `CACHE_BYTES_READ_INTO`, `CACHE_BYTES_WRITTEN_FROM`, `CACHE_DIRTY_BYTES`, `CACHE_USED_BYTES`, `CACHE_FILL_RATIO`, `DIRTY_FILL_RATIO`, `COMPUTED_MEMORY`, `CONNECTIONS`, `CURSORS_TOTAL_OPEN`, `CURSORS_TOTAL_TIMED_OUT`, `DB_DATA_SIZE_TOTAL`, `DB_STORAGE_TOTAL`, `DOCUMENT_METRICS_DELETED`, `DOCUMENT_METRICS_INSERTED`, `DOCUMENT_METRICS_RETURNED`, `DOCUMENT_METRICS_UPDATED`, `EXTRA_INFO_PAGE_FAULTS`, `FTS_DISK_UTILIZATION`, `FTS_MEMORY_MAPPED`, `FTS_MEMORY_RESIDENT`, `FTS_MEMORY_VIRTUAL`, `FTS_PROCESS_CPU_KERNEL`, `FTS_PROCESS_CPU_USER`, `FTS_PROCESS_NORMALIZED_CPU_KERNEL`, `FTS_PROCESS_NORMALIZED_CPU_USER`, `GLOBAL_ACCESSES_NOT_IN_MEMORY`, `GLOBAL_LOCK_CURRENT_QUEUE_READERS`, `GLOBAL_LOCK_CURRENT_QUEUE_TOTAL`, `GLOBAL_LOCK_CURRENT_QUEUE_WRITERS`, `GLOBAL_PAGE_FAULT_EXCEPTIONS_THROWN`, `INDEX_COUNTERS_BTREE_ACCESSES`, `INDEX_COUNTERS_BTREE_HITS`, `INDEX_COUNTERS_BTREE_MISS_RATIO`, `INDEX_COUNTERS_BTREE_MISSES`, `JOURNALING_COMMITS_IN_WRITE_LOCK`, `JOURNALING_MB`, `JOURNALING_WRITE_DATA_FILES_MB`, `MAX_PROCESS_CPU_CHILDREN_KERNEL`, `MAX_PROCESS_CPU_CHILDREN_USER`, `MAX_PROCESS_CPU_KERNEL`, `MAX_PROCESS_CPU_USER`, `MAX_PROCESS_NORMALIZED_CPU_CHILDREN_KERNEL`, `MAX_PROCESS_NORMALIZED_CPU_CHILDREN_USER`, `MAX_PROCESS_NORMALIZED_CPU_KERNEL`, `MAX_PROCESS_NORMALIZED_CPU_USER`, `MAX_SWAP_USAGE_FREE`, `MAX_SWAP_USAGE_USED`, `MAX_SYSTEM_CPU_GUEST`, `MAX_SYSTEM_CPU_IOWAIT`, `MAX_SYSTEM_CPU_IRQ`, `MAX_SYSTEM_CPU_KERNEL`, `MAX_SYSTEM_CPU_SOFTIRQ`, `MAX_SYSTEM_CPU_STEAL`, `MAX_SYSTEM_CPU_USER`, `MAX_SYSTEM_MEMORY_AVAILABLE`, `MAX_SYSTEM_MEMORY_FREE`, `MAX_SYSTEM_MEMORY_USED`, `MAX_SYSTEM_NETWORK_IN`, `MAX_SYSTEM_NETWORK_OUT`, `MAX_SYSTEM_NORMALIZED_CPU_GUEST`, `MAX_SYSTEM_NORMALIZED_CPU_IOWAIT`, `MAX_SYSTEM_NORMALIZED_CPU_IRQ`, `MAX_SYSTEM_NORMALIZED_CPU_KERNEL`, `MAX_SYSTEM_NORMALIZED_CPU_NICE`, `MAX_SYSTEM_NORMALIZED_CPU_SOFTIRQ`, `MAX_SYSTEM_NORMALIZED_CPU_STEAL`, `MAX_SYSTEM_NORMALIZED_CPU_USER`, `MEMORY_MAPPED`, `MEMORY_RESIDENT`, `MEMORY_VIRTUAL`, `NETWORK_BYTES_IN`, `NETWORK_BYTES_OUT`, `NETWORK_NUM_REQUESTS`, `OP_EXECUTION_TIME_COMMANDS`, `OP_EXECUTION_TIME_READS`, `OP_EXECUTION_TIME_WRITES`, `OPCOUNTER_CMD`, `OPCOUNTER_DELETE`, `OPCOUNTER_TTL_DELETED`, `OPCOUNTER_GETMORE`, `OPCOUNTER_INSERT`, `OPCOUNTER_QUERY`, `OPCOUNTER_REPL_CMD`, `OPCOUNTER_REPL_DELETE`, `OPCOUNTER_REPL_INSERT`, `OPCOUNTER_REPL_UPDATE`, `OPCOUNTER_UPDATE`, `OPERATIONS_SCAN_AND_ORDER`, `OPERATIONS_QUERIES_KILLED`, `OPLOG_MASTER_LAG_TIME_DIFF`, `OPLOG_MASTER_TIME`, `OPLOG_RATE_GB_PER_HOUR`, `OPLOG_SLAVE_LAG_MASTER_TIME`, `OPLOG_REPLICATION_LAG_TIME`, `PROCESS_CPU_CHILDREN_KERNEL`, `PROCESS_CPU_CHILDREN_USER`, `PROCESS_CPU_KERNEL`, `PROCESS_CPU_USER`, `PROCESS_NORMALIZED_CPU_CHILDREN_KERNEL`, `PROCESS_NORMALIZED_CPU_CHILDREN_USER`, `PROCESS_NORMALIZED_CPU_KERNEL`, `PROCESS_NORMALIZED_CPU_USER`, `QUERY_EXECUTOR_SCANNED`, `QUERY_EXECUTOR_SCANNED_OBJECTS`, `QUERY_TARGETING_SCANNED_OBJECTS_PER_RETURNED`, `QUERY_TARGETING_SCANNED_PER_RETURNED`, `RESTARTS_IN_LAST_HOUR`, `SWAP_USAGE_FREE`, `SWAP_USAGE_USED`, `SYSTEM_CPU_GUEST`, `SYSTEM_CPU_IOWAIT`, `SYSTEM_CPU_IRQ`, `SYSTEM_CPU_KERNEL`, `SYSTEM_CPU_NICE`, `SYSTEM_CPU_SOFTIRQ`, `SYSTEM_CPU_STEAL`, `SYSTEM_CPU_USER`, `SYSTEM_MEMORY_AVAILABLE`, `SYSTEM_MEMORY_FREE`, `SYSTEM_MEMORY_USED`, `SYSTEM_NETWORK_IN`, `SYSTEM_NETWORK_OUT`, `SYSTEM_NORMALIZED_CPU_GUEST`, `SYSTEM_NORMALIZED_CPU_IOWAIT`, `SYSTEM_NORMALIZED_CPU_IRQ`, `SYSTEM_NORMALIZED_CPU_KERNEL`, `SYSTEM_NORMALIZED_CPU_NICE`, `SYSTEM_NORMALIZED_CPU_SOFTIRQ`, `SYSTEM_NORMALIZED_CPU_STEAL`, `SYSTEM_NORMALIZED_CPU_USER`, `TICKETS_AVAILABLE_READS`, `TICKETS_AVAILABLE_WRITE`, `OPERATION_THROTTLING_REJECTED_OPERATIONS`, `QUERY_SPILL_TO_DISK_DURING_SORT`, `STORAGE_READ_IOPS`, `STORAGE_WRITE_IOPS`, `STORAGE_READ_LATENCY`, `STORAGE_WRITE_LATENCY`, `STORAGE_BYTES_READ`, `STORAGE_BYTES_WRITTEN`, `STORAGE_THROUGHPUT_UTILIZATION`, `STORAGE_SPACE_USED`, `STORAGE_SPACE_FREE`, `STORAGE_SPACE_PERCENT_FREE`, `STORAGE_SPACE_PERCENT_USED`, `CATALOG_ACTIVE_COLLECTIONS_AND_INDEXES`, `QUERY_SPILL_FILE_SPILLED_SIZE`, `AVG_MAJORITY_WRITE_CONCERN_WRITE_TIME`, `TRANSACTIONS_CURRENT_ACTIVE`, `TRANSACTIONS_CURRENT_INACTIVE`, `TRANSACTIONS_CURRENT_OPEN`, `TRANSACTIONS_ABORTED`, `TRANSACTIONS_COMMITTED`, `TRANSACTIONS_STARTED`, `CACHE_PRESSURE_PERCENTAGE`, `INGRESS_QUEUE_WAIT_TIME`, `CONNECTION_RATE_LIMITING_OFFERED_CONNECTIONS`, `CONNECTION_RATE_LIMITING_SUCCESSFUL_CONNECTIONS`, `CONNECTION_RATE_LIMITING_REJECTED_CONNECTIONS`, `CONNECTION_RATE_LIMITING_INTERRUPTED_IN_QUEUE`, `CONNECTION_RATE_LIMITING_AVERAGE_TIME_QUEUED`, `OPERATION_RATE_LIMITING_OFFERED_OPERATIONS`, `OPERATION_RATE_LIMITING_SUCCESSFUL_OPERATIONS`, `OPERATION_RATE_LIMITING_REJECTED_OPERATIONS`, `OPERATION_RATE_LIMITING_QUEUED_OPERATIONS`, `OPERATION_RATE_LIMITING_CURRENT_QUEUE_DEPTH`, and `OPERATION_RATE_LIMITING_QUEUE_TIME_AVG`.
 func (r GetProcessMeasurementsApiRequest) M(m []string) GetProcessMeasurementsApiRequest {
 	r.m = &m
 	return r
@@ -1824,7 +1824,7 @@ func (a *MonitoringAndLogsAPIService) ListDatabasesWithParams(ctx context.Contex
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListDatabasesApiRequest) IncludeCount(includeCount bool) ListDatabasesApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -1998,7 +1998,7 @@ func (a *MonitoringAndLogsAPIService) ListGroupProcessesWithParams(ctx context.C
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListGroupProcessesApiRequest) IncludeCount(includeCount bool) ListGroupProcessesApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -2162,9 +2162,9 @@ func (r ListHostFtsMetricsApiRequest) Execute() (*CloudSearchMetrics, *http.Resp
 }
 
 /*
-ListHostFtsMetrics Return All Atlas Search Metric Types for One Process
+ListHostFtsMetrics Return All MongoDB Search Metric Types for One Process
 
-Returns all Atlas Search metric types available for one process in the specified project. You must have the Project Read Only or higher role to view the Atlas Search metric types.
+Returns all MongoDB Search metric types available for one process in the specified project. You must have the Project Read Only or higher role to view the MongoDB Search metric types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param processId Combination of hostname and IANA port that serves the MongoDB process. The host must be the hostname, fully qualified domain name (FQDN), or Internet Protocol address (IPv4 or IPv6) of the host that runs the MongoDB process (mongod or mongos). The port must be the IANA port on which the MongoDB process listens for requests.
@@ -2313,7 +2313,7 @@ func (r ListIndexMeasurementsApiRequest) Granularity(granularity string) ListInd
 	return r
 }
 
-// List that contains the measurements that MongoDB Atlas reports for the associated data series.
+// List that contains the measurements that MongoDB Atlas reports for the associated data series. Possible values are `INDEX_SIZE_ON_DISK`, `NUMBER_OF_DELETES`, `NUMBER_OF_ERROR_QUERIES`, `NUMBER_OF_GETMORE_COMMANDS`, `NUMBER_OF_INDEX_FIELDS`, `NUMBER_OF_INSERTS`, `NUMBER_OF_SUCCESS_QUERIES`, `NUMBER_OF_UPDATES`, `REPLICATION_LAG`, and `TOTAL_NUMBER_OF_QUERIES`.
 func (r ListIndexMeasurementsApiRequest) Metrics(metrics []string) ListIndexMeasurementsApiRequest {
 	r.metrics = &metrics
 	return r
@@ -2342,9 +2342,9 @@ func (r ListIndexMeasurementsApiRequest) Execute() (*MeasurementsIndexes, *http.
 }
 
 /*
-ListIndexMeasurements Return All Atlas Search Index Metrics for One Namespace
+ListIndexMeasurements Return All MongoDB Search Index Metrics for One Namespace
 
-Returns the Atlas Search index metrics within the specified time range for one namespace in the specified process.
+Returns the MongoDB Search index metrics within the specified time range for one namespace in the specified process.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param processId Combination of hostname and IANA port that serves the MongoDB process. The host must be the hostname, fully qualified domain name (FQDN), or Internet Protocol address (IPv4 or IPv6) of the host that runs the MongoDB process (mongod or mongos). The port must be the IANA port on which the MongoDB process listens for requests.
@@ -2527,7 +2527,7 @@ func (r ListMeasurementsApiRequest) Granularity(granularity string) ListMeasurem
 	return r
 }
 
-// List that contains the metrics that you want MongoDB Atlas to report for the associated data series. If you don&#39;t set this parameter, this resource returns all hardware and status metrics for the associated data series.
+// List that contains the metrics that you want MongoDB Atlas to report for the associated data series. If you don't set this parameter, this resource returns all hardware and status metrics for the associated data series. Possible values are `FTS_DISK_USAGE`, `FTS_PROCESS_CPU_KERNEL`, `FTS_PROCESS_CPU_USER`, `FTS_PROCESS_NORMALIZED_CPU_KERNEL`, `FTS_PROCESS_NORMALIZED_CPU_USER`, `FTS_PROCESS_RESIDENT_MEMORY`, `FTS_PROCESS_SHARED_MEMORY`, `FTS_PROCESS_VIRTUAL_MEMORY`, `JVM_CURRENT_MEMORY`, `JVM_MAX_MEMORY`, and `PAGE_FAULTS`.
 func (r ListMeasurementsApiRequest) Metrics(metrics []string) ListMeasurementsApiRequest {
 	r.metrics = &metrics
 	return r
@@ -2556,9 +2556,9 @@ func (r ListMeasurementsApiRequest) Execute() (*MeasurementsNonIndex, *http.Resp
 }
 
 /*
-ListMeasurements Return Atlas Search Hardware and Status Metrics
+ListMeasurements Return MongoDB Search Hardware and Status Metrics
 
-Returns the Atlas Search hardware and status data series within the provided time range for one process in the specified project. You must have the Project Read Only or higher role to view the Atlas Search metric types.
+Returns the MongoDB Search hardware and status data series within the provided time range for one process in the specified project. You must have the Project Read Only or higher role to view the MongoDB Search metric types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param processId Combination of hostname and IANA port that serves the MongoDB process. The host must be the hostname, fully qualified domain name (FQDN), or Internet Protocol address (IPv4 or IPv6) of the host that runs the MongoDB process (mongod or mongos). The port must be the IANA port on which the MongoDB process listens for requests.
@@ -2711,7 +2711,7 @@ func (a *MonitoringAndLogsAPIService) ListProcessDisksWithParams(ctx context.Con
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListProcessDisksApiRequest) IncludeCount(includeCount bool) ListProcessDisksApiRequest {
 	r.includeCount = &includeCount
 	return r

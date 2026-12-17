@@ -2,7 +2,7 @@
 
 package admin
 
-// SearchTypeSets Type sets for an Atlas Search index definition.
+// SearchTypeSets Type sets for a MongoDB Search index definition.
 type SearchTypeSets struct {
 	// Label that identifies the type set name. Each `typeSets.name` must be unique within the same index definition.
 	Name string `json:"name"`

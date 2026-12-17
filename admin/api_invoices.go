@@ -1577,7 +1577,7 @@ func (a *InvoicesAPIService) ListInvoicesWithParams(ctx context.Context, args *L
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListInvoicesApiRequest) IncludeCount(includeCount bool) ListInvoicesApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -1595,37 +1595,37 @@ func (r ListInvoicesApiRequest) PageNum(pageNum int) ListInvoicesApiRequest {
 	return r
 }
 
-// Flag that indicates whether to return linked invoices in the &#x60;linkedInvoices&#x60; field.
+// Flag that indicates whether to return linked invoices in the `linkedInvoices` field.
 func (r ListInvoicesApiRequest) ViewLinkedInvoices(viewLinkedInvoices bool) ListInvoicesApiRequest {
 	r.viewLinkedInvoices = &viewLinkedInvoices
 	return r
 }
 
-// Statuses of the invoice to be retrieved. Omit to return invoices of all statuses.
+// Statuses of the invoice to be retrieved. Omit to return invoices of all statuses. Possible values are `PENDING`, `CLOSED`, `FORGIVEN`, `FAILED`, `PAID`, `FREE`, `PREPAID`, and `INVOICED`.
 func (r ListInvoicesApiRequest) StatusNames(statusNames []string) ListInvoicesApiRequest {
 	r.statusNames = &statusNames
 	return r
 }
 
-// Retrieve the invoices the &#x60;startDates&#x60; of which are greater than or equal to the &#x60;fromDate&#x60;. If omit, the invoices return will go back to earliest &#x60;startDate&#x60;.
+// Retrieve the invoices the `startDates` of which are greater than or equal to the `fromDate`. If omit, the invoices return will go back to earliest `startDate`.
 func (r ListInvoicesApiRequest) FromDate(fromDate string) ListInvoicesApiRequest {
 	r.fromDate = &fromDate
 	return r
 }
 
-// Retrieve the invoices the &#x60;endDates&#x60; of which are smaller than or equal to the &#x60;toDate&#x60;. If omit, the invoices return will go further to latest &#x60;endDate&#x60;.
+// Retrieve the invoices the `endDates` of which are smaller than or equal to the `toDate`. If omit, the invoices return will go further to latest `endDate`.
 func (r ListInvoicesApiRequest) ToDate(toDate string) ListInvoicesApiRequest {
 	r.toDate = &toDate
 	return r
 }
 
-// Field used to sort the returned invoices by. Use in combination with &#x60;orderBy&#x60; parameter to control the order of the result.
+// Field used to sort the returned invoices by. Use in combination with `orderBy` parameter to control the order of the result. Possible values are `START_DATE` and `END_DATE`.
 func (r ListInvoicesApiRequest) SortBy(sortBy string) ListInvoicesApiRequest {
 	r.sortBy = &sortBy
 	return r
 }
 
-// Field used to order the returned invoices by. Use in combination of &#x60;sortBy&#x60; parameter to control the order of the result.
+// Field used to order the returned invoices by. Use in combination of `sortBy` parameter to control the order of the result. Possible values are `desc` and `asc`.
 func (r ListInvoicesApiRequest) OrderBy(orderBy string) ListInvoicesApiRequest {
 	r.orderBy = &orderBy
 	return r
@@ -1816,7 +1816,7 @@ func (a *InvoicesAPIService) ListOrgInvoiceReportsWithParams(ctx context.Context
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListOrgInvoiceReportsApiRequest) IncludeCount(includeCount bool) ListOrgInvoiceReportsApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -1987,7 +1987,7 @@ func (a *InvoicesAPIService) ListSkuServicesWithParams(ctx context.Context, args
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListSkuServicesApiRequest) IncludeCount(includeCount bool) ListSkuServicesApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -2140,7 +2140,7 @@ func (a *InvoicesAPIService) ListSkusWithParams(ctx context.Context, args *ListS
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListSkusApiRequest) IncludeCount(includeCount bool) ListSkusApiRequest {
 	r.includeCount = &includeCount
 	return r

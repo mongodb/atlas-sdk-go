@@ -33,7 +33,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -75,7 +75,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **groupId** | **string** | Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. | 
 **clusterName** | **string** | Human-readable label that identifies the cluster to pin namespaces to. | 
-**clusterView** | **string** | Human-readable label that identifies the cluster topology to retrieve metrics for. | 
+**clusterView** | **string** | Human-readable label that identifies the cluster topology to retrieve metrics for. Possible values are `PRIMARY`, `SECONDARY`, and `INDIVIDUAL_PROCESS`. | 
 
 ### Other Parameters
 
@@ -125,7 +125,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -214,7 +214,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -259,7 +259,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **groupId** | **string** | Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. | 
 **clusterName** | **string** | Human-readable label that identifies the cluster to retrieve metrics for. | 
-**clusterView** | **string** | Human-readable label that identifies the cluster topology to retrieve metrics for. | 
+**clusterView** | **string** | Human-readable label that identifies the cluster topology to retrieve metrics for. Possible values are `PRIMARY`, `SECONDARY`, and `INDIVIDUAL_PROCESS`. | 
 **databaseName** | **string** | Human-readable label that identifies the database. | 
 **collectionName** | **string** | Human-readable label that identifies the collection. | 
 
@@ -275,7 +275,7 @@ Name | Type | Description  | Notes
 
 
 
- **metrics** | **[]string** | List that contains the metrics that you want to retrieve for the associated data series. If you don&#39;t set this parameter, this resource returns data series for all Coll Stats Latency metrics. | 
+ **metrics** | **[]string** | List that contains the metrics that you want to retrieve for the associated data series. If you don't set this parameter, this resource returns data series for all Coll Stats Latency metrics. Possible values are `READS_OPS`, `READS_LATENCY`, `AVERAGE_READS_LATENCY`, `READS_P50_VALUE`, `READS_P95_VALUE`, `READS_P99_VALUE`, `WRITES_OPS`, `WRITES_LATENCY`, `AVERAGE_WRITES_LATENCY`, `WRITES_P50_VALUE`, `WRITES_P95_VALUE`, `WRITES_P99_VALUE`, `COMMANDS_OPS`, `COMMANDS_LATENCY`, `AVERAGE_COMMANDS_LATENCY`, `COMMANDS_P50_VALUE`, `COMMANDS_P95_VALUE`, `COMMANDS_P99_VALUE`, `TOTAL_OPS`, `TOTAL_LATENCY`, `AVERAGE_TOTAL_OPS_LATENCY`, `TOTAL_OPS_P50_VALUE`, `TOTAL_OPS_P95_VALUE`, and `TOTAL_OPS_P99_VALUE`. | 
  **start** | **time.Time** | Date and time when MongoDB Cloud begins reporting the metrics. This parameter expresses its value in the ISO 8601 timestamp format in UTC. Include this parameter when you do not set **period**. | 
  **end** | **time.Time** | Date and time when MongoDB Cloud stops reporting the metrics. This parameter expresses its value in the ISO 8601 timestamp format in UTC. Include this parameter when you do not set **period**. | 
  **period** | **string** | Duration over which Atlas reports the metrics. This parameter expresses its value in the ISO 8601 duration format in UTC. Include this parameter when you do not set **start** and **end**. | 
@@ -314,7 +314,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -394,7 +394,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -477,7 +477,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -535,7 +535,7 @@ Name | Type | Description  | Notes
 
 
 
- **metrics** | **[]string** | List that contains the metrics that you want to retrieve for the associated data series. If you don&#39;t set this parameter, this resource returns data series for all Coll Stats Latency metrics. | 
+ **metrics** | **[]string** | List that contains the metrics that you want to retrieve for the associated data series. If you don't set this parameter, this resource returns data series for all Coll Stats Latency metrics. Possible values are `READS_OPS`, `READS_LATENCY`, `AVERAGE_READS_LATENCY`, `READS_P50_VALUE`, `READS_P95_VALUE`, `READS_P99_VALUE`, `WRITES_OPS`, `WRITES_LATENCY`, `AVERAGE_WRITES_LATENCY`, `WRITES_P50_VALUE`, `WRITES_P95_VALUE`, `WRITES_P99_VALUE`, `COMMANDS_OPS`, `COMMANDS_LATENCY`, `AVERAGE_COMMANDS_LATENCY`, `COMMANDS_P50_VALUE`, `COMMANDS_P95_VALUE`, `COMMANDS_P99_VALUE`, `TOTAL_OPS`, `TOTAL_LATENCY`, `AVERAGE_TOTAL_OPS_LATENCY`, `TOTAL_OPS_P50_VALUE`, `TOTAL_OPS_P95_VALUE`, and `TOTAL_OPS_P99_VALUE`. | 
  **start** | **time.Time** | Date and time when MongoDB Cloud begins reporting the metrics. This parameter expresses its value in the ISO 8601 timestamp format in UTC. Include this parameter when you do not set **period**. | 
  **end** | **time.Time** | Date and time when MongoDB Cloud stops reporting the metrics. This parameter expresses its value in the ISO 8601 timestamp format in UTC. Include this parameter when you do not set **period**. | 
  **period** | **string** | Duration over which Atlas reports the metrics. This parameter expresses its value in the ISO 8601 duration format in UTC. Include this parameter when you do not set **start** and **end**. | 
@@ -574,7 +574,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -659,7 +659,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -744,7 +744,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {

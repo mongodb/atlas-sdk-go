@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Status** | Pointer to **string** | Human-readable string that indicates the result of this verification test. | [optional] [readonly] 
-**ValidationType** | Pointer to **string** | Human-readable label that identifies this verification test that MongoDB Cloud runs. | [optional] [readonly] 
+**Status** | Pointer to **string** | Human-readable string that indicates the result of this verification test. Possible values are &#x60;FAIL&#x60; and &#x60;OK&#x60;. | [optional] [readonly] 
+**ValidationType** | Pointer to **string** | Human-readable label that identifies this verification test that MongoDB Cloud runs. Possible values are &#x60;AUTHENTICATE&#x60;, &#x60;AUTHORIZATION_ENABLED&#x60;, &#x60;CONNECT&#x60;, &#x60;PARSE_AUTHZ_QUERY&#x60;, &#x60;QUERY_SERVER&#x60;, &#x60;SERVER_SPECIFIED&#x60;, and &#x60;TEMPLATE&#x60;. | [optional] [readonly] 
 
 ## Methods
 

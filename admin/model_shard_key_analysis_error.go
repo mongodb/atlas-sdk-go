@@ -4,7 +4,7 @@ package admin
 
 // ShardKeyAnalysisError Details of the failure that ended the shard key analysis operation.
 type ShardKeyAnalysisError struct {
-	// Reason that the shard key analysis failed. MongoDB Cloud may report additional values in the future without a new resource version, so treat a value this description does not list as a generic failure.
+	// Reason that the shard key analysis failed. MongoDB Cloud may report additional values in the future without a new resource version, so treat a value this description does not list as a generic failure. Possible values are `NAMESPACE_NOT_FOUND`, `COLLECTION_EMPTY`, `TIMESERIES_COLLECTION_UNSUPPORTED`, `SHARD_KEY_MISSING_SUPPORTING_INDEX`, `INSUFFICIENT_CARDINALITY_FOR_DISTRIBUTION`, `SHARD_KEY_CONTAINS_ARRAY_FIELD`, `SUPPORTING_INDEX_NOT_ASCENDING`, `SUPPORTING_INDEX_AMBIGUOUS`, `SHARD_KEY_ANALYSIS_TIMED_OUT`, and `SHARD_KEY_ANALYSIS_FAILED`.
 	// Read only field.
 	Code string `json:"code"`
 	// Human-readable explanation of the failure. This message describes the classified failure and is not the raw error text from the cluster.

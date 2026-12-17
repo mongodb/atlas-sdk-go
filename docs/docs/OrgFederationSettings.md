@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **HasRoleMappings** | Pointer to **bool** | Flag that indicates whether this organization has role mappings configured. | [optional] 
 **Id** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies this federation. | [optional] [readonly] 
 **IdentityProviderId** | Pointer to **string** | Legacy 20-hexadecimal digit string that identifies the identity provider connected to this organization. | [optional] 
-**IdentityProviderStatus** | Pointer to **string** | String enum that indicates whether the identity provider is active. | [optional] 
+**IdentityProviderStatus** | Pointer to **string** | String enum that indicates whether the identity provider is active. Possible values are &#x60;ACTIVE&#x60; and &#x60;INACTIVE&#x60;. | [optional] 
 
 ## Methods
 

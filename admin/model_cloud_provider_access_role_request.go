@@ -8,7 +8,7 @@ import (
 
 // CloudProviderAccessRoleRequest Cloud provider access role.
 type CloudProviderAccessRoleRequest struct {
-	// Human-readable label that identifies the cloud provider of the role.
+	// Human-readable label that identifies the cloud provider of the role. Possible values are `AWS`, `AZURE`, and `GCP`.
 	ProviderName string `json:"providerName"`
 	// Amazon Resource Name that identifies the Amazon Web Services (AWS) user account that MongoDB Cloud uses when it assumes the Identity and Access Management (IAM) role.
 	// Read only field.

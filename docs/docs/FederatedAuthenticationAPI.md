@@ -42,7 +42,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -124,7 +124,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -162,7 +162,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **federationSettingsId** | **string** | Unique 24-hexadecimal digit string that identifies your federation. | 
-**orgId** | **string** | Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [&#x60;/orgs&#x60;](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access. | 
+**orgId** | **string** | Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [`/orgs`](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access. | 
 
 ### Other Parameters
 
@@ -209,7 +209,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -287,7 +287,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -368,7 +368,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -405,7 +405,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **federationSettingsId** | **string** | Unique 24-hexadecimal digit string that identifies your federation. | 
 **id** | **string** | Unique 24-hexadecimal digit string that identifies the role mapping that you want to remove. | 
-**orgId** | **string** | Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [&#x60;/orgs&#x60;](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access. | 
+**orgId** | **string** | Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [`/orgs`](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access. | 
 
 ### Other Parameters
 
@@ -452,7 +452,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -535,7 +535,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -570,7 +570,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**orgId** | **string** | Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [&#x60;/orgs&#x60;](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access. | 
+**orgId** | **string** | Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [`/orgs`](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access. | 
 
 ### Other Parameters
 
@@ -615,7 +615,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -652,7 +652,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **federationSettingsId** | **string** | Unique 24-hexadecimal digit string that identifies your federation. | 
-**identityProviderId** | **string** | Unique string that identifies the identity provider to connect. If using an API version before 11-15-2023, use the legacy 20-hexadecimal digit id. This id can be found within the Federation Management Console &gt; Identity Providers tab by clicking the info icon in the IdP ID row of a configured identity provider. For all other versions, use the 24-hexadecimal digit id. | 
+**identityProviderId** | **string** | Unique string that identifies the identity provider to connect. If using an API version before 11-15-2023, use the legacy 20-hexadecimal digit id. This id can be found within the Federation Management Console > Identity Providers tab by clicking the info icon in the IdP ID row of a configured identity provider. For all other versions, use the 24-hexadecimal digit id. | 
 
 ### Other Parameters
 
@@ -698,7 +698,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -735,7 +735,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **federationSettingsId** | **string** | Unique 24-hexadecimal digit string that identifies your federation. | 
-**identityProviderId** | **string** | Legacy 20-hexadecimal digit string that identifies the identity provider. This id can be found within the Federation Management Console &gt; Identity Providers tab by clicking the info icon in the IdP ID row of a configured identity provider. | 
+**identityProviderId** | **string** | Legacy 20-hexadecimal digit string that identifies the identity provider. This id can be found within the Federation Management Console > Identity Providers tab by clicking the info icon in the IdP ID row of a configured identity provider. | 
 
 ### Other Parameters
 
@@ -781,7 +781,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -820,7 +820,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **federationSettingsId** | **string** | Unique 24-hexadecimal digit string that identifies your federation. | 
 **id** | **string** | Unique 24-hexadecimal digit string that identifies the role mapping that you want to return. | 
-**orgId** | **string** | Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [&#x60;/orgs&#x60;](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access. | 
+**orgId** | **string** | Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [`/orgs`](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access. | 
 
 ### Other Parameters
 
@@ -867,7 +867,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -951,7 +951,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -1002,8 +1002,8 @@ Name | Type | Description  | Notes
 
  **itemsPerPage** | **int** | Number of items that the response returns per page. | [default to 100]
  **pageNum** | **int** | Number of the page that displays the current set of the total objects that the response returns. | [default to 1]
- **protocol** | **[]string** | The protocols of the target identity providers. | 
- **idpType** | **[]string** | The types of the target identity providers. | 
+ **protocol** | **[]string** | The protocols of the target identity providers. Possible values are `SAML` and `OIDC`. | 
+ **idpType** | **[]string** | The types of the target identity providers. Possible values are `WORKFORCE` and `WORKLOAD`. | 
 
 ### Return type
 
@@ -1039,7 +1039,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -1076,7 +1076,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **federationSettingsId** | **string** | Unique 24-hexadecimal digit string that identifies your federation. | 
-**orgId** | **string** | Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [&#x60;/orgs&#x60;](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access. | 
+**orgId** | **string** | Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [`/orgs`](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access. | 
 
 ### Other Parameters
 
@@ -1122,7 +1122,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -1203,7 +1203,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -1284,7 +1284,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -1369,7 +1369,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -1407,7 +1407,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **federationSettingsId** | **string** | Unique 24-hexadecimal digit string that identifies your federation. | 
-**identityProviderId** | **string** | Unique string that identifies the identity provider to connect. If using an API version before 11-15-2023, use the legacy 20-hexadecimal digit id. This id can be found within the Federation Management Console &gt; Identity Providers tab by clicking the info icon in the IdP ID row of a configured identity provider. For all other versions, use the 24-hexadecimal digit id. | 
+**identityProviderId** | **string** | Unique string that identifies the identity provider to connect. If using an API version before 11-15-2023, use the legacy 20-hexadecimal digit id. This id can be found within the Federation Management Console > Identity Providers tab by clicking the info icon in the IdP ID row of a configured identity provider. For all other versions, use the 24-hexadecimal digit id. | 
 
 ### Other Parameters
 
@@ -1454,7 +1454,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -1494,7 +1494,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **federationSettingsId** | **string** | Unique 24-hexadecimal digit string that identifies your federation. | 
 **id** | **string** | Unique 24-hexadecimal digit string that identifies the role mapping that you want to update. | 
-**orgId** | **string** | Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [&#x60;/orgs&#x60;](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access. | 
+**orgId** | **string** | Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [`/orgs`](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access. | 
 
 ### Other Parameters
 

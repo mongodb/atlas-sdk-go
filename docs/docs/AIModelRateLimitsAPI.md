@@ -31,7 +31,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -115,7 +115,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -154,8 +154,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **groupId** | **string** | Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. | 
-**cloud** | **string** | Cloud provider scope. Must be \&quot;ANY\&quot;. Additional values will be supported in future API versions. | 
-**geography** | **string** | Geography scope. Must be \&quot;ANY\&quot;. Additional values will be supported in future API versions. | 
+**cloud** | **string** | Cloud provider scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`. | 
+**geography** | **string** | Geography scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`. | 
 **modelGroupName** | **string** | The name of the model group to be retrieved. | 
 
 ### Other Parameters
@@ -204,7 +204,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -241,7 +241,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**orgId** | **string** | Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [&#x60;/orgs&#x60;](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access. | 
+**orgId** | **string** | Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [`/orgs`](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access. | 
 
 ### Other Parameters
 
@@ -288,7 +288,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -326,9 +326,9 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**orgId** | **string** | Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [&#x60;/orgs&#x60;](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access. | 
-**cloud** | **string** | Cloud provider scope. Must be \&quot;ANY\&quot;. Additional values will be supported in future API versions. | 
-**geography** | **string** | Geography scope. Must be \&quot;ANY\&quot;. Additional values will be supported in future API versions. | 
+**orgId** | **string** | Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [`/orgs`](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access. | 
+**cloud** | **string** | Cloud provider scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`. | 
+**geography** | **string** | Geography scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`. | 
 **modelGroupName** | **string** | The name of the model group to be retrieved. | 
 
 ### Other Parameters
@@ -377,7 +377,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -416,8 +416,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **groupId** | **string** | Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. | 
-**cloud** | **string** | Cloud provider scope. Must be \&quot;ANY\&quot;. Additional values will be supported in future API versions. | 
-**geography** | **string** | Geography scope. Must be \&quot;ANY\&quot;. Additional values will be supported in future API versions. | 
+**cloud** | **string** | Cloud provider scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`. | 
+**geography** | **string** | Geography scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`. | 
 **modelGroupName** | **string** | The name of the model group to be reset to default rate limits. | 
 
 ### Other Parameters
@@ -466,7 +466,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -546,7 +546,7 @@ import (
     "fmt"
     "os"
 
-    "go.mongodb.org/atlas-sdk/v20250312029/admin"
+    "go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func main() {
@@ -586,8 +586,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **groupId** | **string** | Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. | 
-**cloud** | **string** | Cloud provider scope. Must be \&quot;ANY\&quot;. Additional values will be supported in future API versions. | 
-**geography** | **string** | Geography scope. Must be \&quot;ANY\&quot;. Additional values will be supported in future API versions. | 
+**cloud** | **string** | Cloud provider scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`. | 
+**geography** | **string** | Geography scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`. | 
 **modelGroupName** | **string** | The name of the model group to be updated. | 
 
 ### Other Parameters

@@ -1465,7 +1465,7 @@ func (a *PushBasedLogExportAPIService) ListGroupLogIntegrationsWithParams(ctx co
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListGroupLogIntegrationsApiRequest) IncludeCount(includeCount bool) ListGroupLogIntegrationsApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -1483,7 +1483,7 @@ func (r ListGroupLogIntegrationsApiRequest) PageNum(pageNum int) ListGroupLogInt
 	return r
 }
 
-// Optional filter by integration type (e.g., &#x60;S3_LOG_EXPORT&#x60;).
+// Optional filter by integration type (e.g., `S3_LOG_EXPORT`).
 func (r ListGroupLogIntegrationsApiRequest) IntegrationType(integrationType string) ListGroupLogIntegrationsApiRequest {
 	r.integrationType = &integrationType
 	return r
@@ -1639,7 +1639,7 @@ func (a *PushBasedLogExportAPIService) ListOrgLogIntegrationsWithParams(ctx cont
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListOrgLogIntegrationsApiRequest) IncludeCount(includeCount bool) ListOrgLogIntegrationsApiRequest {
 	r.includeCount = &includeCount
 	return r

@@ -1210,7 +1210,7 @@ func (a *LegacyBackupAPIService) ListClusterBackupCheckpointsWithParams(ctx cont
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListClusterBackupCheckpointsApiRequest) IncludeCount(includeCount bool) ListClusterBackupCheckpointsApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -1394,7 +1394,7 @@ func (a *LegacyBackupAPIService) ListClusterRestoreJobsWithParams(ctx context.Co
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListClusterRestoreJobsApiRequest) IncludeCount(includeCount bool) ListClusterRestoreJobsApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -1412,7 +1412,7 @@ func (r ListClusterRestoreJobsApiRequest) PageNum(pageNum int) ListClusterRestor
 	return r
 }
 
-// Unique 24-hexadecimal digit string that identifies the batch of restore jobs to return. Timestamp in ISO 8601 date and time format in UTC when creating a restore job for a sharded cluster, Application creates a separate job for each shard, plus another for the config host. Each of these jobs comprise one batch. A restore job for a replica set can&#39;t be part of a batch.
+// Unique 24-hexadecimal digit string that identifies the batch of restore jobs to return. Timestamp in ISO 8601 date and time format in UTC when creating a restore job for a sharded cluster, Application creates a separate job for each shard, plus another for the config host. Each of these jobs comprise one batch. A restore job for a replica set can't be part of a batch.
 func (r ListClusterRestoreJobsApiRequest) BatchId(batchId string) ListClusterRestoreJobsApiRequest {
 	r.batchId = &batchId
 	return r
@@ -1589,7 +1589,7 @@ func (a *LegacyBackupAPIService) ListClusterSnapshotsWithParams(ctx context.Cont
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListClusterSnapshotsApiRequest) IncludeCount(includeCount bool) ListClusterSnapshotsApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -1607,7 +1607,7 @@ func (r ListClusterSnapshotsApiRequest) PageNum(pageNum int) ListClusterSnapshot
 	return r
 }
 
-// Human-readable label that specifies whether to return only completed, incomplete, or all snapshots. By default, MongoDB Cloud only returns completed snapshots.
+// Human-readable label that specifies whether to return only completed, incomplete, or all snapshots. By default, MongoDB Cloud only returns completed snapshots. Possible values are `all`, `true`, and `false`.
 func (r ListClusterSnapshotsApiRequest) Completed(completed string) ListClusterSnapshotsApiRequest {
 	r.completed = &completed
 	return r

@@ -15,7 +15,7 @@ type ConnectedOrgConfig struct {
 	// Unique 24-hexadecimal digit string that identifies the connected organization configuration.
 	// Read only field.
 	OrgId string `json:"orgId"`
-	// Atlas roles that are granted to a user in this organization after authenticating. Roles are a human-readable label that identifies the collection of privileges that MongoDB Cloud grants a specific MongoDB Cloud user. These roles can only be organization specific roles.
+	// Atlas roles that are granted to a user in this organization after authenticating. Roles are a human-readable label that identifies the collection of privileges that MongoDB Cloud grants a specific MongoDB Cloud user. These roles can only be organization specific roles. Possible values are `ORG_OWNER`, `ORG_MEMBER`, `ORG_GROUP_CREATOR`, `ORG_BILLING_ADMIN`, `ORG_BILLING_READ_ONLY`, `ORG_STREAM_PROCESSING_ADMIN`, and `ORG_READ_ONLY`.
 	PostAuthRoleGrants *[]string `json:"postAuthRoleGrants,omitempty"`
 	// Role mappings that are configured in this organization.
 	RoleMappings *[]AuthFederationRoleMapping `json:"roleMappings,omitempty"`

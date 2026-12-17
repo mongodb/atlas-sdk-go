@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Method** | Pointer to **string** | The HTTP method of the endpoint. | [optional] 
+**Method** | Pointer to **string** | The HTTP method of the endpoint. Possible values are &#x60;GET&#x60;, &#x60;POST&#x60;, &#x60;PUT&#x60;, &#x60;DELETE&#x60;, and &#x60;PATCH&#x60;. | [optional] 
 **Path** | Pointer to **string** | The URL path of the endpoint. | [optional] 
 
 ## Methods

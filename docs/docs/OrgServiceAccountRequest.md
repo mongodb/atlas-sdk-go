@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Description** | **string** | Human readable description for the Service Account. | 
 **Name** | **string** | Human-readable name for the Service Account. The name is modifiable and does not have to be unique. | 
-**Roles** | **[]string** | A list of organization-level roles for the Service Account. | 
+**Roles** | **[]string** | A list of organization-level roles for the Service Account. Possible values are &#x60;ORG_MEMBER&#x60;, &#x60;ORG_READ_ONLY&#x60;, &#x60;ORG_BILLING_ADMIN&#x60;, &#x60;ORG_BILLING_READ_ONLY&#x60;, &#x60;ORG_STREAM_PROCESSING_ADMIN&#x60;, &#x60;ORG_GROUP_CREATOR&#x60;, and &#x60;ORG_OWNER&#x60;. | 
 **SecretExpiresAfterHours** | Pointer to **int** | The expiration time of the new Service Account secret, provided in hours. The minimum and maximum allowed expiration times are subject to change and are controlled by the organization&#39;s settings. Required unless &#x60;withoutInitialSecret&#x60; is true. | [optional] 
 **WithoutInitialSecret** | Pointer to **bool** | If true, creates the Service Account without generating an initial secret. &#x60;secretExpiresAfterHours&#x60; must not be set when this is true. Defaults to false, which preserves existing behavior: a secret is generated and returned in the response. Use the &#x60;CreateOrgServiceAccountSecret&#x60; endpoint to add a secret later. | [optional] [default to false]
 

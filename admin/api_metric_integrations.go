@@ -535,7 +535,7 @@ func (a *MetricIntegrationsAPIService) ListGroupMetricIntegrationsWithParams(ctx
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListGroupMetricIntegrationsApiRequest) IncludeCount(includeCount bool) ListGroupMetricIntegrationsApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -553,13 +553,13 @@ func (r ListGroupMetricIntegrationsApiRequest) PageNum(pageNum int) ListGroupMet
 	return r
 }
 
-// Optional filter by integration type (e.g., &#x60;OTEL&#x60;).
+// Optional filter by integration type (e.g., `OTEL`).
 func (r ListGroupMetricIntegrationsApiRequest) IntegrationType(integrationType string) ListGroupMetricIntegrationsApiRequest {
 	r.integrationType = &integrationType
 	return r
 }
 
-// Optional filter by provider type (e.g., &#x60;CUSTOM&#x60;). When specified, &#x60;integrationType&#x60; must also be specified.
+// Optional filter by provider type (e.g., `CUSTOM`). When specified, `integrationType` must also be specified.
 func (r ListGroupMetricIntegrationsApiRequest) ProviderType(providerType string) ListGroupMetricIntegrationsApiRequest {
 	r.providerType = &providerType
 	return r

@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DataPoints** | [**[]ShardMeasurementDataPoint**](ShardMeasurementDataPoint.md) | Data points of the measurement at &#x60;granularity&#x60; intervals, starting at &#x60;start&#x60; and not passing &#x60;end&#x60;, in ascending time order. | [readonly] 
-**Name** | **string** | Measurement that the data points quantify. | [readonly] 
+**Name** | **string** | Measurement that the data points quantify. Possible values are &#x60;SYSTEM_CPU&#x60;, &#x60;SYSTEM_MEMORY&#x60;, &#x60;SYSTEM_NETWORK&#x60;, &#x60;DISK_IOPS&#x60;, &#x60;DISK_LATENCY&#x60;, &#x60;DISK_THROUGHPUT&#x60;, &#x60;DISK_SPACE&#x60;, &#x60;CONNECTIONS&#x60;, &#x60;OPCOUNTERS&#x60;, &#x60;QUEUES&#x60;, and &#x60;REPLICATION_LAG&#x60;. | [readonly] 
 **ReplicaSetName** | **string** | Human-readable label that identifies the shard, as the replica set name of its members. | [readonly] 
-**Units** | **string** | Unit in which the data points express the measurement. | [readonly] 
+**Units** | **string** | Unit in which the data points express the measurement. Possible values are &#x60;BYTES&#x60;, &#x60;BYTES_PER_SECOND&#x60;, &#x60;GIGABYTES&#x60;, &#x60;GIGABYTES_PER_HOUR&#x60;, &#x60;MEGABYTES_PER_SECOND&#x60;, &#x60;MICROSECONDS&#x60;, &#x60;MILLISECONDS&#x60;, &#x60;PERCENT&#x60;, &#x60;SCALAR&#x60;, and &#x60;SCALAR_PER_SECOND&#x60;. | [readonly] 
 
 ## Methods
 

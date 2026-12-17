@@ -67,7 +67,7 @@ type CloudProviderAccessAPI interface {
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-		@param cloudProvider Human-readable label that identifies the cloud provider of the role to deauthorize.
+		@param cloudProvider Human-readable label that identifies the cloud provider of the role to deauthorize. Possible values are `AWS`, `AZURE`, and `GCP`.
 		@param roleId Unique 24-hexadecimal digit string that identifies the role. Amazon Web Services (AWS) IAM roles and Google Service Accounts return this value as `roleId`. Azure Service Principals return it as `_id`.
 		@return DeauthorizeProviderAccessRoleApiRequest
 	*/
@@ -435,7 +435,7 @@ Revokes access to the specified project for the specified access role.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-	@param cloudProvider Human-readable label that identifies the cloud provider of the role to deauthorize.
+	@param cloudProvider Human-readable label that identifies the cloud provider of the role to deauthorize. Possible values are `AWS`, `AZURE`, and `GCP`.
 	@param roleId Unique 24-hexadecimal digit string that identifies the role. Amazon Web Services (AWS) IAM roles and Google Service Accounts return this value as `roleId`. Azure Service Principals return it as `_id`.
 	@return DeauthorizeProviderAccessRoleApiRequest
 */

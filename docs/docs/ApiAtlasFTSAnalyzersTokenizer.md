@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MaxGram** | Pointer to **int** | Characters to include in the longest token that Atlas Search creates. | [optional] 
-**MinGram** | Pointer to **int** | Characters to include in the shortest token that Atlas Search creates. | [optional] 
-**Type** | Pointer to **string** | Human-readable label that identifies this tokenizer type. | [optional] 
+**MaxGram** | Pointer to **int** | Characters to include in the longest token that MongoDB Search creates. | [optional] 
+**MinGram** | Pointer to **int** | Characters to include in the shortest token that MongoDB Search creates. | [optional] 
+**Type** | Pointer to **string** | Human-readable label that identifies this tokenizer type. Possible values are &#x60;edgeGram&#x60;, &#x60;keyword&#x60;, &#x60;regexCaptureGroup&#x60;, &#x60;regexSplit&#x60;, &#x60;standard&#x60;, &#x60;uaxUrlEmail&#x60;, and &#x60;whitespace&#x60;. | [optional] 
 **Group** | Pointer to **int** | Index of the character group within the matching expression to extract into tokens. Use &#x60;0&#x60; to extract all character groups. | [optional] 
 **Pattern** | Pointer to **string** | Regular expression to match against. | [optional] 
 **MaxTokenLength** | Pointer to **int** | Maximum number of characters in a single token. Tokens greater than this length are split at this length into multiple tokens. | [optional] [default to 255]

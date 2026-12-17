@@ -4,13 +4,13 @@ package admin
 
 // SearchIndexCreateRequest struct for SearchIndexCreateRequest
 type SearchIndexCreateRequest struct {
-	// Label that identifies the collection to create an Atlas Search index in.
+	// Label that identifies the collection to create a MongoDB Search index in.
 	CollectionName string `json:"collectionName"`
-	// Label that identifies the database that contains the collection to create an Atlas Search index in.
+	// Label that identifies the database that contains the collection to create a MongoDB Search index in.
 	Database string `json:"database"`
 	// Label that identifies this index. Within each namespace, names of all indexes in the namespace must be unique.
 	Name string `json:"name"`
-	// Type of the index. The default type is search.
+	// Type of the index. The default type is search. Possible values are `search` and `vectorSearch`.
 	Type       *string                                 `json:"type,omitempty"`
 	Definition *BaseSearchIndexCreateRequestDefinition `json:"definition,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

@@ -4,7 +4,7 @@ package admin
 
 // AtlasClusterOutageSimulationOutageFilter struct for AtlasClusterOutageSimulationOutageFilter
 type AtlasClusterOutageSimulationOutageFilter struct {
-	// The cloud provider of the region that undergoes the outage simulation.
+	// The cloud provider of the region that undergoes the outage simulation. Possible values are `AWS`, `GCP`, and `AZURE`.
 	CloudProvider *string `json:"cloudProvider,omitempty"`
 	// The name of the region to undergo an outage simulation.
 	RegionName *string `json:"regionName,omitempty"`

@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**FrequencyType** | **string** | Human-readable label that identifies the frequency type associated with the copy policy. | 
+**FrequencyType** | **string** | Human-readable label that identifies the frequency type associated with the copy policy. Possible values are &#x60;daily&#x60;, &#x60;hourly&#x60;, &#x60;weekly&#x60;, &#x60;monthly&#x60;, &#x60;yearly&#x60;, and &#x60;ondemand&#x60;. | 
 **Id** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies this copy policy item. | [optional] [readonly] 
-**RetentionUnit** | Pointer to **string** | Unit of time in which MongoDB Cloud measures snapshot copy retention. | [optional] 
+**RetentionUnit** | Pointer to **string** | Unit of time in which MongoDB Cloud measures snapshot copy retention. Possible values are &#x60;days&#x60;, &#x60;weeks&#x60;, &#x60;months&#x60;, and &#x60;years&#x60;. | [optional] 
 **RetentionValue** | Pointer to **int** | Duration in days, weeks, months, or years that MongoDB Cloud retains the snapshot copy. | [optional] 
 
 ## Methods

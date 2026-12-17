@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **ResourceId** | Pointer to **string** | Unique 24-hexadecimal character string that identifies the non-compliant resource. | [optional] [readonly] 
 **ResourceName** | Pointer to **string** | Unique human readable string that identifies the non-compliant resource. | [optional] [readonly] 
 **ResourcePoliciesCausingNonCompliance** | Pointer to [**[]ApiAtlasResourcePolicyMetadata**](ApiAtlasResourcePolicyMetadata.md) | List of resource policies causing the resource to be considered non-compliant. | [optional] [readonly] 
-**ResourceType** | Pointer to **string** | Human-readable label that displays the type of a resource. | [optional] [readonly] 
+**ResourceType** | Pointer to **string** | Human-readable label that displays the type of a resource. Possible values are &#x60;DEPRECATED_PROJECT&#x60;, &#x60;DEPRECATED_CLUSTER&#x60;, &#x60;PROJECT&#x60;, and &#x60;CLUSTER&#x60;. | [optional] [readonly] 
 
 ## Methods
 

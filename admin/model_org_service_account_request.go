@@ -8,7 +8,7 @@ type OrgServiceAccountRequest struct {
 	Description string `json:"description"`
 	// Human-readable name for the Service Account. The name is modifiable and does not have to be unique.
 	Name string `json:"name"`
-	// A list of organization-level roles for the Service Account.
+	// A list of organization-level roles for the Service Account. Possible values are `ORG_MEMBER`, `ORG_READ_ONLY`, `ORG_BILLING_ADMIN`, `ORG_BILLING_READ_ONLY`, `ORG_STREAM_PROCESSING_ADMIN`, `ORG_GROUP_CREATOR`, and `ORG_OWNER`.
 	Roles []string `json:"roles"`
 	// The expiration time of the new Service Account secret, provided in hours. The minimum and maximum allowed expiration times are subject to change and are controlled by the organization's settings. Required unless `withoutInitialSecret` is true.
 	SecretExpiresAfterHours *int `json:"secretExpiresAfterHours,omitempty"`

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ApiKey** | Pointer to [**ApiKey**](ApiKey.md) |  | [optional] 
-**AppName** | **string** | Human-readable label that identifies the service from which you requested this response. | [readonly] 
+**AppName** | **string** | Human-readable label that identifies the service from which you requested this response. Possible values are &#x60;MongoDB Atlas&#x60;. | [readonly] 
 **Build** | **string** | Unique 40-hexadecimal digit hash that identifies the latest git commit merged for this application. | [readonly] 
 **IpAddress** | **string** | IPv4 or IPv6 address from which you requested this response. Use this value to confirm which address IP access lists evaluate for your requests. | [readonly] 
 **Links** | Pointer to [**[]Link**](Link.md) | List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships. | [optional] [readonly] 

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ErrorType** | Pointer to **string** | Human-readable label that displays the type of an error. | [optional] 
+**ErrorType** | Pointer to **string** | Human-readable label that displays the type of an error. Possible values are &#x60;POLICY_PARSING_ERROR&#x60;, &#x60;POLICY_HAS_FAILED_VALIDATIONS&#x60;, &#x60;POLICY_HAS_INVALID_PRINCIPAL&#x60;, &#x60;POLICY_HAS_BODY_EXCEEDING_MAX_SIZE&#x60;, and &#x60;POLICY_HAS_UNEXPECTED_ENTITIES&#x60;. | [optional] 
 **InvalidPolicies** | Pointer to [**[]ApiAtlasInvalidPolicy**](ApiAtlasInvalidPolicy.md) | List of invalid policies containing details of their validation errors. | [optional] [readonly] 
 
 ## Methods

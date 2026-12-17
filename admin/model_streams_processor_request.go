@@ -11,7 +11,7 @@ type StreamsProcessorRequest struct {
 	Options *StreamsOptions `json:"options,omitempty"`
 	// Stream aggregation pipeline you want to apply to your streaming data.
 	Pipeline []any `json:"pipeline"`
-	// Baseline processing tier requested by the user.
+	// Baseline processing tier requested by the user. Possible values are `SP50`, `SP30`, `SP10`, `SP5`, and `SP2`.
 	Tier *string `json:"tier,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

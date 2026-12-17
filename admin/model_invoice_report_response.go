@@ -22,14 +22,14 @@ type InvoiceReportResponse struct {
 	// Unique 24-hexadecimal digit string that identifies the invoice.
 	// Read only field.
 	InvoiceId string `json:"invoiceId"`
-	// Format of the generated report.
+	// Format of the generated report. Possible values are `CSV`.
 	ReportFormat string `json:"reportFormat"`
 	// Unique 24-hexadecimal digit string that identifies the report.
 	// Read only field.
 	ReportId string `json:"reportId"`
-	// Type of the generated report.
+	// Type of the generated report. Possible values are `FOCUS`.
 	ReportType string `json:"reportType"`
-	// Current state of the report generation.
+	// Current state of the report generation. Possible values are `PENDING`, `RUNNING`, `SUCCEEDED`, and `FAILED`.
 	// Read only field.
 	State string `json:"state"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

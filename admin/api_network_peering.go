@@ -1241,7 +1241,7 @@ func (a *NetworkPeeringAPIService) ListGroupContainerAllWithParams(ctx context.C
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListGroupContainerAllApiRequest) IncludeCount(includeCount bool) ListGroupContainerAllApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -1409,13 +1409,13 @@ func (a *NetworkPeeringAPIService) ListGroupContainersWithParams(ctx context.Con
 	}
 }
 
-// Cloud service provider that serves the desired network peering containers.
+// Cloud service provider that serves the desired network peering containers. Possible values are `AWS`, `AZURE`, and `GCP`.
 func (r ListGroupContainersApiRequest) ProviderName(providerName string) ListGroupContainersApiRequest {
 	r.providerName = &providerName
 	return r
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListGroupContainersApiRequest) IncludeCount(includeCount bool) ListGroupContainersApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -1587,7 +1587,7 @@ func (a *NetworkPeeringAPIService) ListGroupPeersWithParams(ctx context.Context,
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListGroupPeersApiRequest) IncludeCount(includeCount bool) ListGroupPeersApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -1605,7 +1605,7 @@ func (r ListGroupPeersApiRequest) PageNum(pageNum int) ListGroupPeersApiRequest 
 	return r
 }
 
-// Cloud service provider to use for this VPC peering connection.
+// Cloud service provider to use for this VPC peering connection. Possible values are `AWS`, `AZURE`, and `GCP`.
 func (r ListGroupPeersApiRequest) ProviderName(providerName string) ListGroupPeersApiRequest {
 	r.providerName = &providerName
 	return r

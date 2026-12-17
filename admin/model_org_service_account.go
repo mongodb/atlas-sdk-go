@@ -16,7 +16,7 @@ type OrgServiceAccount struct {
 	Description *string `json:"description,omitempty"`
 	// Human-readable name for the Service Account.
 	Name *string `json:"name,omitempty"`
-	// A list of Organization roles associated with the Service Account.
+	// A list of Organization roles associated with the Service Account. Possible values are `ORG_MEMBER`, `ORG_READ_ONLY`, `ORG_BILLING_ADMIN`, `ORG_BILLING_READ_ONLY`, `ORG_STREAM_PROCESSING_ADMIN`, `ORG_GROUP_CREATOR`, and `ORG_OWNER`.
 	Roles *[]string `json:"roles,omitempty"`
 	// A list of secrets associated with the specified Service Account.
 	Secrets *[]ServiceAccountSecret `json:"secrets,omitempty"`

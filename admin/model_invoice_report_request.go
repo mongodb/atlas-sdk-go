@@ -6,9 +6,9 @@ package admin
 type InvoiceReportRequest struct {
 	// Version of the report format specification.
 	FormatSpecVersion *string `json:"formatSpecVersion,omitempty"`
-	// Format of the report.
+	// Format of the report. Possible values are `CSV`.
 	ReportFormat string `json:"reportFormat"`
-	// Type of report to generate.
+	// Type of report to generate. Possible values are `FOCUS`.
 	ReportType string `json:"reportType"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CloudProvider** | **string** | Human-readable label that identifies the cloud provider. | [readonly] 
+**CloudProvider** | **string** | Human-readable label that identifies the cloud provider. Possible values are &#x60;AWS&#x60;, &#x60;AZURE&#x60;, and &#x60;GCP&#x60;. | [readonly] 
 **Id** | **string** | Unique 24-hexadecimal digit string that identifies the snapshot. | [readonly] 
 **ReplicaSetName** | **string** | Human-readable label that identifies the shard or config host from which MongoDB Cloud took this snapshot. | [readonly] 
 

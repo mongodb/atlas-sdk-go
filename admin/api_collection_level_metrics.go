@@ -21,7 +21,7 @@ type CollectionLevelMetricsAPI interface {
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
 		@param clusterName Human-readable label that identifies the cluster to pin namespaces to.
-		@param clusterView Human-readable label that identifies the cluster topology to retrieve metrics for.
+		@param clusterView Human-readable label that identifies the cluster topology to retrieve metrics for. Possible values are `PRIMARY`, `SECONDARY`, and `INDIVIDUAL_PROCESS`.
 		@return GetClusterNamespacesApiRequest
 	*/
 	GetClusterNamespaces(ctx context.Context, groupId string, clusterName string, clusterView string) GetClusterNamespacesApiRequest
@@ -70,7 +70,7 @@ type CollectionLevelMetricsAPI interface {
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
 		@param clusterName Human-readable label that identifies the cluster to retrieve metrics for.
-		@param clusterView Human-readable label that identifies the cluster topology to retrieve metrics for.
+		@param clusterView Human-readable label that identifies the cluster topology to retrieve metrics for. Possible values are `PRIMARY`, `SECONDARY`, and `INDIVIDUAL_PROCESS`.
 		@param databaseName Human-readable label that identifies the database.
 		@param collectionName Human-readable label that identifies the collection.
 		@return ListCollStatMeasurementsApiRequest
@@ -304,7 +304,7 @@ Return the subset of namespaces from the given cluster sorted by highest total e
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
 	@param clusterName Human-readable label that identifies the cluster to pin namespaces to.
-	@param clusterView Human-readable label that identifies the cluster topology to retrieve metrics for.
+	@param clusterView Human-readable label that identifies the cluster topology to retrieve metrics for. Possible values are `PRIMARY`, `SECONDARY`, and `INDIVIDUAL_PROCESS`.
 	@return GetClusterNamespacesApiRequest
 */
 func (a *CollectionLevelMetricsAPIService) GetClusterNamespaces(ctx context.Context, groupId string, clusterName string, clusterView string) GetClusterNamespacesApiRequest {
@@ -625,7 +625,7 @@ func (a *CollectionLevelMetricsAPIService) ListCollStatMeasurementsWithParams(ct
 	}
 }
 
-// List that contains the metrics that you want to retrieve for the associated data series. If you don&#39;t set this parameter, this resource returns data series for all Coll Stats Latency metrics.
+// List that contains the metrics that you want to retrieve for the associated data series. If you don't set this parameter, this resource returns data series for all Coll Stats Latency metrics. Possible values are `READS_OPS`, `READS_LATENCY`, `AVERAGE_READS_LATENCY`, `READS_P50_VALUE`, `READS_P95_VALUE`, `READS_P99_VALUE`, `WRITES_OPS`, `WRITES_LATENCY`, `AVERAGE_WRITES_LATENCY`, `WRITES_P50_VALUE`, `WRITES_P95_VALUE`, `WRITES_P99_VALUE`, `COMMANDS_OPS`, `COMMANDS_LATENCY`, `AVERAGE_COMMANDS_LATENCY`, `COMMANDS_P50_VALUE`, `COMMANDS_P95_VALUE`, `COMMANDS_P99_VALUE`, `TOTAL_OPS`, `TOTAL_LATENCY`, `AVERAGE_TOTAL_OPS_LATENCY`, `TOTAL_OPS_P50_VALUE`, `TOTAL_OPS_P95_VALUE`, and `TOTAL_OPS_P99_VALUE`.
 func (r ListCollStatMeasurementsApiRequest) Metrics(metrics []string) ListCollStatMeasurementsApiRequest {
 	r.metrics = &metrics
 	return r
@@ -661,7 +661,7 @@ Get a list of the Coll Stats Latency cluster-level measurements for the given na
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
 	@param clusterName Human-readable label that identifies the cluster to retrieve metrics for.
-	@param clusterView Human-readable label that identifies the cluster topology to retrieve metrics for.
+	@param clusterView Human-readable label that identifies the cluster topology to retrieve metrics for. Possible values are `PRIMARY`, `SECONDARY`, and `INDIVIDUAL_PROCESS`.
 	@param databaseName Human-readable label that identifies the database.
 	@param collectionName Human-readable label that identifies the collection.
 	@return ListCollStatMeasurementsApiRequest
@@ -1085,7 +1085,7 @@ func (a *CollectionLevelMetricsAPIService) ListProcessMeasurementsWithParams(ctx
 	}
 }
 
-// List that contains the metrics that you want to retrieve for the associated data series. If you don&#39;t set this parameter, this resource returns data series for all Coll Stats Latency metrics.
+// List that contains the metrics that you want to retrieve for the associated data series. If you don't set this parameter, this resource returns data series for all Coll Stats Latency metrics. Possible values are `READS_OPS`, `READS_LATENCY`, `AVERAGE_READS_LATENCY`, `READS_P50_VALUE`, `READS_P95_VALUE`, `READS_P99_VALUE`, `WRITES_OPS`, `WRITES_LATENCY`, `AVERAGE_WRITES_LATENCY`, `WRITES_P50_VALUE`, `WRITES_P95_VALUE`, `WRITES_P99_VALUE`, `COMMANDS_OPS`, `COMMANDS_LATENCY`, `AVERAGE_COMMANDS_LATENCY`, `COMMANDS_P50_VALUE`, `COMMANDS_P95_VALUE`, `COMMANDS_P99_VALUE`, `TOTAL_OPS`, `TOTAL_LATENCY`, `AVERAGE_TOTAL_OPS_LATENCY`, `TOTAL_OPS_P50_VALUE`, `TOTAL_OPS_P95_VALUE`, and `TOTAL_OPS_P99_VALUE`.
 func (r ListProcessMeasurementsApiRequest) Metrics(metrics []string) ListProcessMeasurementsApiRequest {
 	r.metrics = &metrics
 	return r

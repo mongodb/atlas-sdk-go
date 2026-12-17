@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **CreatedAt** | Pointer to **time.Time** | The date that the Service Account was created on. This parameter expresses its value in the ISO 8601 timestamp format in UTC. | [optional] 
 **Description** | Pointer to **string** | Human readable description for the Service Account. | [optional] 
 **Name** | Pointer to **string** | Human-readable name for the Service Account. | [optional] 
-**Roles** | Pointer to **[]string** | A list of Organization roles associated with the Service Account. | [optional] 
+**Roles** | Pointer to **[]string** | A list of Organization roles associated with the Service Account. Possible values are &#x60;ORG_MEMBER&#x60;, &#x60;ORG_READ_ONLY&#x60;, &#x60;ORG_BILLING_ADMIN&#x60;, &#x60;ORG_BILLING_READ_ONLY&#x60;, &#x60;ORG_STREAM_PROCESSING_ADMIN&#x60;, &#x60;ORG_GROUP_CREATOR&#x60;, and &#x60;ORG_OWNER&#x60;. | [optional] 
 **Secrets** | Pointer to [**[]ServiceAccountSecret**](ServiceAccountSecret.md) | A list of secrets associated with the specified Service Account. | [optional] 
 **SystemManaged** | **bool** | Indicates whether the Service Account is system managed. | [readonly] 
 

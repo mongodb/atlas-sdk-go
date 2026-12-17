@@ -8,7 +8,7 @@ type DiskBackupSnapshotExportBucketResponse struct {
 	Id string `json:"_id"`
 	// The name of the AWS S3 Bucket, Azure Storage Container, or Google Cloud Storage Bucket that Snapshots are exported to.
 	BucketName string `json:"bucketName"`
-	// Human-readable label that identifies the cloud provider.
+	// Human-readable label that identifies the cloud provider. Possible values are `AWS`, `AZURE`, and `GCP`.
 	CloudProvider string `json:"cloudProvider"`
 	// List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.
 	// Read only field.
@@ -18,7 +18,7 @@ type DiskBackupSnapshotExportBucketResponse struct {
 	// AWS region for the export bucket. This is set by Atlas and is never user-supplied.
 	// Read only field.
 	Region *string `json:"region,omitempty"`
-	// Indicates whether to use private link. User supplied.
+	// Indicates whether to use private link.
 	RequirePrivateNetworking *bool `json:"requirePrivateNetworking,omitempty"`
 	// Unique 24-hexadecimal digit string that identifies the GCP Cloud Provider Access Role that MongoDB Cloud uses to access the Google Cloud Storage Bucket.
 	RoleId *string `json:"roleId,omitempty"`

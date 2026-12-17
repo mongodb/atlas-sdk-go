@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **GroupRoleAssignments** | Pointer to [**[]GroupRoleAssignment**](GroupRoleAssignment.md) | List of project-level role assignments assigned to the MongoDB Cloud user. | [optional] 
-**OrgRoles** | Pointer to **[]string** | One or more organization-level roles assigned to the MongoDB Cloud user. | [optional] 
+**OrgRoles** | Pointer to **[]string** | One or more organization-level roles assigned to the MongoDB Cloud user. Possible values are &#x60;ORG_OWNER&#x60;, &#x60;ORG_GROUP_CREATOR&#x60;, &#x60;ORG_BILLING_ADMIN&#x60;, &#x60;ORG_BILLING_READ_ONLY&#x60;, &#x60;ORG_STREAM_PROCESSING_ADMIN&#x60;, &#x60;ORG_READ_ONLY&#x60;, and &#x60;ORG_MEMBER&#x60;. | [optional] 
 
 ## Methods
 

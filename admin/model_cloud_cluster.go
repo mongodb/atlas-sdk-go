@@ -31,7 +31,7 @@ type CloudCluster struct {
 	// Flag that indicates whether TLS authentication is required to access the nodes in this cluster.
 	// Read only field.
 	SslEnabled *bool `json:"sslEnabled,omitempty"`
-	// Human-readable label that indicates the cluster type.
+	// Human-readable label that indicates the cluster type. Possible values are `REPLICA_SET` and `SHARDED_CLUSTER`.
 	// Read only field.
 	Type *string `json:"type,omitempty"`
 	// List that contains the versions of MongoDB that each node in the cluster runs.

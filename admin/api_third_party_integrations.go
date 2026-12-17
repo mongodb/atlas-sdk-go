@@ -17,7 +17,7 @@ type ThirdPartyIntegrationsAPI interface {
 		Adds the settings for configuring one third-party service integration. These settings apply to all databases managed in the specified MongoDB Cloud project. Each project can have only one configuration per `{INTEGRATION-TYPE}`.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@param integrationType Human-readable label that identifies the service which you want to integrate with MongoDB Cloud.
+		@param integrationType Human-readable label that identifies the service which you want to integrate with MongoDB Cloud. Possible values are `PAGER_DUTY`, `SLACK`, `DATADOG`, `NEW_RELIC`, `OPS_GENIE`, `VICTOR_OPS`, `WEBHOOK`, `HIP_CHAT`, `PROMETHEUS`, and `MICROSOFT_TEAMS`.
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
 		@param thirdPartyIntegration Third-party integration that you want to configure for your project.
 		@return CreateGroupIntegrationApiRequest
@@ -42,7 +42,7 @@ type ThirdPartyIntegrationsAPI interface {
 		Removes the settings that permit configuring one third-party service integration. These settings apply to all databases managed in one MongoDB Cloud project. If you delete an integration from a project, you remove that integration configuration only for that project. This action doesn't affect any other project or organization's configured `{INTEGRATION-TYPE}` integrations.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@param integrationType Human-readable label that identifies the service which you want to integrate with MongoDB Cloud.
+		@param integrationType Human-readable label that identifies the service which you want to integrate with MongoDB Cloud. Possible values are `PAGER_DUTY`, `SLACK`, `DATADOG`, `NEW_RELIC`, `OPS_GENIE`, `VICTOR_OPS`, `WEBHOOK`, `HIP_CHAT`, `PROMETHEUS`, and `MICROSOFT_TEAMS`.
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
 		@return DeleteGroupIntegrationApiRequest
 	*/
@@ -67,7 +67,7 @@ type ThirdPartyIntegrationsAPI interface {
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-		@param integrationType Human-readable label that identifies the service which you want to integrate with MongoDB Cloud.
+		@param integrationType Human-readable label that identifies the service which you want to integrate with MongoDB Cloud. Possible values are `PAGER_DUTY`, `SLACK`, `DATADOG`, `NEW_RELIC`, `OPS_GENIE`, `VICTOR_OPS`, `WEBHOOK`, `HIP_CHAT`, `PROMETHEUS`, and `MICROSOFT_TEAMS`.
 		@return GetGroupIntegrationApiRequest
 	*/
 	GetGroupIntegration(ctx context.Context, groupId string, integrationType string) GetGroupIntegrationApiRequest
@@ -113,7 +113,7 @@ type ThirdPartyIntegrationsAPI interface {
 		Updates the settings for configuring integration with one third-party service. These settings apply to all databases managed in one MongoDB Cloud project.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@param integrationType Human-readable label that identifies the service which you want to integrate with MongoDB Cloud.
+		@param integrationType Human-readable label that identifies the service which you want to integrate with MongoDB Cloud. Possible values are `PAGER_DUTY`, `SLACK`, `DATADOG`, `NEW_RELIC`, `OPS_GENIE`, `VICTOR_OPS`, `WEBHOOK`, `HIP_CHAT`, `PROMETHEUS`, and `MICROSOFT_TEAMS`.
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
 		@param thirdPartyIntegration Third-party integration that you want to configure for your project.
 		@return UpdateGroupIntegrationApiRequest
@@ -169,7 +169,7 @@ func (a *ThirdPartyIntegrationsAPIService) CreateGroupIntegrationWithParams(ctx 
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r CreateGroupIntegrationApiRequest) IncludeCount(includeCount bool) CreateGroupIntegrationApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -197,7 +197,7 @@ CreateGroupIntegration Create One Third-Party Service Integration
 Adds the settings for configuring one third-party service integration. These settings apply to all databases managed in the specified MongoDB Cloud project. Each project can have only one configuration per `{INTEGRATION-TYPE}`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param integrationType Human-readable label that identifies the service which you want to integrate with MongoDB Cloud.
+	@param integrationType Human-readable label that identifies the service which you want to integrate with MongoDB Cloud. Possible values are `PAGER_DUTY`, `SLACK`, `DATADOG`, `NEW_RELIC`, `OPS_GENIE`, `VICTOR_OPS`, `WEBHOOK`, `HIP_CHAT`, `PROMETHEUS`, and `MICROSOFT_TEAMS`.
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
 	@return CreateGroupIntegrationApiRequest
 */
@@ -353,7 +353,7 @@ DeleteGroupIntegration Remove One Third-Party Service Integration
 Removes the settings that permit configuring one third-party service integration. These settings apply to all databases managed in one MongoDB Cloud project. If you delete an integration from a project, you remove that integration configuration only for that project. This action doesn't affect any other project or organization's configured `{INTEGRATION-TYPE}` integrations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param integrationType Human-readable label that identifies the service which you want to integrate with MongoDB Cloud.
+	@param integrationType Human-readable label that identifies the service which you want to integrate with MongoDB Cloud. Possible values are `PAGER_DUTY`, `SLACK`, `DATADOG`, `NEW_RELIC`, `OPS_GENIE`, `VICTOR_OPS`, `WEBHOOK`, `HIP_CHAT`, `PROMETHEUS`, and `MICROSOFT_TEAMS`.
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
 	@return DeleteGroupIntegrationApiRequest
 */
@@ -466,7 +466,7 @@ Returns the settings for configuring integration with one third-party service. T
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-	@param integrationType Human-readable label that identifies the service which you want to integrate with MongoDB Cloud.
+	@param integrationType Human-readable label that identifies the service which you want to integrate with MongoDB Cloud. Possible values are `PAGER_DUTY`, `SLACK`, `DATADOG`, `NEW_RELIC`, `OPS_GENIE`, `VICTOR_OPS`, `WEBHOOK`, `HIP_CHAT`, `PROMETHEUS`, and `MICROSOFT_TEAMS`.
 	@return GetGroupIntegrationApiRequest
 */
 func (a *ThirdPartyIntegrationsAPIService) GetGroupIntegration(ctx context.Context, groupId string, integrationType string) GetGroupIntegrationApiRequest {
@@ -590,7 +590,7 @@ func (a *ThirdPartyIntegrationsAPIService) ListGroupIntegrationsWithParams(ctx c
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListGroupIntegrationsApiRequest) IncludeCount(includeCount bool) ListGroupIntegrationsApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -761,7 +761,7 @@ func (a *ThirdPartyIntegrationsAPIService) UpdateGroupIntegrationWithParams(ctx 
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r UpdateGroupIntegrationApiRequest) IncludeCount(includeCount bool) UpdateGroupIntegrationApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -789,7 +789,7 @@ UpdateGroupIntegration Update One Third-Party Service Integration
 Updates the settings for configuring integration with one third-party service. These settings apply to all databases managed in one MongoDB Cloud project.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param integrationType Human-readable label that identifies the service which you want to integrate with MongoDB Cloud.
+	@param integrationType Human-readable label that identifies the service which you want to integrate with MongoDB Cloud. Possible values are `PAGER_DUTY`, `SLACK`, `DATADOG`, `NEW_RELIC`, `OPS_GENIE`, `VICTOR_OPS`, `WEBHOOK`, `HIP_CHAT`, `PROMETHEUS`, and `MICROSOFT_TEAMS`.
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
 	@return UpdateGroupIntegrationApiRequest
 */

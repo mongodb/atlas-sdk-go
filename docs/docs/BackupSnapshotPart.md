@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ClusterId** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies the cluster with the snapshots you want to return. | [optional] [readonly] 
 **CompletedTime** | Pointer to **time.Time** | Date and time when the snapshot completed. This parameter expresses its value in the ISO 8601 timestamp format in UTC. | [optional] [readonly] 
-**CompressionSetting** | Pointer to **string** | Human-readable label that identifies the method of compression for the snapshot. | [optional] [readonly] 
+**CompressionSetting** | Pointer to **string** | Human-readable label that identifies the method of compression for the snapshot. Possible values are &#x60;NONE&#x60; and &#x60;GZIP&#x60;. | [optional] [readonly] 
 **DataSizeBytes** | Pointer to **int64** | Total size of the data stored on each node in the cluster. This parameter expresses its value in bytes. | [optional] [readonly] 
 **EncryptionEnabled** | Pointer to **bool** | Flag that indicates whether someone encrypted this snapshot. | [optional] [readonly] 
 **Fcv** | Pointer to **string** | Number that indicates the feature compatibility version of MongoDB that the replica set primary ran when MongoDB Cloud created the snapshot. | [optional] [readonly] 
@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **ReplicaSetName** | Pointer to **string** | Human-readable label that identifies the replica set. | [optional] [readonly] 
 **ReplicaState** | Pointer to **string** | The node&#39;s role at the time when snapshot process began. | [optional] [readonly] 
 **StorageSizeBytes** | Pointer to **int64** | Number that indicates the total size of space allocated for document storage. | [optional] [readonly] 
-**TypeName** | Pointer to **string** | Human-readable label that identifies the type of server from which MongoDB Cloud took this snapshot. | [optional] [readonly] 
+**TypeName** | Pointer to **string** | Human-readable label that identifies the type of server from which MongoDB Cloud took this snapshot. Possible values are &#x60;REPLICA_SET&#x60;, &#x60;CONFIG_SERVER&#x60;, &#x60;CONFIG_SERVER_REPLICA_SET&#x60;, and &#x60;CONFIG_SHARD_REPLICA_SET&#x60;. | [optional] [readonly] 
 
 ## Methods
 

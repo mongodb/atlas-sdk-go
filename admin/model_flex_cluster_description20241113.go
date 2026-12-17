@@ -9,14 +9,14 @@ import (
 // FlexClusterDescription20241113 Group of settings that configure a MongoDB Flex cluster.
 type FlexClusterDescription20241113 struct {
 	BackupSettings *FlexBackupSettings20241113 `json:"backupSettings,omitempty"`
-	// Flex cluster topology.
+	// Flex cluster topology. Possible values are `REPLICASET`.
 	// Read only field.
 	ClusterType       *string                        `json:"clusterType,omitempty"`
 	ConnectionStrings *FlexConnectionStrings20241113 `json:"connectionStrings,omitempty"`
 	// Date and time when MongoDB Cloud created this instance. This parameter expresses its value in ISO 8601 format in UTC.
 	// Read only field.
 	CreateDate *time.Time `json:"createDate,omitempty"`
-	// Available in Public Preview: Optional field that indicates whether your tenant cluster will be upgraded to Atlas INFINITE or CORE.
+	// Available in Public Preview: Optional field that indicates whether your tenant cluster will be upgraded to Atlas INFINITE or CORE. Possible values are `CORE` and `INFINITE`.
 	DatabaseEdition *string `json:"databaseEdition,omitempty"`
 	// Unique 24-hexadecimal character string that identifies the project.
 	// Read only field.
@@ -41,7 +41,7 @@ type FlexClusterDescription20241113 struct {
 	Tags *[]ResourceTag `json:"tags,omitempty"`
 	// Flag that indicates whether termination protection is enabled on the cluster. If set to `true`, MongoDB Cloud won't delete the cluster. If set to `false`, MongoDB Cloud will delete the cluster.
 	TerminationProtectionEnabled *bool `json:"terminationProtectionEnabled,omitempty"`
-	// Method by which the cluster maintains the MongoDB versions.
+	// Method by which the cluster maintains the MongoDB versions. Possible values are `LTS`.
 	// Read only field.
 	VersionReleaseSystem *string `json:"versionReleaseSystem,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **IpAccessList** | Pointer to [**[]ServiceAccountIPAccessListEntry**](ServiceAccountIPAccessListEntry.md) | List of IP access list entries that define allowed source addresses for this MCP configuration. | [optional] 
 **McpConfigId** | Pointer to **string** | Unique identifier that identifies this MCP configuration. | [optional] [readonly] 
 **McpConfigName** | Pointer to **string** | Human-readable name that identifies this MCP configuration. | [optional] 
-**Roles** | Pointer to **[]string** | List of organization roles associated with this MCP configuration. | [optional] 
+**Roles** | Pointer to **[]string** | List of organization roles associated with this MCP configuration. Possible values are &#x60;ORG_MEMBER&#x60;, &#x60;ORG_READ_ONLY&#x60;, &#x60;ORG_BILLING_ADMIN&#x60;, &#x60;ORG_BILLING_READ_ONLY&#x60;, &#x60;ORG_STREAM_PROCESSING_ADMIN&#x60;, &#x60;ORG_GROUP_CREATOR&#x60;, and &#x60;ORG_OWNER&#x60;. | [optional] 
 
 ## Methods
 

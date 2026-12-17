@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Description** | Pointer to **string** | Description of the trigger type. | [optional] [readonly] 
-**TriggerType** | Pointer to **string** | Type of trigger. | [optional] [readonly] 
+**TriggerType** | Pointer to **string** | Type of trigger. Possible values are &#x60;PERCENT_QUERIES_USE_LOOKUP&#x60;, &#x60;NUMBER_OF_QUERIES_USE_LOOKUP&#x60;, &#x60;DOCS_CONTAIN_UNBOUNDED_ARRAY&#x60;, &#x60;NUMBER_OF_NAMESPACES&#x60;, &#x60;DOC_SIZE_TOO_LARGE&#x60;, &#x60;NUM_INDEXES&#x60;, and &#x60;QUERIES_CONTAIN_CASE_INSENSITIVE_REGEX&#x60;. | [optional] [readonly] 
 
 ## Methods
 

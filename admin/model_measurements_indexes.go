@@ -17,16 +17,16 @@ type MeasurementsIndexes struct {
 	// Date and time that specifies when to stop retrieving measurements. If you set **end**, you must set **start**. You can't set this parameter and **period** in the same request. This parameter expresses its value in the ISO 8601 timestamp format in UTC.
 	// Read only field.
 	End *time.Time `json:"end,omitempty"`
-	// Duration that specifies the interval between measurement data points. The parameter expresses its value in ISO 8601 timestamp format in UTC. If you set this parameter, you must set either **period** or **start** and **end**.
+	// Duration that specifies the interval between measurement data points. The parameter expresses its value in ISO 8601 timestamp format in UTC. If you set this parameter, you must set either **period** or **start** and **end**. Possible values are `PT1M`, `PT5M`, `PT1H`, and `P1D`.
 	// Read only field.
 	Granularity *string `json:"granularity,omitempty"`
 	// Unique 24-hexadecimal digit string that identifies the project. The project contains MongoDB processes that you want to return. The MongoDB process can be either the `mongod` or `mongos`.
 	// Read only field.
 	GroupId *string `json:"groupId,omitempty"`
-	// List that contains the Atlas Search index identifiers.
+	// List that contains the MongoDB Search index identifiers.
 	// Read only field.
 	IndexIds *[]string `json:"indexIds,omitempty"`
-	// List that contains the Atlas Search index stats measurements.
+	// List that contains the MongoDB Search index stats measurements.
 	// Read only field.
 	IndexStatsMeasurements *[]MetricsMeasurement `json:"indexStatsMeasurements,omitempty"`
 	// List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.

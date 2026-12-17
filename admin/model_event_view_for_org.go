@@ -15,7 +15,7 @@ type EventViewForOrg struct {
 	// Read only field.
 	Created           *time.Time `json:"created,omitempty"`
 	DelegatePrincipal *Principal `json:"delegatePrincipal,omitempty"`
-	// Unique identifier of event type.
+	// Unique identifier of event type. Possible values are `RESOURCE_POLICY_CREATED`, `RESOURCE_POLICY_MODIFIED`, `RESOURCE_POLICY_DELETED`, and `RESOURCE_POLICY_VIOLATED`.
 	EventTypeName *string `json:"eventTypeName,omitempty"`
 	// Unique 24-hexadecimal digit string that identifies the project in which the event occurred. The `eventId` identifies the specific event.
 	// Read only field.

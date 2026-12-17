@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **FormatSpecVersion** | Pointer to **string** | Version of the report format specification. | [optional] 
-**ReportFormat** | **string** | Format of the report. | 
-**ReportType** | **string** | Type of report to generate. | 
+**ReportFormat** | **string** | Format of the report. Possible values are &#x60;CSV&#x60;. | 
+**ReportType** | **string** | Type of report to generate. Possible values are &#x60;FOCUS&#x60;. | 
 
 ## Methods
 

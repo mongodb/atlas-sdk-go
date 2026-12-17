@@ -4,11 +4,14 @@ package admin
 
 // SearchIndexResponse struct for SearchIndexResponse
 type SearchIndexResponse struct {
-	// Label that identifies the collection that contains one or more Atlas Search indexes.
+	// Label that identifies the collection that contains one or more MongoDB Search indexes.
 	CollectionName *string `json:"collectionName,omitempty"`
-	// Label that identifies the database that contains the collection with one or more Atlas Search indexes.
+	// Label that identifies the database that contains the collection with one or more MongoDB Search indexes.
 	Database *string `json:"database,omitempty"`
-	// Unique 24-hexadecimal digit string that identifies this Atlas Search index.
+	// Number of partitions the index is configured to use.
+	// Read only field.
+	EffectiveNumPartitions int `json:"effectiveNumPartitions"`
+	// Unique 24-hexadecimal digit string that identifies this MongoDB Search index.
 	IndexID                 *string                                  `json:"indexID,omitempty"`
 	LatestDefinition        *BaseSearchIndexResponseLatestDefinition `json:"latestDefinition,omitempty"`
 	LatestDefinitionVersion *SearchIndexDefinitionVersion            `json:"latestDefinitionVersion,omitempty"`
@@ -16,13 +19,13 @@ type SearchIndexResponse struct {
 	Name *string `json:"name,omitempty"`
 	// Flag that indicates whether the index is queryable on the nodes currently receiving query traffic.
 	Queryable *bool `json:"queryable,omitempty"`
-	// Condition of the search index when you made this request.  - `DELETING`: The index is being deleted. - `FAILED` The index build failed. Indexes can enter the FAILED state due to an invalid index definition. - `STALE`: The index is queryable but has stopped replicating data from the indexed collection. Searches on the index may return out-of-date data. - `PENDING`: Atlas has not yet started building the index. - `BUILDING`: Atlas is building or re-building the index after an edit. - `READY`: The index is ready and can support queries.
+	// Condition of the search index when you made this request.  - `DELETING`: The index is being deleted. - `FAILED` The index build failed. Indexes can enter the FAILED state due to an invalid index definition. - `STALE`: The index is queryable but has stopped replicating data from the indexed collection. Searches on the index may return out-of-date data. - `PENDING`: Atlas has not yet started building the index. - `BUILDING`: Atlas is building or re-building the index after an edit. - `READY`: The index is ready and can support queries. Additional possible values are `DOES_NOT_EXIST`.
 	Status *string `json:"status,omitempty"`
 	// List of documents detailing index status on each host.
 	StatusDetail *[]VectorSearchHostStatusDetail `json:"statusDetail,omitempty"`
-	// Type of the index. The default type is search.
+	// Type of the index. The default type is search. Possible values are `search` and `vectorSearch`.
 	Type *string `json:"type,omitempty"`
-	// Status that describes this index's synonym mappings. This status appears only if the index has synonyms defined.
+	// Status that describes this index's synonym mappings. This status appears only if the index has synonyms defined. Possible values are `FAILED`, `BUILDING`, and `READY`.
 	SynonymMappingStatus *string `json:"synonymMappingStatus,omitempty"`
 	// A list of documents describing the status of the index's synonym mappings on each search host. Only appears if the index has synonyms defined.
 	SynonymMappingStatusDetail *[]map[string]SynonymMappingStatusDetail `json:"synonymMappingStatusDetail,omitempty"`
@@ -42,8 +45,9 @@ func (o SearchIndexResponse) MarshalJSON() ([]byte, error) {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSearchIndexResponse() *SearchIndexResponse {
+func NewSearchIndexResponse(effectiveNumPartitions int) *SearchIndexResponse {
 	this := SearchIndexResponse{}
+	this.EffectiveNumPartitions = effectiveNumPartitions
 	return &this
 }
 
@@ -133,6 +137,30 @@ func (o *SearchIndexResponse) SetDatabase(v string) {
 func (o *SearchIndexResponse) SetDatabaseNil() {
 	o.Database = nil
 	o.NullFields = addNullField(o.NullFields, "Database")
+}
+
+// GetEffectiveNumPartitions returns the EffectiveNumPartitions field value
+func (o *SearchIndexResponse) GetEffectiveNumPartitions() int {
+	if o == nil {
+		var ret int
+		return ret
+	}
+
+	return o.EffectiveNumPartitions
+}
+
+// GetEffectiveNumPartitionsOk returns a tuple with the EffectiveNumPartitions field value
+// and a boolean to check if the value has been set.
+func (o *SearchIndexResponse) GetEffectiveNumPartitionsOk() (*int, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.EffectiveNumPartitions, true
+}
+
+// SetEffectiveNumPartitions sets field value
+func (o *SearchIndexResponse) SetEffectiveNumPartitions(v int) {
+	o.EffectiveNumPartitions = v
 }
 
 // GetIndexID returns the IndexID field value if set, zero value otherwise

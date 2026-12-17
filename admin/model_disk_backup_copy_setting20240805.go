@@ -4,11 +4,11 @@ package admin
 
 // DiskBackupCopySetting20240805 Copy setting item in the desired backup policy.
 type DiskBackupCopySetting20240805 struct {
-	// Human-readable label that identifies the cloud provider that stores the snapshot copy.
+	// Human-readable label that identifies the cloud provider that stores the snapshot copy. Possible values are `AWS`, `AZURE`, and `GCP`.
 	CloudProvider *string `json:"cloudProvider,omitempty"`
 	// List that contains a document for each copy policy item. Allowed only when `copyPolicyItemsEnabled` is true. Responses omit this field when `copyPolicyItemsEnabled` is false or omitted.
 	CopyPolicyItems *[]DiskBackupCopyPolicyItem `json:"copyPolicyItems,omitempty"`
-	// Deprecated: use `copyPolicyItems`, which defines which snapshots to copy and their retention. Allowed only when `copyPolicyItemsEnabled` is false or omitted. Responses omit this field when `copyPolicyItemsEnabled` is true.
+	// Deprecated: use `copyPolicyItems`, which defines which snapshots to copy and their retention. Allowed only when `copyPolicyItemsEnabled` is false or omitted. Responses omit this field when `copyPolicyItemsEnabled` is true. Possible values are `HOURLY`, `DAILY`, `WEEKLY`, `MONTHLY`, `YEARLY`, and `ON_DEMAND`.
 	// Deprecated
 	Frequencies *[]string `json:"frequencies,omitempty"`
 	// Number of most recent snapshots to copy to the target region. If specified, Atlas copies this number of the most recent snapshots rather than using a frequency-based or policy-based copy schedule. This field is mutually exclusive with `frequencies` and `copyPolicyItems`.

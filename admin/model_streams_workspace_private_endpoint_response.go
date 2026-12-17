@@ -16,7 +16,7 @@ type StreamsWorkspacePrivateEndpointResponse struct {
 	Provider *string `json:"provider,omitempty"`
 	// Human-readable label identifying the region of your VPC endpoint.
 	Region *string `json:"region,omitempty"`
-	// Status of the endpoint registration.
+	// Status of the endpoint registration. Possible values are `PENDING`, `OK`, `FAILED`, and `DELETING`.
 	// Read only field.
 	Status *string `json:"status,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

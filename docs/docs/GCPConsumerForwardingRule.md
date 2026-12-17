@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **EndpointName** | Pointer to **string** | Human-readable label that identifies the Google Cloud consumer forwarding rule that you created. | [optional] [readonly] 
 **IpAddress** | Pointer to **string** | One Private Internet Protocol version 4 (IPv4) address to which this Google Cloud consumer forwarding rule resolves. | [optional] [readonly] 
-**Status** | Pointer to **string** | State of the MongoDB Cloud endpoint group when MongoDB Cloud received this request. | [optional] [readonly] 
+**Status** | Pointer to **string** | State of the MongoDB Cloud endpoint group when MongoDB Cloud received this request. Possible values are &#x60;INITIATING&#x60;, &#x60;AVAILABLE&#x60;, &#x60;FAILED&#x60;, and &#x60;DELETING&#x60;. | [optional] [readonly] 
 
 ## Methods
 
