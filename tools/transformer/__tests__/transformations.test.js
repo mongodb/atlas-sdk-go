@@ -728,10 +728,12 @@ describe("applyOneOfTransformations", () => {
       type: "string",
     });
 
-    // Both variants declare vpcRegionName; the last one in the oneOf wins.
+    // Both variants declare vpcRegionName; their enums are unioned so the
+    // parent documents every possible value (see mergeVariantEnums), while
+    // the last variant's description is kept.
     expect(properties.vpcRegionName).toEqual({
       description: "Azure region of the VPC interface endpoint.",
-      enum: ["US_CENTRAL", "EUROPE_WEST"],
+      enum: ["US_EAST_1", "US_WEST_1", "US_CENTRAL", "EUROPE_WEST"],
       type: "string",
     });
   });
@@ -791,12 +793,13 @@ describe("applyOneOfTransformations", () => {
 
     expect(() => applyOneOfTransformations(api)).not.toThrow();
 
-    // The last variant in the parent's oneOf overwrites the property.
+    // The last variant overwrites the property description, while the enum
+    // values of the parent and all variants are unioned (mergeVariantEnums).
     expect(
       api.components.schemas.EARPrivateEndpoint.properties.regionName,
     ).toEqual({
       description: "AWS region.",
-      enum: ["US_EAST_1"],
+      enum: ["US_CENTRAL", "US_EAST_1"],
       type: "string",
     });
   });
