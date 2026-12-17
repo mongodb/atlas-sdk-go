@@ -7,7 +7,7 @@ type ShardAlert struct {
 	// Human-readable description of the condition that triggered this alert.
 	// Read only field.
 	Message string `json:"message"`
-	// Severity that MongoDB Cloud assigned to this alert.
+	// Severity that MongoDB Cloud assigned to this alert. Possible values are `INFO`, `WARNING`, `ERROR`, and `CRITICAL`.
 	// Read only field.
 	Severity string `json:"severity"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

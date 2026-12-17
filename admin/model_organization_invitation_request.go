@@ -6,7 +6,7 @@ package admin
 type OrganizationInvitationRequest struct {
 	// List of projects that the user will be added to when they accept their invitation to the organization.
 	GroupRoleAssignments *[]OrganizationInvitationGroupRoleAssignmentsRequest `json:"groupRoleAssignments,omitempty"`
-	// One or more organization level roles to assign to the MongoDB Cloud user.
+	// One or more organization level roles to assign to the MongoDB Cloud user. Possible values are `ORG_OWNER`, `ORG_MEMBER`, `ORG_GROUP_CREATOR`, `ORG_BILLING_ADMIN`, `ORG_BILLING_READ_ONLY`, `ORG_STREAM_PROCESSING_ADMIN`, and `ORG_READ_ONLY`.
 	Roles *[]string `json:"roles,omitempty"`
 	// List of teams to which you want to invite the desired MongoDB Cloud user.
 	TeamIds *[]string `json:"teamIds,omitempty"`

@@ -6,7 +6,7 @@ package admin
 type CreateAtlasOrganizationApiKey struct {
 	// Purpose or explanation provided when someone created this organization API key.
 	Desc string `json:"desc"`
-	// List of roles to grant this API key. If you provide this list, provide a minimum of one role and ensure each role applies to this organization.
+	// List of roles to grant this API key. If you provide this list, provide a minimum of one role and ensure each role applies to this organization. Possible values are `ORG_OWNER`, `ORG_MEMBER`, `ORG_GROUP_CREATOR`, `ORG_BILLING_ADMIN`, `ORG_BILLING_READ_ONLY`, `ORG_STREAM_PROCESSING_ADMIN`, and `ORG_READ_ONLY`.
 	Roles []string `json:"roles"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

@@ -4,15 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LogTypes** | **[]string** | Array of log types exported by this integration. | 
-**Type** | **string** | Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created. | 
+**LogTypes** | **[]string** | Array of log types exported by this integration. Possible values are &#x60;MONGOD&#x60;, &#x60;MONGOS&#x60;, &#x60;MONGOD_AUDIT&#x60;, &#x60;MONGOS_AUDIT&#x60;, and &#x60;EVENTS&#x60;. | 
+**Type** | **string** | Human-readable label that identifies the service to which you want to integrate with Atlas. The value must match the log integration type. This value cannot be modified after the integration is created. Possible values are &#x60;S3_LOG_EXPORT&#x60;, &#x60;DATADOG_LOG_EXPORT&#x60;, &#x60;GCS_LOG_EXPORT&#x60;, &#x60;OTEL_LOG_EXPORT&#x60;, &#x60;SPLUNK_LOG_EXPORT&#x60;, and &#x60;AZURE_LOG_EXPORT&#x60;. | 
 **BucketName** | Pointer to **string** | Name of the bucket to store log files. | [optional] 
+**EventBackfill** | Pointer to [**EventBackfillRequest**](EventBackfillRequest.md) | Requests a one-time backfill of historical events to this integration&#39;s sink. | [optional] 
 **IamRoleId** | Pointer to **string** | Unique 24-character hexadecimal string that identifies the AWS IAM role that Atlas uses to access the S3 bucket. | [optional] 
 **KmsKey** | Pointer to **string** | AWS KMS key ID or ARN for server-side encryption (optional). If not provided, uses bucket default encryption settings. | [optional] 
 **PrefixPath** | Pointer to **string** | Path prefix where the log files will be stored. Atlas will add further sub-directories based on the log type. | [optional] 
 **UseLegacyPathStructure** | Pointer to **bool** | When true, uses the legacy daily-folder path structure compatible with Push-Based Log Export: &#x60;{prefix}/{cluster}/{hostname}/{logType}/{YYYY-MM-DD}/{timestamp}-{logType}.log&#x60;. When false (default), uses the flat timestamped structure: &#x60;{prefix}/{cluster}/{hostname}/{logType}/{timestamp}-{logType}.log&#x60;. | [optional] 
 **ApiKey** | Pointer to **string** | API key for authentication. | [optional] 
-**Region** | Pointer to **string** | Datadog site/region for log ingestion. Valid values: US1, US3, US5, EU, AP1, AP2, US1_FED. | [optional] 
+**Region** | Pointer to **string** | Datadog site/region for log ingestion. Valid values: US1, US3, US5, EU, AP1, AP2, US1_FED. Possible values are &#x60;US1&#x60;, &#x60;US3&#x60;, &#x60;US5&#x60;, &#x60;EU&#x60;, &#x60;AP1&#x60;, &#x60;AP2&#x60;, and &#x60;US1_FED&#x60;. | [optional] 
 **RoleId** | Pointer to **string** | Unique 24-character hexadecimal string that identifies the Atlas Cloud Provider Access role. | [optional] 
 **OtelEndpoint** | Pointer to **string** | OpenTelemetry collector endpoint URL. Must be HTTPS and not exceed 2048 characters. | [optional] 
 **OtelSuppliedHeaders** | Pointer to [**[]Header**](Header.md) | HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. | [optional] 
@@ -108,6 +109,37 @@ HasBucketName returns a boolean if a field has been set.
 `func (o *LogIntegrationRequest) SetBucketNameNil()`
 
 SetBucketNameNil sets BucketName to an explicit JSON null when marshaled, overriding any value previously set with SetBucketName. Calling SetBucketName again clears the null override.
+
+### GetEventBackfill
+
+`func (o *LogIntegrationRequest) GetEventBackfill() EventBackfillRequest`
+
+GetEventBackfill returns the EventBackfill field if non-nil, zero value otherwise.
+
+### GetEventBackfillOk
+
+`func (o *LogIntegrationRequest) GetEventBackfillOk() (*EventBackfillRequest, bool)`
+
+GetEventBackfillOk returns a tuple with the EventBackfill field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEventBackfill
+
+`func (o *LogIntegrationRequest) SetEventBackfill(v EventBackfillRequest)`
+
+SetEventBackfill sets EventBackfill field to given value.
+
+### HasEventBackfill
+
+`func (o *LogIntegrationRequest) HasEventBackfill() bool`
+
+HasEventBackfill returns a boolean if a field has been set.
+
+### SetEventBackfillNil
+
+`func (o *LogIntegrationRequest) SetEventBackfillNil()`
+
+SetEventBackfillNil sets EventBackfill to an explicit JSON null when marshaled, overriding any value previously set with SetEventBackfill. Calling SetEventBackfill again clears the null override.
 
 ### GetIamRoleId
 

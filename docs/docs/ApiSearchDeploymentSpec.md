@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**InstanceSize** | **string** | Hardware specification for the Search Node instance sizes. | 
+**InstanceSize** | **string** | Hardware specification for the Search Node instance sizes. Possible values are &#x60;S10_HIGHCPU&#x60;, &#x60;S20_HIGHCPU_NVME&#x60;, &#x60;S30_HIGHCPU_NVME&#x60;, &#x60;S40_HIGHCPU_NVME&#x60;, &#x60;S50_HIGHCPU_NVME&#x60;, &#x60;S60_HIGHCPU_NVME&#x60;, &#x60;S70_HIGHCPU_NVME&#x60;, &#x60;S80_HIGHCPU_NVME&#x60;, &#x60;S30_LOWCPU_NVME&#x60;, &#x60;S40_LOWCPU_NVME&#x60;, &#x60;S50_LOWCPU_NVME&#x60;, &#x60;S60_LOWCPU_NVME&#x60;, &#x60;S70_LOWCPU_NVME&#x60;, &#x60;S80_LOWCPU_NVME&#x60;, &#x60;S90_LOWCPU_NVME&#x60;, &#x60;S100_LOWCPU_NVME&#x60;, &#x60;S110_LOWCPU_NVME&#x60;, &#x60;S120_LOWCPU_NVME&#x60;, &#x60;S130_LOWCPU_NVME&#x60;, &#x60;S135_LOWCPU_NVME&#x60;, &#x60;S140_LOWCPU_NVME&#x60;, &#x60;S40_STORAGE_NVME&#x60;, &#x60;S50_STORAGE_NVME&#x60;, &#x60;S60_STORAGE_NVME&#x60;, &#x60;S70_STORAGE_NVME&#x60;, &#x60;S80_STORAGE_NVME&#x60;, and &#x60;S90_STORAGE_NVME&#x60;. | 
 **NodeCount** | **int** | Number of Search Nodes in the cluster. | 
 
 ## Methods

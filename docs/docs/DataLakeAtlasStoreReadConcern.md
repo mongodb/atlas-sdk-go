@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Level** | Pointer to **string** | Read Concern level that specifies the consistency and availability of the data read. | [optional] 
+**Level** | Pointer to **string** | Read Concern level that specifies the consistency and availability of the data read. Possible values are &#x60;LOCAL&#x60;, &#x60;MAJORITY&#x60;, &#x60;LINEARIZABLE&#x60;, &#x60;SNAPSHOT&#x60;, and &#x60;AVAILABLE&#x60;. | [optional] 
 
 ## Methods
 

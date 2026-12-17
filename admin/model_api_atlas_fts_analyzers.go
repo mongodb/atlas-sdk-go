@@ -2,7 +2,7 @@
 
 package admin
 
-// ApiAtlasFTSAnalyzers Settings that describe one Atlas Search custom analyzer.
+// ApiAtlasFTSAnalyzers Settings that describe one MongoDB Search custom analyzer.
 type ApiAtlasFTSAnalyzers struct {
 	// Filters that examine text one character at a time and perform filtering operations.
 	CharFilters *[]any `json:"charFilters,omitempty"`

@@ -4,7 +4,7 @@ package admin
 
 // MetricIntegrationRequest Request schema for creating a metric integration.
 type MetricIntegrationRequest struct {
-	// The temporality to send to the metric integration.
+	// The temporality to send to the metric integration. Possible values are `DELTA` and `CUMULATIVE`.
 	AggregationTemporality string `json:"aggregationTemporality"`
 	// Authentication method the integration uses when exporting metrics to the endpoint. `HEADER` authenticates with the static HTTP headers provided in the `headers` field, which must be set when this value is used. `OAUTH2` acquires a bearer token from an OAuth 2.0 token endpoint using the `oauth` field.
 	AuthType string `json:"authType"`
@@ -13,12 +13,12 @@ type MetricIntegrationRequest struct {
 	// HTTP headers for authentication and configuration. Total size limit 2KB. Required when `authType` is `HEADER`.
 	// Write only field.
 	Headers *[]Header `json:"headers,omitempty"`
-	// Type of metric integration. Identifies which protocol will be used for the integration. This value cannot be modified after the integration is created.
+	// Type of metric integration. Identifies which protocol will be used for the integration. This value cannot be modified after the integration is created. Possible values are `OTEL`.
 	IntegrationType string `json:"integrationType"`
-	// Array of metric categories to export. Determines which types of metrics are sent to the integration.
+	// Array of metric categories to export. Determines which types of metrics are sent to the integration. Possible values are `ATLAS_AGENT_ENGINE`, `ATLAS_STREAM_PROCESSING`, `MONGODB_METRICS`, `HARDWARE_METRICS`, `DB_STATS`, `QUERY_SHAPE_INSIGHTS`, `SEARCH_METRICS`, and `SHARDING_METRICS`.
 	MetricSelection []string            `json:"metricSelection"`
 	Oauth           *OAuthConfigRequest `json:"oauth,omitempty"`
-	// The provider type for the metric integration. Identifies the third-party service provider.
+	// The provider type for the metric integration. Identifies the third-party service provider. Possible values are `CUSTOM`, `DATADOG`, `DYNATRACE`, and `NEW_RELIC`.
 	ProviderType string `json:"providerType"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

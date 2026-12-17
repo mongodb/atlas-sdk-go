@@ -300,13 +300,13 @@ func (r ListRateLimitsApiRequest) IpAddress(ipAddress string) ListRateLimitsApiR
 	return r
 }
 
-// Filters the returned endpoint sets by the provided endpoint set name. Multiple names may be provided, for example &#x60;/rateLimits?name&#x3D;Name1&amp;name&#x3D;Name2&#x60;. For names that use spaces, replace the space with its URL-encoded value (&#x60;%20&#x60;).
+// Filters the returned endpoint sets by the provided endpoint set name. Multiple names may be provided, for example `/rateLimits?name=Name1&name=Name2`. For names that use spaces, replace the space with its URL-encoded value (`%20`).
 func (r ListRateLimitsApiRequest) Name(name string) ListRateLimitsApiRequest {
 	r.name = &name
 	return r
 }
 
-// Filters the returned endpoint sets by the provided endpoint path. Multiple paths may be provided, for example &#x60;/rateLimits?endpointPath&#x3D;%2Fapi%2Fatlas%2Fv2%2Fclusters&amp;endpointPath&#x3D;%2Fapi%2Fatlas%2Fv2%2Fgroups%2F%7BgroupId%7D%2F&#x60;. Replace &#x60;/&#x60;, &#x60;{&#x60; and &#x60;}&#x60; with their URL-encoded values (&#x60;%2F&#x60;, &#x60;%7B&#x60; and &#x60;%7D&#x60; respectively).
+// Filters the returned endpoint sets by the provided endpoint path. Multiple paths may be provided, for example `/rateLimits?endpointPath=%2Fapi%2Fatlas%2Fv2%2Fclusters&endpointPath=%2Fapi%2Fatlas%2Fv2%2Fgroups%2F%7BgroupId%7D%2F`. Replace `/`, `{` and `}` with their URL-encoded values (`%2F`, `%7B` and `%7D` respectively).
 func (r ListRateLimitsApiRequest) EndpointPath(endpointPath string) ListRateLimitsApiRequest {
 	r.endpointPath = &endpointPath
 	return r

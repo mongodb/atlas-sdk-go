@@ -4,7 +4,7 @@ package admin
 
 // AzureKeyVault Details that define the configuration of Encryption at Rest using Azure Key Vault (AKV).
 type AzureKeyVault struct {
-	// Azure environment in which your account credentials reside.
+	// Azure environment in which your account credentials reside. Possible values are `AZURE`, `AZURE_CHINA`, and `AZURE_US_GOVERNMENT`.
 	AzureEnvironment *string `json:"azureEnvironment,omitempty"`
 	// Unique 36-hexadecimal character string that identifies an Azure application associated with your Azure Active Directory tenant.
 	ClientID *string `json:"clientID,omitempty"`

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CloudProvider** | Pointer to **string** | Cloud service provider on which Search Nodes are provisioned. | [optional] [readonly] 
-**InstanceSize** | Pointer to **string** | Hardware specification for the Search Node instance sizes. | [optional] [readonly] 
+**CloudProvider** | Pointer to **string** | Cloud service provider on which Search Nodes are provisioned. Possible values are &#x60;AWS&#x60;, &#x60;AZURE&#x60;, and &#x60;GCP&#x60;. | [optional] [readonly] 
+**InstanceSize** | Pointer to **string** | Hardware specification for the Search Node instance sizes. Possible values are &#x60;S10_HIGHCPU&#x60;, &#x60;S20_HIGHCPU_NVME&#x60;, &#x60;S30_HIGHCPU_NVME&#x60;, &#x60;S40_HIGHCPU_NVME&#x60;, &#x60;S50_HIGHCPU_NVME&#x60;, &#x60;S60_HIGHCPU_NVME&#x60;, &#x60;S70_HIGHCPU_NVME&#x60;, &#x60;S80_HIGHCPU_NVME&#x60;, &#x60;S30_LOWCPU_NVME&#x60;, &#x60;S40_LOWCPU_NVME&#x60;, &#x60;S50_LOWCPU_NVME&#x60;, &#x60;S60_LOWCPU_NVME&#x60;, &#x60;S70_LOWCPU_NVME&#x60;, &#x60;S80_LOWCPU_NVME&#x60;, &#x60;S90_LOWCPU_NVME&#x60;, &#x60;S100_LOWCPU_NVME&#x60;, &#x60;S110_LOWCPU_NVME&#x60;, &#x60;S120_LOWCPU_NVME&#x60;, &#x60;S130_LOWCPU_NVME&#x60;, &#x60;S135_LOWCPU_NVME&#x60;, &#x60;S140_LOWCPU_NVME&#x60;, &#x60;S40_STORAGE_NVME&#x60;, &#x60;S50_STORAGE_NVME&#x60;, &#x60;S60_STORAGE_NVME&#x60;, &#x60;S70_STORAGE_NVME&#x60;, &#x60;S80_STORAGE_NVME&#x60;, and &#x60;S90_STORAGE_NVME&#x60;. | [optional] [readonly] 
 **NodeCount** | Pointer to **int** | Number of Search Nodes for this configuration. | [optional] [readonly] 
 **RegionName** | Pointer to **string** | Cloud provider region where Search Nodes are provisioned. | [optional] [readonly] 
 **ShardId** | Pointer to **string** | Shard that owns this Search Node configuration. | [optional] [readonly] 

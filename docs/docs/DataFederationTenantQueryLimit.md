@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **LastModifiedDate** | Pointer to **time.Time** | Only used for Data Federation limits. Timestamp that indicates when this usage limit was last modified. This field uses the ISO 8601 timestamp format in UTC. | [optional] [readonly] 
 **MaximumLimit** | Pointer to **int64** | Maximum value of the limit. | [optional] [readonly] 
 **Name** | **string** | Human-readable label that identifies the user-managed limit to modify. | [readonly] 
-**OverrunPolicy** | Pointer to **string** | Only used for Data Federation limits. Action to take when the usage limit is exceeded. If limit span is set to QUERY, this is ignored because MongoDB Cloud stops the query when it exceeds the usage limit. | [optional] 
+**OverrunPolicy** | Pointer to **string** | Only used for Data Federation limits. Action to take when the usage limit is exceeded. If limit span is set to QUERY, this is ignored because MongoDB Cloud stops the query when it exceeds the usage limit. Possible values are &#x60;BLOCK&#x60; and &#x60;BLOCK_AND_KILL&#x60;. | [optional] 
 **TenantName** | Pointer to **string** | Human-readable label that identifies the Federated Database Instance. If specified, the usage limit is for the specified federated database instance only. If omitted, the usage limit is for all federated database instances in the project. | [optional] [readonly] 
 **Value** | **int64** | Amount to set the limit to. | 
 

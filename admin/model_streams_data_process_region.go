@@ -4,12 +4,12 @@ package admin
 
 // StreamsDataProcessRegion Information about the cloud provider region in which MongoDB Cloud processes the stream.
 type StreamsDataProcessRegion struct {
-	// Human-readable label that identifies the cloud provider.
+	// Human-readable label that identifies the cloud provider. Possible values are `AWS`, `GCP`, `AZURE`, `TENANT`, and `SERVERLESS`.
 	CloudProvider string `json:"cloudProvider"`
 	// List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.
 	// Read only field.
 	Links *[]Link `json:"links,omitempty"`
-	// Name of the cloud provider region hosting Atlas Stream Processing.
+	// Name of the cloud provider region hosting Atlas Stream Processing. Possible values are `SYDNEY_AUS`, `MUMBAI_IND`, `FRANKFURT_DEU`, `DUBLIN_IRL`, `LONDON_GBR`, `VIRGINIA_USA`, `OHIO_USA`, `OREGON_USA`, `SAOPAULO_BRA`, `MONTREAL_CAN`, `TOKYO_JPN`, `SINGAPORE_SGP`, `PARIS_FRA`, `SEOUL_KOR`, `eastus`, `westus`, `eastus2`, `westeurope`, `brazilsouth`, `australiaeast`, `northeurope`, `eastasia`, `southeastasia`, `US_CENTRAL1`, `EUROPE_WEST1`, `US_EAST4`, `US_WEST1`, and `ASIA_SOUTH1`.
 	Region string `json:"region"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

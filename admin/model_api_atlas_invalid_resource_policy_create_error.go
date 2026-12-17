@@ -4,7 +4,7 @@ package admin
 
 // ApiAtlasInvalidResourcePolicyCreateError struct for ApiAtlasInvalidResourcePolicyCreateError
 type ApiAtlasInvalidResourcePolicyCreateError struct {
-	// Human-readable label that displays the type of an error.
+	// Human-readable label that displays the type of an error. Possible values are `POLICY_PARSING_ERROR`, `POLICY_HAS_FAILED_VALIDATIONS`, `POLICY_HAS_INVALID_PRINCIPAL`, `POLICY_HAS_BODY_EXCEEDING_MAX_SIZE`, and `POLICY_HAS_UNEXPECTED_ENTITIES`.
 	ErrorType *string `json:"errorType,omitempty"`
 	// List of invalid policies containing details of their validation errors.
 	// Read only field.

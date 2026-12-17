@@ -64,11 +64,11 @@ type CloudBackupsAPI interface {
 	/*
 		CreateBackupPrivateEndpoint Create One Object Storage Private Endpoint for Cloud Backups for One Cloud Provider in One Project
 
-		Creates a private endpoint in the specified region for secure, private connectivity between Atlas and cloud provider object storage services for backup operations.
+		Creates a private endpoint in the specified region for secure, private connectivity between Atlas and cloud provider object storage services for backup operations. The AZURE value is in limited early access: the capability is enabled per project via a feature flag and is not generally available. Contact MongoDB to become an early adopter.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-		@param cloudProvider Human-readable label that identifies the cloud provider for the private endpoint to create.
+		@param cloudProvider Human-readable label that identifies the cloud provider for the private endpoint to create. Possible values are `AWS` and `AZURE`.
 		@param objectStoragePrivateEndpointRequest Creates a private endpoint in the specified region for object storage backup operations.
 		@return CreateBackupPrivateEndpointApiRequest
 	*/
@@ -163,11 +163,11 @@ type CloudBackupsAPI interface {
 	/*
 		DeleteBackupPrivateEndpoint Delete One Object Storage Private Endpoint for Cloud Backups for One Cloud Provider from One Project
 
-		Deletes one private endpoint, identified by its ID, for object storage backup operations.
+		Deletes one private endpoint, identified by its ID, for object storage backup operations. The AZURE value is in limited early access: the capability is enabled per project via a feature flag and is not generally available. Contact MongoDB to become an early adopter.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-		@param cloudProvider Human-readable label that identifies the cloud provider of the private endpoint to delete.
+		@param cloudProvider Human-readable label that identifies the cloud provider of the private endpoint to delete. Possible values are `AWS` and `AZURE`.
 		@param endpointId Unique 24-hexadecimal digit string that identifies the private endpoint to delete.
 		@return DeleteBackupPrivateEndpointApiRequest
 	*/
@@ -334,11 +334,11 @@ type CloudBackupsAPI interface {
 	/*
 		GetBackupPrivateEndpoint Return One Object Storage Private Endpoint for Cloud Backups for One Cloud Provider in One Project
 
-		Returns one private endpoint, identified by its ID, for object storage backup operations.
+		Returns one private endpoint, identified by its ID, for object storage backup operations. The AZURE value is in limited early access: the capability is enabled per project via a feature flag and is not generally available. Contact MongoDB to become an early adopter.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-		@param cloudProvider Human-readable label that identifies the cloud provider of the private endpoint.
+		@param cloudProvider Human-readable label that identifies the cloud provider of the private endpoint. Possible values are `AWS` and `AZURE`.
 		@param endpointId Unique 24-hexadecimal digit string that identifies the private endpoint.
 		@return GetBackupPrivateEndpointApiRequest
 	*/
@@ -633,11 +633,11 @@ type CloudBackupsAPI interface {
 	/*
 		ListBackupPrivateEndpoints Return Object Storage Private Endpoints for Cloud Backups for One Cloud Provider in One Project
 
-		Returns the private endpoints of the specified cloud provider for object storage backup operations.
+		Returns the private endpoints of the specified cloud provider for object storage backup operations. The AZURE value is in limited early access: the capability is enabled per project via a feature flag and is not generally available. Contact MongoDB to become an early adopter.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-		@param cloudProvider Human-readable label that identifies the cloud provider for the private endpoints to return.
+		@param cloudProvider Human-readable label that identifies the cloud provider for the private endpoints to return. Possible values are `AWS` and `AZURE`.
 		@return ListBackupPrivateEndpointsApiRequest
 	*/
 	ListBackupPrivateEndpoints(ctx context.Context, groupId string, cloudProvider string) ListBackupPrivateEndpointsApiRequest
@@ -877,7 +877,7 @@ type CloudBackupsAPI interface {
 	/*
 		UpdateBackupExportBucket Update One Export Bucket Private Networking Settings
 
-		Updates the private networking settings for one snapshot export bucket in the specified project.
+		Updates the private networking settings for one snapshot export bucket in the specified project. The AZURE value is in limited early access: the capability is enabled per project via a feature flag and is not generally available. Contact MongoDB to become an early adopter.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
@@ -897,7 +897,7 @@ type CloudBackupsAPI interface {
 	UpdateBackupExportBucketWithParams(ctx context.Context, args *UpdateBackupExportBucketApiParams) UpdateBackupExportBucketApiRequest
 
 	// Method available only for mocking purposes
-	UpdateBackupExportBucketExecute(r UpdateBackupExportBucketApiRequest) (*DiskBackupSnapshotAWSExportBucketResponse, *http.Response, error)
+	UpdateBackupExportBucketExecute(r UpdateBackupExportBucketApiRequest) (*DiskBackupSnapshotExportBucketResponse, *http.Response, error)
 
 	/*
 		UpdateBackupSchedule Update Cloud Backup Schedule for One Cluster
@@ -1271,11 +1271,11 @@ func (r CreateBackupPrivateEndpointApiRequest) Execute() (*ObjectStoragePrivateE
 /*
 CreateBackupPrivateEndpoint Create One Object Storage Private Endpoint for Cloud Backups for One Cloud Provider in One Project
 
-Creates a private endpoint in the specified region for secure, private connectivity between Atlas and cloud provider object storage services for backup operations.
+Creates a private endpoint in the specified region for secure, private connectivity between Atlas and cloud provider object storage services for backup operations. The AZURE value is in limited early access: the capability is enabled per project via a feature flag and is not generally available. Contact MongoDB to become an early adopter.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-	@param cloudProvider Human-readable label that identifies the cloud provider for the private endpoint to create.
+	@param cloudProvider Human-readable label that identifies the cloud provider for the private endpoint to create. Possible values are `AWS` and `AZURE`.
 	@return CreateBackupPrivateEndpointApiRequest
 */
 func (a *CloudBackupsAPIService) CreateBackupPrivateEndpoint(ctx context.Context, groupId string, cloudProvider string, objectStoragePrivateEndpointRequest *ObjectStoragePrivateEndpointRequest) CreateBackupPrivateEndpointApiRequest {
@@ -1811,11 +1811,11 @@ func (r DeleteBackupPrivateEndpointApiRequest) Execute() (*http.Response, error)
 /*
 DeleteBackupPrivateEndpoint Delete One Object Storage Private Endpoint for Cloud Backups for One Cloud Provider from One Project
 
-Deletes one private endpoint, identified by its ID, for object storage backup operations.
+Deletes one private endpoint, identified by its ID, for object storage backup operations. The AZURE value is in limited early access: the capability is enabled per project via a feature flag and is not generally available. Contact MongoDB to become an early adopter.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-	@param cloudProvider Human-readable label that identifies the cloud provider of the private endpoint to delete.
+	@param cloudProvider Human-readable label that identifies the cloud provider of the private endpoint to delete. Possible values are `AWS` and `AZURE`.
 	@param endpointId Unique 24-hexadecimal digit string that identifies the private endpoint to delete.
 	@return DeleteBackupPrivateEndpointApiRequest
 */
@@ -2665,11 +2665,11 @@ func (r GetBackupPrivateEndpointApiRequest) Execute() (*ObjectStoragePrivateEndp
 /*
 GetBackupPrivateEndpoint Return One Object Storage Private Endpoint for Cloud Backups for One Cloud Provider in One Project
 
-Returns one private endpoint, identified by its ID, for object storage backup operations.
+Returns one private endpoint, identified by its ID, for object storage backup operations. The AZURE value is in limited early access: the capability is enabled per project via a feature flag and is not generally available. Contact MongoDB to become an early adopter.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-	@param cloudProvider Human-readable label that identifies the cloud provider of the private endpoint.
+	@param cloudProvider Human-readable label that identifies the cloud provider of the private endpoint. Possible values are `AWS` and `AZURE`.
 	@param endpointId Unique 24-hexadecimal digit string that identifies the private endpoint.
 	@return GetBackupPrivateEndpointApiRequest
 */
@@ -4215,7 +4215,7 @@ func (a *CloudBackupsAPIService) ListBackupExportsWithParams(ctx context.Context
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListBackupExportsApiRequest) IncludeCount(includeCount bool) ListBackupExportsApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -4392,7 +4392,7 @@ func (a *CloudBackupsAPIService) ListBackupPrivateEndpointsWithParams(ctx contex
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListBackupPrivateEndpointsApiRequest) IncludeCount(includeCount bool) ListBackupPrivateEndpointsApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -4417,11 +4417,11 @@ func (r ListBackupPrivateEndpointsApiRequest) Execute() (*PaginatedApiAtlasObjec
 /*
 ListBackupPrivateEndpoints Return Object Storage Private Endpoints for Cloud Backups for One Cloud Provider in One Project
 
-Returns the private endpoints of the specified cloud provider for object storage backup operations.
+Returns the private endpoints of the specified cloud provider for object storage backup operations. The AZURE value is in limited early access: the capability is enabled per project via a feature flag and is not generally available. Contact MongoDB to become an early adopter.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-	@param cloudProvider Human-readable label that identifies the cloud provider for the private endpoints to return.
+	@param cloudProvider Human-readable label that identifies the cloud provider for the private endpoints to return. Possible values are `AWS` and `AZURE`.
 	@return ListBackupPrivateEndpointsApiRequest
 */
 func (a *CloudBackupsAPIService) ListBackupPrivateEndpoints(ctx context.Context, groupId string, cloudProvider string) ListBackupPrivateEndpointsApiRequest {
@@ -4569,7 +4569,7 @@ func (a *CloudBackupsAPIService) ListBackupRestoreJobsWithParams(ctx context.Con
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListBackupRestoreJobsApiRequest) IncludeCount(includeCount bool) ListBackupRestoreJobsApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -4878,7 +4878,7 @@ func (a *CloudBackupsAPIService) ListBackupSnapshotDatabasesWithParams(ctx conte
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListBackupSnapshotDatabasesApiRequest) IncludeCount(includeCount bool) ListBackupSnapshotDatabasesApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -5073,7 +5073,7 @@ func (a *CloudBackupsAPIService) ListBackupSnapshotsWithParams(ctx context.Conte
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListBackupSnapshotsApiRequest) IncludeCount(includeCount bool) ListBackupSnapshotsApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -5091,19 +5091,19 @@ func (r ListBackupSnapshotsApiRequest) PageNum(pageNum int) ListBackupSnapshotsA
 	return r
 }
 
-// Desired point in time, expressed as the number of seconds that have elapsed since the UNIX epoch. If specified, returns the closest snapshot created before that point in time. Mutually exclusive with &#x60;oplogTs&#x60; and &#x60;oplogInc&#x60;.
+// Desired point in time, expressed as the number of seconds that have elapsed since the UNIX epoch. If specified, returns the closest snapshot created before that point in time. Mutually exclusive with `oplogTs` and `oplogInc`.
 func (r ListBackupSnapshotsApiRequest) PointInTimeUtcSeconds(pointInTimeUtcSeconds int64) ListBackupSnapshotsApiRequest {
 	r.pointInTimeUtcSeconds = &pointInTimeUtcSeconds
 	return r
 }
 
-// Oplog timestamp that represents the desired point in time. This is the first part of an Oplog timestamp. Must be used with &#x60;oplogInc&#x60;. Mutually exclusive with &#x60;pointInTimeUtcSeconds&#x60;.
+// Oplog timestamp that represents the desired point in time. This is the first part of an Oplog timestamp. Must be used with `oplogInc`. Mutually exclusive with `pointInTimeUtcSeconds`.
 func (r ListBackupSnapshotsApiRequest) OplogTs(oplogTs int64) ListBackupSnapshotsApiRequest {
 	r.oplogTs = &oplogTs
 	return r
 }
 
-// Oplog operation number that represents the desired point in time. This is the second part of an Oplog timestamp. Must be used with &#x60;oplogTs&#x60;. Mutually exclusive with &#x60;pointInTimeUtcSeconds&#x60;.
+// Oplog operation number that represents the desired point in time. This is the second part of an Oplog timestamp. Must be used with `oplogTs`. Mutually exclusive with `pointInTimeUtcSeconds`.
 func (r ListBackupSnapshotsApiRequest) OplogInc(oplogInc int64) ListBackupSnapshotsApiRequest {
 	r.oplogInc = &oplogInc
 	return r
@@ -5435,7 +5435,7 @@ func (a *CloudBackupsAPIService) ListExportBucketsWithParams(ctx context.Context
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListExportBucketsApiRequest) IncludeCount(includeCount bool) ListExportBucketsApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -5624,19 +5624,19 @@ func (r ListRestoreJobCollectionsApiRequest) PageNum(pageNum int) ListRestoreJob
 	return r
 }
 
-// Collection-level state to filter by.
+// Collection-level state to filter by. Possible values are `NOT_STARTED`, `IN_PROGRESS`, `FINALIZING`, `NOT_FOUND`, `UNSUPPORTED`, `SUCCESSFUL`, `ROLLBACK`, `NOT_RESTORED`, and `FAILED`.
 func (r ListRestoreJobCollectionsApiRequest) State(state string) ListRestoreJobCollectionsApiRequest {
 	r.state = &state
 	return r
 }
 
-// Source namespace to filter by (e.g. &#x60;db.collection&#x60;).
+// Source namespace to filter by (e.g. `db.collection`).
 func (r ListRestoreJobCollectionsApiRequest) SourceNamespace(sourceNamespace string) ListRestoreJobCollectionsApiRequest {
 	r.sourceNamespace = &sourceNamespace
 	return r
 }
 
-// Target namespace to filter by (e.g. &#x60;db.collection&#x60;).
+// Target namespace to filter by (e.g. `db.collection`).
 func (r ListRestoreJobCollectionsApiRequest) TargetNamespace(targetNamespace string) ListRestoreJobCollectionsApiRequest {
 	r.targetNamespace = &targetNamespace
 	return r
@@ -5818,7 +5818,7 @@ func (a *CloudBackupsAPIService) ListSnapshotDatabaseCollectionsWithParams(ctx c
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListSnapshotDatabaseCollectionsApiRequest) IncludeCount(includeCount bool) ListSnapshotDatabaseCollectionsApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -6145,14 +6145,14 @@ func (a *CloudBackupsAPIService) UpdateBackupExportBucketWithParams(ctx context.
 	}
 }
 
-func (r UpdateBackupExportBucketApiRequest) Execute() (*DiskBackupSnapshotAWSExportBucketResponse, *http.Response, error) {
+func (r UpdateBackupExportBucketApiRequest) Execute() (*DiskBackupSnapshotExportBucketResponse, *http.Response, error) {
 	return r.ApiService.UpdateBackupExportBucketExecute(r)
 }
 
 /*
 UpdateBackupExportBucket Update One Export Bucket Private Networking Settings
 
-Updates the private networking settings for one snapshot export bucket in the specified project.
+Updates the private networking settings for one snapshot export bucket in the specified project. The AZURE value is in limited early access: the capability is enabled per project via a feature flag and is not generally available. Contact MongoDB to become an early adopter.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
@@ -6171,13 +6171,13 @@ func (a *CloudBackupsAPIService) UpdateBackupExportBucket(ctx context.Context, g
 
 // UpdateBackupExportBucketExecute executes the request
 //
-//	@return DiskBackupSnapshotAWSExportBucketResponse
-func (a *CloudBackupsAPIService) UpdateBackupExportBucketExecute(r UpdateBackupExportBucketApiRequest) (*DiskBackupSnapshotAWSExportBucketResponse, *http.Response, error) {
+//	@return DiskBackupSnapshotExportBucketResponse
+func (a *CloudBackupsAPIService) UpdateBackupExportBucketExecute(r UpdateBackupExportBucketApiRequest) (*DiskBackupSnapshotExportBucketResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPatch
 		localVarPostBody    any
 		formFiles           []formFile
-		localVarReturnValue *DiskBackupSnapshotAWSExportBucketResponse
+		localVarReturnValue *DiskBackupSnapshotExportBucketResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CloudBackupsAPIService.UpdateBackupExportBucket")

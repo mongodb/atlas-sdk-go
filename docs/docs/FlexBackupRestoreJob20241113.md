@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DeliveryType** | Pointer to **string** | Means by which this resource returns the snapshot to the requesting MongoDB Cloud user. | [optional] [readonly] 
+**DeliveryType** | Pointer to **string** | Means by which this resource returns the snapshot to the requesting MongoDB Cloud user. Possible values are &#x60;RESTORE&#x60; and &#x60;DOWNLOAD&#x60;. | [optional] [readonly] 
 **ExpirationDate** | Pointer to **time.Time** | Date and time when the download link no longer works. This parameter expresses its value in the ISO 8601 timestamp format in UTC. | [optional] [readonly] 
 **Id** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies the restore job. | [optional] [readonly] 
 **InstanceName** | Pointer to **string** | Human-readable label that identifies the source instance. | [optional] [readonly] 
@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **SnapshotFinishedDate** | Pointer to **time.Time** | Date and time when MongoDB Cloud completed writing this snapshot. This parameter expresses its value in the ISO 8601 timestamp format in UTC. | [optional] [readonly] 
 **SnapshotId** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies the snapshot to restore. | [optional] [readonly] 
 **SnapshotUrl** | Pointer to **string** | Internet address from which you can download the compressed snapshot files. The resource returns this parameter when  &#x60;\&quot;deliveryType\&quot; : \&quot;DOWNLOAD\&quot;&#x60;. | [optional] [readonly] 
-**Status** | Pointer to **string** | Phase of the restore workflow for this job at the time this resource made this request. | [optional] [readonly] 
+**Status** | Pointer to **string** | Phase of the restore workflow for this job at the time this resource made this request. Possible values are &#x60;PENDING&#x60;, &#x60;QUEUED&#x60;, &#x60;RUNNING&#x60;, &#x60;FAILED&#x60;, and &#x60;COMPLETED&#x60;. | [optional] [readonly] 
 **TargetDeploymentItemName** | Pointer to **string** | Human-readable label that identifies the instance or cluster on the target project to which you want to restore the snapshot. You can restore the snapshot to another flex or dedicated cluster tier. | [optional] [readonly] 
 **TargetProjectId** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies the project that contains the instance or cluster to which you want to restore the snapshot. | [optional] [readonly] 
 

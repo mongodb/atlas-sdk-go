@@ -10,7 +10,7 @@ type SchemaAdvisorItemRecommendation struct {
 	// Description of the specified recommendation.
 	// Read only field.
 	Description *string `json:"description,omitempty"`
-	// Type of recommendation.
+	// Type of recommendation. Possible values are `REDUCE_LOOKUP_OPS`, `AVOID_UNBOUNDED_ARRAY`, `REDUCE_DOCUMENT_SIZE`, `REMOVE_UNNECESSARY_INDEXES`, `REDUCE_NUMBER_OF_NAMESPACES`, `OPTIMIZE_CASE_INSENSITIVE_REGEX_QUERIES`, and `OPTIMIZE_TEXT_QUERIES`.
 	// Read only field.
 	Recommendation *string `json:"recommendation,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).

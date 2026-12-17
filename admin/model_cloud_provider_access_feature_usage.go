@@ -4,7 +4,7 @@ package admin
 
 // CloudProviderAccessFeatureUsage MongoDB Cloud features associated with this Amazon Web Services (AWS) Identity and Access Management (IAM) role.
 type CloudProviderAccessFeatureUsage struct {
-	// Human-readable label that describes one MongoDB Cloud feature linked to this Amazon Web Services (AWS) Identity and Access Management (IAM) role.
+	// Human-readable label that describes one MongoDB Cloud feature linked to this Amazon Web Services (AWS) Identity and Access Management (IAM) role. Possible values are `ATLAS_DATA_LAKE`, `ENCRYPTION_AT_REST`, `EXPORT_SNAPSHOT`, `PUSH_BASED_LOG_EXPORT`, `ATLAS_LOG_INTEGRATION`, and `OBJECT_STORAGE_PRIVATE_ENDPOINT`.
 	// Read only field.
 	FeatureType *string                                       `json:"featureType,omitempty"`
 	FeatureId   *BaseCloudProviderAccessFeatureUsageFeatureId `json:"featureId,omitempty"`

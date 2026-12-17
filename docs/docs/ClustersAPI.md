@@ -180,7 +180,7 @@ Name | Type | Description  | Notes
 
  **clusterDescription20240805** | [**ClusterDescription20240805**](ClusterDescription20240805.md) | Cluster to create in this project. | 
  **useEffectiveInstanceFields** | **bool** | Controls how hardware specification fields are returned in the response after cluster creation. When set to true, returns the original client-specified values and provides separate effective fields showing current operational values. When false (default), hardware specification fields show current operational values directly. Primarily used for autoscaling compatibility. | [default to false]
- **useEffectiveFieldsReplicationSpecs** | **bool** | Controls how &#x60;replicationSpecs&#x60; fields are returned in the response. When set to &#x60;true&#x60;, stores the client&#39;s view of &#x60;replicationSpecs&#x60; and returns it in &#x60;replicationSpecs&#x60;, while the actual cluster state (including auto-scaled hardware and auto-added shards) is returned in &#x60;effectiveReplicationSpecs&#x60;. When &#x60;false&#x60; (default), &#x60;replicationSpecs&#x60; contains the actual cluster state. | [default to false]
+ **useEffectiveFieldsReplicationSpecs** | **bool** | Controls how `replicationSpecs` fields are returned in the response. When set to `true`, stores the client's view of `replicationSpecs` and returns it in `replicationSpecs`, while the actual cluster state (including auto-scaled hardware and auto-added shards) is returned in `effectiveReplicationSpecs`. When `false` (default), `replicationSpecs` contains the actual cluster state. | [default to false]
 
 ### Return type
 
@@ -350,7 +350,7 @@ Name | Type | Description  | Notes
 
 
  **useEffectiveInstanceFields** | **bool** | Controls how hardware specification fields are returned in the response. When set to true, returns the original client-specified values and provides separate effective fields showing current operational values. When false (default), hardware specification fields show current operational values directly. Primarily used for autoscaling compatibility. | [default to false]
- **useEffectiveFieldsReplicationSpecs** | **bool** | Controls how &#x60;replicationSpecs&#x60; are returned in the response. When set to &#x60;true&#x60;, returns the client-specified view in &#x60;replicationSpecs&#x60; and the actual cluster state in &#x60;effectiveReplicationSpecs&#x60;. When &#x60;false&#x60; (default), &#x60;replicationSpecs&#x60; contains the actual cluster state. | [default to false]
+ **useEffectiveFieldsReplicationSpecs** | **bool** | Controls how `replicationSpecs` are returned in the response. When set to `true`, returns the client-specified view in `replicationSpecs` and the actual cluster state in `effectiveReplicationSpecs`. When `false` (default), `replicationSpecs` contains the actual cluster state. | [default to false]
 
 ### Return type
 
@@ -843,7 +843,7 @@ Other parameters are passed through a pointer to a apiListClusterDetailsRequest 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **includeCount** | **bool** | Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation. | [default to true]
+ **includeCount** | **bool** | Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation. | [default to true]
  **itemsPerPage** | **int** | Number of items that the response returns per page. | [default to 100]
  **pageNum** | **int** | Number of the page that displays the current set of the total objects that the response returns. | [default to 1]
 
@@ -931,7 +931,7 @@ Other parameters are passed through a pointer to a apiListClusterProviderRegions
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **includeCount** | **bool** | Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation. | [default to true]
+ **includeCount** | **bool** | Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation. | [default to true]
  **itemsPerPage** | **int** | Number of items that the response returns per page. | [default to 100]
  **pageNum** | **int** | Number of the page that displays the current set of the total objects that the response returns. | [default to 1]
  **providers** | **[]string** | Cloud providers whose regions to retrieve. When you specify multiple providers, the response can return only tiers and regions that support multi-cloud clusters. | 
@@ -1021,7 +1021,7 @@ Other parameters are passed through a pointer to a apiListClustersRequest struct
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **includeCount** | **bool** | Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation. | [default to true]
+ **includeCount** | **bool** | Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation. | [default to true]
  **itemsPerPage** | **int** | Number of items that the response returns per page. | [default to 100]
  **pageNum** | **int** | Number of the page that displays the current set of the total objects that the response returns. | [default to 1]
  **includeDeletedWithRetainedBackups** | **bool** | Flag that indicates whether to return Clusters with retain backups. | [default to false]
@@ -1522,8 +1522,8 @@ Name | Type | Description  | Notes
 
 
  **clusterDescription20240805** | [**ClusterDescription20240805**](ClusterDescription20240805.md) | Cluster to update in the specified project. | 
- **useEffectiveInstanceFields** | **bool** | Controls how hardware specification fields are returned in the response after cluster updates. When set to true, returns the original client-specified values and provides separate effective fields showing current operational values. When false (default), hardware specification fields show current operational values directly. Note: When using this header with autoscaling enabled, MongoDB ignores &#x60;replicationSpecs&#x60; changes during updates. To intentionally override the &#x60;replicationSpecs&#x60;, disable this header. | [default to false]
- **useEffectiveFieldsReplicationSpecs** | **bool** | Controls how &#x60;replicationSpecs&#x60; fields are returned in the response. When set to &#x60;true&#x60;, stores the client&#39;s view of &#x60;replicationSpecs&#x60; and returns it in &#x60;replicationSpecs&#x60;, while the actual cluster state (including auto-scaled hardware and auto-added shards) is returned in &#x60;effectiveReplicationSpecs&#x60;. When &#x60;false&#x60; (default), &#x60;replicationSpecs&#x60; contains the actual cluster state. | [default to false]
+ **useEffectiveInstanceFields** | **bool** | Controls how hardware specification fields are returned in the response after cluster updates. When set to true, returns the original client-specified values and provides separate effective fields showing current operational values. When false (default), hardware specification fields show current operational values directly. Note: When using this header with autoscaling enabled, MongoDB ignores `replicationSpecs` changes during updates. To intentionally override the `replicationSpecs`, disable this header. | [default to false]
+ **useEffectiveFieldsReplicationSpecs** | **bool** | Controls how `replicationSpecs` fields are returned in the response. When set to `true`, stores the client's view of `replicationSpecs` and returns it in `replicationSpecs`, while the actual cluster state (including auto-scaled hardware and auto-added shards) is returned in `effectiveReplicationSpecs`. When `false` (default), `replicationSpecs` contains the actual cluster state. | [default to false]
 
 ### Return type
 
@@ -1608,7 +1608,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **adaptiveSettingsUpdateRequest** | [**AdaptiveSettingsUpdateRequest**](AdaptiveSettingsUpdateRequest.md) | Adaptive Settings overrides to apply to the specified cluster. The supplied &#x60;adaptiveSettingsOverrides&#x60; map fully replaces the existing overrides: any override omitted from the map returns to its Atlas-managed default. Omitting the &#x60;adaptiveSettingsOverrides&#x60; field entirely preserves the existing overrides, an empty map clears all overrides, and &#x60;null&#x60; resets the field and omits it from responses until it is set again. | 
+ **adaptiveSettingsUpdateRequest** | [**AdaptiveSettingsUpdateRequest**](AdaptiveSettingsUpdateRequest.md) | Adaptive Settings overrides to apply to the specified cluster. The supplied `adaptiveSettingsOverrides` map fully replaces the existing overrides: any override omitted from the map returns to its Atlas-managed default. Omitting the `adaptiveSettingsOverrides` field entirely preserves the existing overrides, an empty map clears all overrides, and `null` resets the field and omits it from responses until it is set again. | 
 
 ### Return type
 
@@ -1943,7 +1943,7 @@ Name | Type | Description  | Notes
 
  **clusterConfigurationValidation** | [**ClusterConfigurationValidation**](ClusterConfigurationValidation.md) | Cluster configuration to validate. | 
  **useEffectiveInstanceFields** | **bool** | When true, hardware specification fields for autoscaling-enabled clusters are resolved to their effective (current operational) values before validating an edit. When false (default), the client-specified values are validated. Set this to match the header sent on the corresponding cluster update. | [default to false]
- **useEffectiveFieldsReplicationSpecs** | **bool** | Controls how &#x60;replicationSpecs&#x60; are interpreted for auto-sharded clusters when validating an edit. When false (default), &#x60;replicationSpecs&#x60; is treated as the actual cluster state. | [default to false]
+ **useEffectiveFieldsReplicationSpecs** | **bool** | Controls how `replicationSpecs` are interpreted for auto-sharded clusters when validating an edit. When false (default), `replicationSpecs` is treated as the actual cluster state. | [default to false]
 
 ### Return type
 

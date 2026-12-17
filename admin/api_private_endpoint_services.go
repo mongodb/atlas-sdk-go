@@ -18,7 +18,7 @@ type PrivateEndpointServicesAPI interface {
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-		@param cloudProvider Cloud service provider that manages this private endpoint.
+		@param cloudProvider Cloud service provider that manages this private endpoint. Possible values are `AWS`, `AZURE`, and `GCP`.
 		@param endpointServiceId Unique 24-hexadecimal digit string that identifies the private endpoint service for which you want to create a private endpoint.
 		@param createEndpointRequest Creates one private endpoint for the specified cloud service provider.
 		@return CreatePrivateEndpointApiRequest
@@ -68,7 +68,7 @@ type PrivateEndpointServicesAPI interface {
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-		@param cloudProvider Cloud service provider that manages this private endpoint.
+		@param cloudProvider Cloud service provider that manages this private endpoint. Possible values are `AWS`, `AZURE`, and `GCP`.
 		@param endpointId Unique string that identifies the private endpoint you want to delete. The format of the `endpointId` parameter differs for AWS and Azure. You must URL encode the `endpointId` for Azure private endpoints.
 		@param endpointServiceId Unique 24-hexadecimal digit string that identifies the private endpoint service from which you want to delete a private endpoint.
 		@return DeletePrivateEndpointApiRequest
@@ -94,7 +94,7 @@ type PrivateEndpointServicesAPI interface {
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-		@param cloudProvider Cloud service provider that manages this private endpoint service.
+		@param cloudProvider Cloud service provider that manages this private endpoint service. Possible values are `AWS`, `AZURE`, and `GCP`.
 		@param endpointServiceId Unique 24-hexadecimal digit string that identifies the private endpoint service that you want to delete.
 		@return DeletePrivateEndpointServiceApiRequest
 	*/
@@ -119,7 +119,7 @@ type PrivateEndpointServicesAPI interface {
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-		@param cloudProvider Cloud service provider that manages this private endpoint.
+		@param cloudProvider Cloud service provider that manages this private endpoint. Possible values are `AWS`, `AZURE`, and `GCP`.
 		@param endpointId Unique string that identifies the private endpoint you want to return. The format of the `endpointId` parameter differs for AWS and Azure. You must URL encode the `endpointId` for Azure private endpoints.
 		@param endpointServiceId Unique 24-hexadecimal digit string that identifies the private endpoint service for which you want to return a private endpoint.
 		@return GetPrivateEndpointApiRequest
@@ -145,7 +145,7 @@ type PrivateEndpointServicesAPI interface {
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-		@param cloudProvider Cloud service provider that manages this private endpoint service.
+		@param cloudProvider Cloud service provider that manages this private endpoint service. Possible values are `AWS`, `AZURE`, and `GCP`.
 		@param endpointServiceId Unique 24-hexadecimal digit string that identifies the private endpoint service that you want to return.
 		@return GetPrivateEndpointServiceApiRequest
 	*/
@@ -193,7 +193,7 @@ type PrivateEndpointServicesAPI interface {
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-		@param cloudProvider Cloud service provider that manages this private endpoint service.
+		@param cloudProvider Cloud service provider that manages this private endpoint service. Possible values are `AWS`, `AZURE`, and `GCP`.
 		@return ListPrivateEndpointServiceApiRequest
 	*/
 	ListPrivateEndpointService(ctx context.Context, groupId string, cloudProvider string) ListPrivateEndpointServiceApiRequest
@@ -301,7 +301,7 @@ Creates one private endpoint for the specified cloud service provider. This clou
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-	@param cloudProvider Cloud service provider that manages this private endpoint.
+	@param cloudProvider Cloud service provider that manages this private endpoint. Possible values are `AWS`, `AZURE`, and `GCP`.
 	@param endpointServiceId Unique 24-hexadecimal digit string that identifies the private endpoint service for which you want to create a private endpoint.
 	@return CreatePrivateEndpointApiRequest
 */
@@ -577,7 +577,7 @@ Removes one private endpoint from the specified project and private endpoint ser
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-	@param cloudProvider Cloud service provider that manages this private endpoint.
+	@param cloudProvider Cloud service provider that manages this private endpoint. Possible values are `AWS`, `AZURE`, and `GCP`.
 	@param endpointId Unique string that identifies the private endpoint you want to delete. The format of the `endpointId` parameter differs for AWS and Azure. You must URL encode the `endpointId` for Azure private endpoints.
 	@param endpointServiceId Unique 24-hexadecimal digit string that identifies the private endpoint service from which you want to delete a private endpoint.
 	@return DeletePrivateEndpointApiRequest
@@ -710,7 +710,7 @@ Removes one private endpoint service from the specified project. This cloud serv
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-	@param cloudProvider Cloud service provider that manages this private endpoint service.
+	@param cloudProvider Cloud service provider that manages this private endpoint service. Possible values are `AWS`, `AZURE`, and `GCP`.
 	@param endpointServiceId Unique 24-hexadecimal digit string that identifies the private endpoint service that you want to delete.
 	@return DeletePrivateEndpointServiceApiRequest
 */
@@ -837,7 +837,7 @@ Returns the connection state of the specified private endpoint. The private endp
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-	@param cloudProvider Cloud service provider that manages this private endpoint.
+	@param cloudProvider Cloud service provider that manages this private endpoint. Possible values are `AWS`, `AZURE`, and `GCP`.
 	@param endpointId Unique string that identifies the private endpoint you want to return. The format of the `endpointId` parameter differs for AWS and Azure. You must URL encode the `endpointId` for Azure private endpoints.
 	@param endpointServiceId Unique 24-hexadecimal digit string that identifies the private endpoint service for which you want to return a private endpoint.
 	@return GetPrivateEndpointApiRequest
@@ -987,7 +987,7 @@ Returns the name, interfaces, and state of the specified private endpoint servic
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-	@param cloudProvider Cloud service provider that manages this private endpoint service.
+	@param cloudProvider Cloud service provider that manages this private endpoint service. Possible values are `AWS`, `AZURE`, and `GCP`.
 	@param endpointServiceId Unique 24-hexadecimal digit string that identifies the private endpoint service that you want to return.
 	@return GetPrivateEndpointServiceApiRequest
 */
@@ -1242,7 +1242,7 @@ Returns the name, interfaces, and state of all private endpoint services for the
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-	@param cloudProvider Cloud service provider that manages this private endpoint service.
+	@param cloudProvider Cloud service provider that manages this private endpoint service. Possible values are `AWS`, `AZURE`, and `GCP`.
 	@return ListPrivateEndpointServiceApiRequest
 */
 func (a *PrivateEndpointServicesAPIService) ListPrivateEndpointService(ctx context.Context, groupId string, cloudProvider string) ListPrivateEndpointServiceApiRequest {

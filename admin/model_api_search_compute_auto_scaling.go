@@ -6,9 +6,9 @@ package admin
 type ApiSearchComputeAutoScaling struct {
 	// Flag that indicates whether Atlas raises the Search Node tier when the nodes are under sustained load. If set to `true`, you must also set `maxInstanceTier`.
 	Enabled *bool `json:"enabled,omitempty"`
-	// Highest Search Node tier that Atlas can scale up to. Required when `enabled` is `true`.
+	// Highest Search Node tier that Atlas can scale up to. Required when `enabled` is `true`. Possible values are `S10`, `S20`, `S30`, `S40`, `S50`, `S60`, `S70`, `S80`, `S90`, `S100`, `S110`, `S120`, `S130`, `S135`, and `S140`.
 	MaxInstanceTier *string `json:"maxInstanceTier,omitempty"`
-	// Lowest Search Node tier that Atlas can scale down to. Required when `scaleDownEnabled` is `true`. Scaling down is not supported yet, so setting this returns an error.
+	// Lowest Search Node tier that Atlas can scale down to. Required when `scaleDownEnabled` is `true`. Scaling down is not supported yet, so setting this returns an error. Possible values are `S10`, `S20`, `S30`, `S40`, `S50`, `S60`, `S70`, `S80`, `S90`, `S100`, `S110`, `S120`, `S130`, `S135`, and `S140`.
 	MinInstanceTier *string `json:"minInstanceTier,omitempty"`
 	// Flag that indicates whether Atlas lowers the Search Node tier when load drops. Takes effect only when `enabled` is `true`. If set to `true`, you must also set `minInstanceTier`. Scaling down is not supported yet, so setting this to `true` returns an error.
 	ScaleDownEnabled *bool `json:"scaleDownEnabled,omitempty"`

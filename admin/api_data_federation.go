@@ -38,7 +38,7 @@ type DataFederationAPI interface {
 	/*
 		CreatePrivateEndpointId Create One Federated Database Instance and Online Archive Private Endpoint for One Project
 
-		Adds one private endpoint for Federated Database Instances and Online Archives to the specified projects. If the endpoint ID already exists and the associated comment is unchanged, Atlas Data Federation makes no change to the endpoint ID list. If the endpoint ID already exists and the associated comment is changed, Atlas Data Federation updates the comment value only in the endpoint ID list. If the endpoint ID doesn't exist, Atlas Data Federation appends the new endpoint to the list of endpoints in the endpoint ID list. Each region has an associated service name for the various endpoints. For the latest list of supported regions and their service names, see the external documentation.
+		Adds one private endpoint for Federated Database Instances and Online Archives to the specified projects. If the endpoint ID already exists and the associated comment is unchanged, Atlas Data Federation makes no change to the endpoint ID list. If the endpoint ID already exists and the associated comment is changed, Atlas Data Federation updates the comment value only in the endpoint ID list. If the endpoint ID doesn't exist, Atlas Data Federation appends the new endpoint to the list of endpoints in the endpoint ID list. Atlas Data Federation supports AWS and Azure private endpoints. Each region has an associated AWS endpoint service or Azure private link service for the various endpoints. For the latest list of supported regions and their service names, see the external documentation.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
@@ -524,7 +524,7 @@ func (r CreatePrivateEndpointIdApiRequest) Execute() (*PaginatedPrivateNetworkEn
 /*
 CreatePrivateEndpointId Create One Federated Database Instance and Online Archive Private Endpoint for One Project
 
-Adds one private endpoint for Federated Database Instances and Online Archives to the specified projects. If the endpoint ID already exists and the associated comment is unchanged, Atlas Data Federation makes no change to the endpoint ID list. If the endpoint ID already exists and the associated comment is changed, Atlas Data Federation updates the comment value only in the endpoint ID list. If the endpoint ID doesn't exist, Atlas Data Federation appends the new endpoint to the list of endpoints in the endpoint ID list. Each region has an associated service name for the various endpoints. For the latest list of supported regions and their service names, see the external documentation.
+Adds one private endpoint for Federated Database Instances and Online Archives to the specified projects. If the endpoint ID already exists and the associated comment is unchanged, Atlas Data Federation makes no change to the endpoint ID list. If the endpoint ID already exists and the associated comment is changed, Atlas Data Federation updates the comment value only in the endpoint ID list. If the endpoint ID doesn't exist, Atlas Data Federation appends the new endpoint to the list of endpoints in the endpoint ID list. Atlas Data Federation supports AWS and Azure private endpoints. Each region has an associated AWS endpoint service or Azure private link service for the various endpoints. For the latest list of supported regions and their service names, see the external documentation.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
@@ -1543,7 +1543,7 @@ func (a *DataFederationAPIService) ListDataFederationWithParams(ctx context.Cont
 	}
 }
 
-// Type of Federated Database Instances to return.
+// Type of Federated Database Instances to return. Possible values are `USER` and `ONLINE_ARCHIVE`.
 func (r ListDataFederationApiRequest) Type_(type_ string) ListDataFederationApiRequest {
 	r.type_ = &type_
 	return r
@@ -1811,7 +1811,7 @@ func (a *DataFederationAPIService) ListPrivateEndpointIdsWithParams(ctx context.
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListPrivateEndpointIdsApiRequest) IncludeCount(includeCount bool) ListPrivateEndpointIdsApiRequest {
 	r.includeCount = &includeCount
 	return r

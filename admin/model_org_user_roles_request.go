@@ -6,7 +6,7 @@ package admin
 type OrgUserRolesRequest struct {
 	// List of project level role assignments to assign the MongoDB Cloud user.
 	GroupRoleAssignments *[]GroupRoleAssignment `json:"groupRoleAssignments,omitempty"`
-	// One or more organization level roles to assign the MongoDB Cloud user.
+	// One or more organization level roles to assign the MongoDB Cloud user. Possible values are `ORG_OWNER`, `ORG_GROUP_CREATOR`, `ORG_BILLING_ADMIN`, `ORG_BILLING_READ_ONLY`, `ORG_STREAM_PROCESSING_ADMIN`, `ORG_READ_ONLY`, and `ORG_MEMBER`.
 	OrgRoles []string `json:"orgRoles"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

@@ -755,7 +755,7 @@ func (r CreateClusterApiRequest) UseEffectiveInstanceFields(useEffectiveInstance
 	return r
 }
 
-// Controls how &#x60;replicationSpecs&#x60; fields are returned in the response. When set to &#x60;true&#x60;, stores the client&#39;s view of &#x60;replicationSpecs&#x60; and returns it in &#x60;replicationSpecs&#x60;, while the actual cluster state (including auto-scaled hardware and auto-added shards) is returned in &#x60;effectiveReplicationSpecs&#x60;. When &#x60;false&#x60; (default), &#x60;replicationSpecs&#x60; contains the actual cluster state.
+// Controls how `replicationSpecs` fields are returned in the response. When set to `true`, stores the client's view of `replicationSpecs` and returns it in `replicationSpecs`, while the actual cluster state (including auto-scaled hardware and auto-added shards) is returned in `effectiveReplicationSpecs`. When `false` (default), `replicationSpecs` contains the actual cluster state.
 func (r CreateClusterApiRequest) UseEffectiveFieldsReplicationSpecs(useEffectiveFieldsReplicationSpecs bool) CreateClusterApiRequest {
 	r.useEffectiveFieldsReplicationSpecs = &useEffectiveFieldsReplicationSpecs
 	return r
@@ -1033,7 +1033,7 @@ func (r GetClusterApiRequest) UseEffectiveInstanceFields(useEffectiveInstanceFie
 	return r
 }
 
-// Controls how &#x60;replicationSpecs&#x60; are returned in the response. When set to &#x60;true&#x60;, returns the client-specified view in &#x60;replicationSpecs&#x60; and the actual cluster state in &#x60;effectiveReplicationSpecs&#x60;. When &#x60;false&#x60; (default), &#x60;replicationSpecs&#x60; contains the actual cluster state.
+// Controls how `replicationSpecs` are returned in the response. When set to `true`, returns the client-specified view in `replicationSpecs` and the actual cluster state in `effectiveReplicationSpecs`. When `false` (default), `replicationSpecs` contains the actual cluster state.
 func (r GetClusterApiRequest) UseEffectiveFieldsReplicationSpecs(useEffectiveFieldsReplicationSpecs bool) GetClusterApiRequest {
 	r.useEffectiveFieldsReplicationSpecs = &useEffectiveFieldsReplicationSpecs
 	return r
@@ -1816,7 +1816,7 @@ func (a *ClustersAPIService) ListClusterDetailsWithParams(ctx context.Context, a
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListClusterDetailsApiRequest) IncludeCount(includeCount bool) ListClusterDetailsApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -1978,7 +1978,7 @@ func (a *ClustersAPIService) ListClusterProviderRegionsWithParams(ctx context.Co
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListClusterProviderRegionsApiRequest) IncludeCount(includeCount bool) ListClusterProviderRegionsApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -2171,7 +2171,7 @@ func (a *ClustersAPIService) ListClustersWithParams(ctx context.Context, args *L
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListClustersApiRequest) IncludeCount(includeCount bool) ListClustersApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -2946,13 +2946,13 @@ func (a *ClustersAPIService) UpdateClusterWithParams(ctx context.Context, args *
 	}
 }
 
-// Controls how hardware specification fields are returned in the response after cluster updates. When set to true, returns the original client-specified values and provides separate effective fields showing current operational values. When false (default), hardware specification fields show current operational values directly. Note: When using this header with autoscaling enabled, MongoDB ignores &#x60;replicationSpecs&#x60; changes during updates. To intentionally override the &#x60;replicationSpecs&#x60;, disable this header.
+// Controls how hardware specification fields are returned in the response after cluster updates. When set to true, returns the original client-specified values and provides separate effective fields showing current operational values. When false (default), hardware specification fields show current operational values directly. Note: When using this header with autoscaling enabled, MongoDB ignores `replicationSpecs` changes during updates. To intentionally override the `replicationSpecs`, disable this header.
 func (r UpdateClusterApiRequest) UseEffectiveInstanceFields(useEffectiveInstanceFields bool) UpdateClusterApiRequest {
 	r.useEffectiveInstanceFields = &useEffectiveInstanceFields
 	return r
 }
 
-// Controls how &#x60;replicationSpecs&#x60; fields are returned in the response. When set to &#x60;true&#x60;, stores the client&#39;s view of &#x60;replicationSpecs&#x60; and returns it in &#x60;replicationSpecs&#x60;, while the actual cluster state (including auto-scaled hardware and auto-added shards) is returned in &#x60;effectiveReplicationSpecs&#x60;. When &#x60;false&#x60; (default), &#x60;replicationSpecs&#x60; contains the actual cluster state.
+// Controls how `replicationSpecs` fields are returned in the response. When set to `true`, stores the client's view of `replicationSpecs` and returns it in `replicationSpecs`, while the actual cluster state (including auto-scaled hardware and auto-added shards) is returned in `effectiveReplicationSpecs`. When `false` (default), `replicationSpecs` contains the actual cluster state.
 func (r UpdateClusterApiRequest) UseEffectiveFieldsReplicationSpecs(useEffectiveFieldsReplicationSpecs bool) UpdateClusterApiRequest {
 	r.useEffectiveFieldsReplicationSpecs = &useEffectiveFieldsReplicationSpecs
 	return r
@@ -3647,7 +3647,7 @@ func (r ValidateGroupClusterConfigurationsApiRequest) UseEffectiveInstanceFields
 	return r
 }
 
-// Controls how &#x60;replicationSpecs&#x60; are interpreted for auto-sharded clusters when validating an edit. When false (default), &#x60;replicationSpecs&#x60; is treated as the actual cluster state.
+// Controls how `replicationSpecs` are interpreted for auto-sharded clusters when validating an edit. When false (default), `replicationSpecs` is treated as the actual cluster state.
 func (r ValidateGroupClusterConfigurationsApiRequest) UseEffectiveFieldsReplicationSpecs(useEffectiveFieldsReplicationSpecs bool) ValidateGroupClusterConfigurationsApiRequest {
 	r.useEffectiveFieldsReplicationSpecs = &useEffectiveFieldsReplicationSpecs
 	return r

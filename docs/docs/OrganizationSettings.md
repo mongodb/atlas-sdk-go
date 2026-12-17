@@ -9,7 +9,9 @@ Name | Type | Description | Notes
 **GenAIFeaturesEnabled** | Pointer to **bool** | Flag that indicates whether this organization has access to generative AI features. This setting only applies to Atlas Commercial and is enabled by default. Once this setting is turned on, Project Owners may be able to enable or disable individual AI features at the project level. | [optional] [default to true]
 **MaxServiceAccountSecretValidityInHours** | Pointer to **int** | Number that represents the maximum period before expiry in hours for new Atlas Admin API Service Account secrets within the specified organization. | [optional] 
 **MultiFactorAuthRequired** | Pointer to **bool** | Flag that indicates whether to require users to set up Multi-Factor Authentication (MFA) before accessing the specified organization. To learn more, see: https://www.mongodb.com/docs/atlas/security-multi-factor-authentication/. | [optional] 
-**OperationsContact** | Pointer to **string** | String that specifies a distribution list email address for the specified organization to receive proactive notifications about its infrastructure. The operations contact is used for notifications only and is not authorized to make decisions or approvals. Passing an explicit null clears the existing operations contact (if any). An empty string is invalid and is rejected with a validation error. Addresses are trimmed and converted to lowercase before validation; each normalized address must contain at most 254 characters. | [optional] 
+**OperationsContact** | Pointer to **string** | String that specifies a distribution list email address for the specified organization to receive proactive notifications about its infrastructure. The operations contact is used for notifications only and is not authorized to make decisions or approvals. Passing an explicit null clears the existing operations contact (if any). An empty string is invalid and is rejected with a validation error. Addresses are trimmed and converted to lowercase before validation; each normalized address must contain at most 254 characters. Changing this field preserves the &#x60;operationsContacts&#x60; list and the saved alert preference. This field is deprecated. Both contact fields remain supported and can be used together or independently. Migrate to &#x60;operationsContacts&#x60; for future updates. | [optional] 
+**OperationsContactAlertsEnabled** | Pointer to **bool** | Flag that indicates whether Atlas alerts are enabled for organization operations contacts. You can set this preference independently of whether any operations contacts are configured. Atlas omits this field from the response when the organization has no operations contacts and no saved preference. | [optional] [default to false]
+**OperationsContacts** | Pointer to **[]string** | Set of email addresses for proactive organization infrastructure notifications. Addresses that differ only in case are distinct. The combined length must not exceed 1,024 characters. Changing this list preserves &#x60;operationsContact&#x60; and the saved alert preference. An explicit null clears only this list. | [optional] 
 **RestrictEmployeeAccess** | Pointer to **bool** | Flag that indicates whether to block MongoDB Support from accessing Atlas infrastructure and cluster logs for any deployment in the specified organization without explicit permission. Once this setting is turned on, you can grant MongoDB Support a 24-hour bypass access to the Atlas deployment to resolve support issues. To learn more, see: https://www.mongodb.com/docs/atlas/security-restrict-support-access/. | [optional] 
 **SecurityContact** | Pointer to **string** | String that specifies a single email address for the specified organization to receive security-related notifications. Specifying a security contact does not grant them authorization or access to Atlas for security decisions or approvals. An empty string is valid and clears the existing security contact (if any). Addresses are trimmed and converted to lowercase before validation; each normalized address must contain at most 254 characters. | [optional] 
 **StreamsCrossGroupEnabled** | Pointer to **bool** | Flag that indicates whether a group&#39;s Atlas Stream Processing workspaces in this organization can create connections to other group&#39;s clusters in the same organization. | [optional] 
@@ -218,6 +220,68 @@ HasOperationsContact returns a boolean if a field has been set.
 `func (o *OrganizationSettings) SetOperationsContactNil()`
 
 SetOperationsContactNil sets OperationsContact to an explicit JSON null when marshaled, overriding any value previously set with SetOperationsContact. Calling SetOperationsContact again clears the null override.
+
+### GetOperationsContactAlertsEnabled
+
+`func (o *OrganizationSettings) GetOperationsContactAlertsEnabled() bool`
+
+GetOperationsContactAlertsEnabled returns the OperationsContactAlertsEnabled field if non-nil, zero value otherwise.
+
+### GetOperationsContactAlertsEnabledOk
+
+`func (o *OrganizationSettings) GetOperationsContactAlertsEnabledOk() (*bool, bool)`
+
+GetOperationsContactAlertsEnabledOk returns a tuple with the OperationsContactAlertsEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOperationsContactAlertsEnabled
+
+`func (o *OrganizationSettings) SetOperationsContactAlertsEnabled(v bool)`
+
+SetOperationsContactAlertsEnabled sets OperationsContactAlertsEnabled field to given value.
+
+### HasOperationsContactAlertsEnabled
+
+`func (o *OrganizationSettings) HasOperationsContactAlertsEnabled() bool`
+
+HasOperationsContactAlertsEnabled returns a boolean if a field has been set.
+
+### SetOperationsContactAlertsEnabledNil
+
+`func (o *OrganizationSettings) SetOperationsContactAlertsEnabledNil()`
+
+SetOperationsContactAlertsEnabledNil sets OperationsContactAlertsEnabled to an explicit JSON null when marshaled, overriding any value previously set with SetOperationsContactAlertsEnabled. Calling SetOperationsContactAlertsEnabled again clears the null override.
+
+### GetOperationsContacts
+
+`func (o *OrganizationSettings) GetOperationsContacts() []string`
+
+GetOperationsContacts returns the OperationsContacts field if non-nil, zero value otherwise.
+
+### GetOperationsContactsOk
+
+`func (o *OrganizationSettings) GetOperationsContactsOk() (*[]string, bool)`
+
+GetOperationsContactsOk returns a tuple with the OperationsContacts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOperationsContacts
+
+`func (o *OrganizationSettings) SetOperationsContacts(v []string)`
+
+SetOperationsContacts sets OperationsContacts field to given value.
+
+### HasOperationsContacts
+
+`func (o *OrganizationSettings) HasOperationsContacts() bool`
+
+HasOperationsContacts returns a boolean if a field has been set.
+
+### SetOperationsContactsNil
+
+`func (o *OrganizationSettings) SetOperationsContactsNil()`
+
+SetOperationsContactsNil sets OperationsContacts to an explicit JSON null when marshaled, overriding any value previously set with SetOperationsContacts. Calling SetOperationsContacts again clears the null override.
 
 ### GetRestrictEmployeeAccess
 

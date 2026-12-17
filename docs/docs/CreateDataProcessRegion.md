@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CloudProvider** | Pointer to **string** | Human-readable label that identifies the Cloud service provider where you wish to store your archived data. &#x60;AZURE&#x60; or &#x60;GCP&#x60; may be selected only if it is the Cloud service provider for the cluster and no archives for any other cloud provider have been created for the cluster. | [optional] 
-**Region** | Pointer to **string** | Human-readable label that identifies the geographic location of the region where you wish to store your archived data. | [optional] 
+**CloudProvider** | Pointer to **string** | Human-readable label that identifies the Cloud service provider where you wish to store your archived data. &#x60;AZURE&#x60; or &#x60;GCP&#x60; may be selected only if it is the Cloud service provider for the cluster and no archives for any other cloud provider have been created for the cluster. Additional possible values are &#x60;AWS&#x60;. | [optional] 
+**Region** | Pointer to **string** | Human-readable label that identifies the geographic location of the region where you wish to store your archived data. Possible values are &#x60;US_EAST_1&#x60;, &#x60;US_WEST_2&#x60;, &#x60;SA_EAST_1&#x60;, &#x60;EU_WEST_1&#x60;, &#x60;EU_WEST_2&#x60;, &#x60;EU_CENTRAL_1&#x60;, &#x60;AP_SOUTH_1&#x60;, &#x60;AP_SOUTHEAST_1&#x60;, &#x60;AP_SOUTHEAST_2&#x60;, &#x60;AP_NORTHEAST_2&#x60;, &#x60;US_EAST_2&#x60;, &#x60;EUROPE_WEST&#x60;, &#x60;BRAZIL_SOUTH&#x60;, &#x60;CENTRAL_US&#x60;, and &#x60;WESTERN_EUROPE&#x60;. | [optional] 
 
 ## Methods
 

@@ -8,7 +8,7 @@ type CreateOrgMcpConfigRequest struct {
 	IpAccessList *[]ServiceAccountIPAccessListEntry `json:"ipAccessList,omitempty"`
 	// Human-readable name that identifies this MCP configuration.
 	McpConfigName string `json:"mcpConfigName"`
-	// List of organization roles to assign to this MCP configuration.
+	// List of organization roles to assign to this MCP configuration. Possible values are `ORG_MEMBER`, `ORG_READ_ONLY`, `ORG_BILLING_ADMIN`, `ORG_BILLING_READ_ONLY`, `ORG_STREAM_PROCESSING_ADMIN`, `ORG_GROUP_CREATOR`, and `ORG_OWNER`.
 	Roles []string `json:"roles"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

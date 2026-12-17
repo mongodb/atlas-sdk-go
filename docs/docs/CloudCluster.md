@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **Name** | Pointer to **string** | Human-readable label that identifies the cluster. | [optional] [readonly] 
 **NodeCount** | Pointer to **int** | Whole number that indicates the quantity of nodes that comprise the cluster. | [optional] [readonly] 
 **SslEnabled** | Pointer to **bool** | Flag that indicates whether TLS authentication is required to access the nodes in this cluster. | [optional] [readonly] 
-**Type** | Pointer to **string** | Human-readable label that indicates the cluster type. | [optional] [readonly] 
+**Type** | Pointer to **string** | Human-readable label that indicates the cluster type. Possible values are &#x60;REPLICA_SET&#x60; and &#x60;SHARDED_CLUSTER&#x60;. | [optional] [readonly] 
 **Versions** | Pointer to **[]string** | List that contains the versions of MongoDB that each node in the cluster runs. | [optional] [readonly] 
 
 ## Methods

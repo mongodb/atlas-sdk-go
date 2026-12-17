@@ -4,20 +4,20 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CloudProvider** | **string** | Cloud service provider that serves the requested endpoint. | [readonly] 
+**CloudProvider** | **string** | Cloud service provider that serves the requested endpoint. Possible values are &#x60;AWS&#x60;, &#x60;AZURE&#x60;, and &#x60;GCP&#x60;. | [readonly] 
 **DeleteRequested** | Pointer to **bool** | Flag that indicates whether MongoDB Cloud received a request to remove the specified private endpoint from the private endpoint service. | [optional] [readonly] 
 **ErrorMessage** | Pointer to **string** | Error message returned when requesting private connection resource. The resource returns &#x60;null&#x60; if the request succeeded. | [optional] [readonly] 
 **RegionName** | Pointer to **string** | Region name of the private endpoint. | [optional] [readonly] 
-**ConnectionStatus** | Pointer to **string** | State of the Amazon Web Service PrivateLink connection when MongoDB Cloud received this request. | [optional] [readonly] 
+**ConnectionStatus** | Pointer to **string** | State of the Amazon Web Service PrivateLink connection when MongoDB Cloud received this request. Possible values are &#x60;PENDING_ACCEPTANCE&#x60;, &#x60;PENDING&#x60;, &#x60;AVAILABLE&#x60;, &#x60;REJECTED&#x60;, and &#x60;DELETING&#x60;. | [optional] [readonly] 
 **InterfaceEndpointId** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies the interface endpoint. | [optional] [readonly] 
-**PrivateEndpointConnectionName** | Pointer to **string** | Human-readable label that MongoDB Cloud generates that identifies the private endpoint connection. | [optional] [readonly] 
-**PrivateEndpointIPAddress** | Pointer to **string** | IPv4 address of the private endpoint in your Azure VNet that someone added to this private endpoint service. | [optional] 
-**PrivateEndpointResourceId** | Pointer to **string** | Unique string that identifies the Azure private endpoint&#39;s network interface that someone added to this private endpoint service. | [optional] [readonly] 
-**Status** | Pointer to **string** | State of the Google Cloud network endpoint group when MongoDB Cloud received this request. | [optional] [readonly] 
 **EndpointGroupName** | Pointer to **string** | Human-readable label that identifies a set of endpoints. If this private endpoint belongs to a port-mapped endpoint service, this field is the private endpoint name. | [optional] [readonly] 
 **Endpoints** | Pointer to [**[]GCPConsumerForwardingRule**](GCPConsumerForwardingRule.md) | List of individual private endpoints that comprise this endpoint group. If this endpoint belongs to a port-mapped endpoint service, this field will only contain a list of one private endpoint. | [optional] [readonly] 
 **GcpProjectId** | Pointer to **string** | Unique string that identifies the Google Cloud project in which you created the endpoints. | [optional] [readonly] 
 **PortMappingEnabled** | Pointer to **bool** | Flag that indicates whether the endpoint service for this endpoint group uses PSC port-mapping. | [optional] 
+**Status** | Pointer to **string** | State of the Azure Private Link Service connection when MongoDB Cloud received this request. Possible values are &#x60;INITIATING&#x60;, &#x60;VERIFIED&#x60;, &#x60;AVAILABLE&#x60;, &#x60;FAILED&#x60;, &#x60;DELETING&#x60;, and &#x60;DELETED&#x60;. | [optional] [readonly] 
+**PrivateEndpointConnectionName** | Pointer to **string** | Human-readable label that MongoDB Cloud generates that identifies the private endpoint connection. | [optional] [readonly] 
+**PrivateEndpointIPAddress** | Pointer to **string** | IPv4 address of the private endpoint in your Azure VNet that someone added to this private endpoint service. | [optional] 
+**PrivateEndpointResourceId** | Pointer to **string** | Unique string that identifies the Azure private endpoint&#39;s network interface that someone added to this private endpoint service. | [optional] [readonly] 
 
 ## Methods
 
@@ -212,130 +212,6 @@ HasInterfaceEndpointId returns a boolean if a field has been set.
 
 SetInterfaceEndpointIdNil sets InterfaceEndpointId to an explicit JSON null when marshaled, overriding any value previously set with SetInterfaceEndpointId. Calling SetInterfaceEndpointId again clears the null override.
 
-### GetPrivateEndpointConnectionName
-
-`func (o *PrivateLinkEndpoint) GetPrivateEndpointConnectionName() string`
-
-GetPrivateEndpointConnectionName returns the PrivateEndpointConnectionName field if non-nil, zero value otherwise.
-
-### GetPrivateEndpointConnectionNameOk
-
-`func (o *PrivateLinkEndpoint) GetPrivateEndpointConnectionNameOk() (*string, bool)`
-
-GetPrivateEndpointConnectionNameOk returns a tuple with the PrivateEndpointConnectionName field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetPrivateEndpointConnectionName
-
-`func (o *PrivateLinkEndpoint) SetPrivateEndpointConnectionName(v string)`
-
-SetPrivateEndpointConnectionName sets PrivateEndpointConnectionName field to given value.
-
-### HasPrivateEndpointConnectionName
-
-`func (o *PrivateLinkEndpoint) HasPrivateEndpointConnectionName() bool`
-
-HasPrivateEndpointConnectionName returns a boolean if a field has been set.
-
-### SetPrivateEndpointConnectionNameNil
-
-`func (o *PrivateLinkEndpoint) SetPrivateEndpointConnectionNameNil()`
-
-SetPrivateEndpointConnectionNameNil sets PrivateEndpointConnectionName to an explicit JSON null when marshaled, overriding any value previously set with SetPrivateEndpointConnectionName. Calling SetPrivateEndpointConnectionName again clears the null override.
-
-### GetPrivateEndpointIPAddress
-
-`func (o *PrivateLinkEndpoint) GetPrivateEndpointIPAddress() string`
-
-GetPrivateEndpointIPAddress returns the PrivateEndpointIPAddress field if non-nil, zero value otherwise.
-
-### GetPrivateEndpointIPAddressOk
-
-`func (o *PrivateLinkEndpoint) GetPrivateEndpointIPAddressOk() (*string, bool)`
-
-GetPrivateEndpointIPAddressOk returns a tuple with the PrivateEndpointIPAddress field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetPrivateEndpointIPAddress
-
-`func (o *PrivateLinkEndpoint) SetPrivateEndpointIPAddress(v string)`
-
-SetPrivateEndpointIPAddress sets PrivateEndpointIPAddress field to given value.
-
-### HasPrivateEndpointIPAddress
-
-`func (o *PrivateLinkEndpoint) HasPrivateEndpointIPAddress() bool`
-
-HasPrivateEndpointIPAddress returns a boolean if a field has been set.
-
-### SetPrivateEndpointIPAddressNil
-
-`func (o *PrivateLinkEndpoint) SetPrivateEndpointIPAddressNil()`
-
-SetPrivateEndpointIPAddressNil sets PrivateEndpointIPAddress to an explicit JSON null when marshaled, overriding any value previously set with SetPrivateEndpointIPAddress. Calling SetPrivateEndpointIPAddress again clears the null override.
-
-### GetPrivateEndpointResourceId
-
-`func (o *PrivateLinkEndpoint) GetPrivateEndpointResourceId() string`
-
-GetPrivateEndpointResourceId returns the PrivateEndpointResourceId field if non-nil, zero value otherwise.
-
-### GetPrivateEndpointResourceIdOk
-
-`func (o *PrivateLinkEndpoint) GetPrivateEndpointResourceIdOk() (*string, bool)`
-
-GetPrivateEndpointResourceIdOk returns a tuple with the PrivateEndpointResourceId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetPrivateEndpointResourceId
-
-`func (o *PrivateLinkEndpoint) SetPrivateEndpointResourceId(v string)`
-
-SetPrivateEndpointResourceId sets PrivateEndpointResourceId field to given value.
-
-### HasPrivateEndpointResourceId
-
-`func (o *PrivateLinkEndpoint) HasPrivateEndpointResourceId() bool`
-
-HasPrivateEndpointResourceId returns a boolean if a field has been set.
-
-### SetPrivateEndpointResourceIdNil
-
-`func (o *PrivateLinkEndpoint) SetPrivateEndpointResourceIdNil()`
-
-SetPrivateEndpointResourceIdNil sets PrivateEndpointResourceId to an explicit JSON null when marshaled, overriding any value previously set with SetPrivateEndpointResourceId. Calling SetPrivateEndpointResourceId again clears the null override.
-
-### GetStatus
-
-`func (o *PrivateLinkEndpoint) GetStatus() string`
-
-GetStatus returns the Status field if non-nil, zero value otherwise.
-
-### GetStatusOk
-
-`func (o *PrivateLinkEndpoint) GetStatusOk() (*string, bool)`
-
-GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetStatus
-
-`func (o *PrivateLinkEndpoint) SetStatus(v string)`
-
-SetStatus sets Status field to given value.
-
-### HasStatus
-
-`func (o *PrivateLinkEndpoint) HasStatus() bool`
-
-HasStatus returns a boolean if a field has been set.
-
-### SetStatusNil
-
-`func (o *PrivateLinkEndpoint) SetStatusNil()`
-
-SetStatusNil sets Status to an explicit JSON null when marshaled, overriding any value previously set with SetStatus. Calling SetStatus again clears the null override.
-
 ### GetEndpointGroupName
 
 `func (o *PrivateLinkEndpoint) GetEndpointGroupName() string`
@@ -459,6 +335,130 @@ HasPortMappingEnabled returns a boolean if a field has been set.
 `func (o *PrivateLinkEndpoint) SetPortMappingEnabledNil()`
 
 SetPortMappingEnabledNil sets PortMappingEnabled to an explicit JSON null when marshaled, overriding any value previously set with SetPortMappingEnabled. Calling SetPortMappingEnabled again clears the null override.
+
+### GetStatus
+
+`func (o *PrivateLinkEndpoint) GetStatus() string`
+
+GetStatus returns the Status field if non-nil, zero value otherwise.
+
+### GetStatusOk
+
+`func (o *PrivateLinkEndpoint) GetStatusOk() (*string, bool)`
+
+GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStatus
+
+`func (o *PrivateLinkEndpoint) SetStatus(v string)`
+
+SetStatus sets Status field to given value.
+
+### HasStatus
+
+`func (o *PrivateLinkEndpoint) HasStatus() bool`
+
+HasStatus returns a boolean if a field has been set.
+
+### SetStatusNil
+
+`func (o *PrivateLinkEndpoint) SetStatusNil()`
+
+SetStatusNil sets Status to an explicit JSON null when marshaled, overriding any value previously set with SetStatus. Calling SetStatus again clears the null override.
+
+### GetPrivateEndpointConnectionName
+
+`func (o *PrivateLinkEndpoint) GetPrivateEndpointConnectionName() string`
+
+GetPrivateEndpointConnectionName returns the PrivateEndpointConnectionName field if non-nil, zero value otherwise.
+
+### GetPrivateEndpointConnectionNameOk
+
+`func (o *PrivateLinkEndpoint) GetPrivateEndpointConnectionNameOk() (*string, bool)`
+
+GetPrivateEndpointConnectionNameOk returns a tuple with the PrivateEndpointConnectionName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrivateEndpointConnectionName
+
+`func (o *PrivateLinkEndpoint) SetPrivateEndpointConnectionName(v string)`
+
+SetPrivateEndpointConnectionName sets PrivateEndpointConnectionName field to given value.
+
+### HasPrivateEndpointConnectionName
+
+`func (o *PrivateLinkEndpoint) HasPrivateEndpointConnectionName() bool`
+
+HasPrivateEndpointConnectionName returns a boolean if a field has been set.
+
+### SetPrivateEndpointConnectionNameNil
+
+`func (o *PrivateLinkEndpoint) SetPrivateEndpointConnectionNameNil()`
+
+SetPrivateEndpointConnectionNameNil sets PrivateEndpointConnectionName to an explicit JSON null when marshaled, overriding any value previously set with SetPrivateEndpointConnectionName. Calling SetPrivateEndpointConnectionName again clears the null override.
+
+### GetPrivateEndpointIPAddress
+
+`func (o *PrivateLinkEndpoint) GetPrivateEndpointIPAddress() string`
+
+GetPrivateEndpointIPAddress returns the PrivateEndpointIPAddress field if non-nil, zero value otherwise.
+
+### GetPrivateEndpointIPAddressOk
+
+`func (o *PrivateLinkEndpoint) GetPrivateEndpointIPAddressOk() (*string, bool)`
+
+GetPrivateEndpointIPAddressOk returns a tuple with the PrivateEndpointIPAddress field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrivateEndpointIPAddress
+
+`func (o *PrivateLinkEndpoint) SetPrivateEndpointIPAddress(v string)`
+
+SetPrivateEndpointIPAddress sets PrivateEndpointIPAddress field to given value.
+
+### HasPrivateEndpointIPAddress
+
+`func (o *PrivateLinkEndpoint) HasPrivateEndpointIPAddress() bool`
+
+HasPrivateEndpointIPAddress returns a boolean if a field has been set.
+
+### SetPrivateEndpointIPAddressNil
+
+`func (o *PrivateLinkEndpoint) SetPrivateEndpointIPAddressNil()`
+
+SetPrivateEndpointIPAddressNil sets PrivateEndpointIPAddress to an explicit JSON null when marshaled, overriding any value previously set with SetPrivateEndpointIPAddress. Calling SetPrivateEndpointIPAddress again clears the null override.
+
+### GetPrivateEndpointResourceId
+
+`func (o *PrivateLinkEndpoint) GetPrivateEndpointResourceId() string`
+
+GetPrivateEndpointResourceId returns the PrivateEndpointResourceId field if non-nil, zero value otherwise.
+
+### GetPrivateEndpointResourceIdOk
+
+`func (o *PrivateLinkEndpoint) GetPrivateEndpointResourceIdOk() (*string, bool)`
+
+GetPrivateEndpointResourceIdOk returns a tuple with the PrivateEndpointResourceId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrivateEndpointResourceId
+
+`func (o *PrivateLinkEndpoint) SetPrivateEndpointResourceId(v string)`
+
+SetPrivateEndpointResourceId sets PrivateEndpointResourceId field to given value.
+
+### HasPrivateEndpointResourceId
+
+`func (o *PrivateLinkEndpoint) HasPrivateEndpointResourceId() bool`
+
+HasPrivateEndpointResourceId returns a boolean if a field has been set.
+
+### SetPrivateEndpointResourceIdNil
+
+`func (o *PrivateLinkEndpoint) SetPrivateEndpointResourceIdNil()`
+
+SetPrivateEndpointResourceIdNil sets PrivateEndpointResourceId to an explicit JSON null when marshaled, overriding any value previously set with SetPrivateEndpointResourceId. Calling SetPrivateEndpointResourceId again clears the null override.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

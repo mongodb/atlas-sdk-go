@@ -7,7 +7,7 @@ type NumberMetricValue struct {
 	// Amount of the `metricName` recorded at the time of the event. This value triggered the alert.
 	// Read only field.
 	Number *float64 `json:"number,omitempty"`
-	// Element used to express the quantity. This can be an element of time, storage capacity, and the like.
+	// Element used to express the quantity. This can be an element of time, storage capacity, and the like. Possible values are `COUNT`, `THOUSAND`, `MILLION`, and `BILLION`.
 	Units *string `json:"units,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.

@@ -30,7 +30,7 @@ type OrganizationInvitation struct {
 	OrgId *string `json:"orgId,omitempty"`
 	// Human-readable label that identifies this organization.
 	OrgName string `json:"orgName"`
-	// One or more organization-level roles to assign to the MongoDB Cloud user.
+	// One or more organization-level roles to assign to the MongoDB Cloud user. Possible values are `ORG_OWNER`, `ORG_MEMBER`, `ORG_GROUP_CREATOR`, `ORG_BILLING_ADMIN`, `ORG_BILLING_READ_ONLY`, `ORG_STREAM_PROCESSING_ADMIN`, and `ORG_READ_ONLY`.
 	Roles *[]string `json:"roles,omitempty"`
 	// List of unique 24-hexadecimal digit strings that identifies each team.
 	// Read only field.

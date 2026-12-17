@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **ShardName** | Pointer to **string** | Human-readable label that identifies the shard to which this checkpoint applies. | [optional] [readonly] 
 **TokenDiscovered** | Pointer to **bool** | Flag that indicates whether the token exists. | [optional] [readonly] 
 **TokenTimestamp** | Pointer to [**ApiBSONTimestamp**](ApiBSONTimestamp.md) |  | [optional] 
-**TypeName** | Pointer to **string** | Human-readable label that identifies the type of host that the part represents. | [optional] [readonly] 
+**TypeName** | Pointer to **string** | Human-readable label that identifies the type of host that the part represents. Possible values are &#x60;REPLICA_SET&#x60;, &#x60;CONFIG_SERVER&#x60;, and &#x60;CONFIG_SERVER_REPLICA_SET&#x60;. | [optional] [readonly] 
 
 ## Methods
 

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **Endpoints** | Pointer to [**[]RateLimitEndpointSetEndpoint**](RateLimitEndpointSetEndpoint.md) | A list of endpoints associated with the specified endpoint set. | [optional] 
 **RefillDurationSeconds** | Pointer to [**RateLimitEndpointSetRefillDurationSeconds**](RateLimitEndpointSetRefillDurationSeconds.md) |  | [optional] 
 **RefillRate** | Pointer to [**RateLimitEndpointSetRefillRate**](RateLimitEndpointSetRefillRate.md) |  | [optional] 
-**Scope** | Pointer to **string** | The scope of the endpoint set. | [optional] 
+**Scope** | Pointer to **string** | The scope of the endpoint set. Possible values are &#x60;IP&#x60;, &#x60;GROUP&#x60;, &#x60;ORGANIZATION&#x60;, and &#x60;USER&#x60;. | [optional] 
 
 ## Methods
 

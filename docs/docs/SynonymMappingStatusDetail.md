@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Message** | Pointer to **string** | Optional message describing an error. | [optional] 
 **Queryable** | Pointer to **bool** | Flag that indicates whether the synonym mapping is queryable on a host. | [optional] 
-**Status** | Pointer to **string** | Status that describes this index&#39;s synonym mappings. This status appears only if the index has synonyms defined. | [optional] 
+**Status** | Pointer to **string** | Status that describes this index&#39;s synonym mappings. This status appears only if the index has synonyms defined. Possible values are &#x60;FAILED&#x60;, &#x60;BUILDING&#x60;, and &#x60;READY&#x60;. | [optional] 
 
 ## Methods
 

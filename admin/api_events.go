@@ -459,7 +459,7 @@ func (a *EventsAPIService) ListEventTypesWithParams(ctx context.Context, args *L
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListEventTypesApiRequest) IncludeCount(includeCount bool) ListEventTypesApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -633,7 +633,7 @@ func (a *EventsAPIService) ListGroupEventsWithParams(ctx context.Context, args *
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListGroupEventsApiRequest) IncludeCount(includeCount bool) ListGroupEventsApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -663,7 +663,7 @@ func (r ListGroupEventsApiRequest) EventType(eventType []string) ListGroupEvents
 	return r
 }
 
-// Category of event that you would like to exclude from query results, such as &#x60;CLUSTER_CREATED&#x60;.  **IMPORTANT**: Event type names change frequently. Verify that you specify the event type correctly by checking the complete list of event types.
+// Category of event that you would like to exclude from query results, such as `CLUSTER_CREATED`.  **IMPORTANT**: Event type names change frequently. Verify that you specify the event type correctly by checking the complete list of event types.
 func (r ListGroupEventsApiRequest) ExcludedEventType(excludedEventType []string) ListGroupEventsApiRequest {
 	r.excludedEventType = &excludedEventType
 	return r
@@ -882,7 +882,7 @@ func (a *EventsAPIService) ListOrgEventsWithParams(ctx context.Context, args *Li
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListOrgEventsApiRequest) IncludeCount(includeCount bool) ListOrgEventsApiRequest {
 	r.includeCount = &includeCount
 	return r

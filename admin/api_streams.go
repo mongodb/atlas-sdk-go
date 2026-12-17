@@ -3114,13 +3114,13 @@ func (a *StreamsAPIService) GetAccountDetailsWithParams(ctx context.Context, arg
 	}
 }
 
-// One of \&quot;aws\&quot;, \&quot;azure\&quot; or \&quot;gcp\&quot;.
+// One of \"aws\", \"azure\" or \"gcp\".
 func (r GetAccountDetailsApiRequest) CloudProvider(cloudProvider string) GetAccountDetailsApiRequest {
 	r.cloudProvider = &cloudProvider
 	return r
 }
 
-// The cloud provider specific region name, i.e. \&quot;US_EAST_1\&quot; for cloud provider \&quot;aws\&quot;.
+// The cloud provider specific region name, i.e. \"US_EAST_1\" for cloud provider \"aws\".
 func (r GetAccountDetailsApiRequest) RegionName(regionName string) GetAccountDetailsApiRequest {
 	r.regionName = &regionName
 	return r
@@ -3839,7 +3839,7 @@ func (r GetStreamProcessorsApiRequest) PageNum(pageNum int) GetStreamProcessorsA
 	return r
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r GetStreamProcessorsApiRequest) IncludeCount(includeCount bool) GetStreamProcessorsApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -5214,7 +5214,7 @@ func (a *StreamsAPIService) ListWorkspacePrivateEndpointsWithParams(ctx context.
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListWorkspacePrivateEndpointsApiRequest) IncludeCount(includeCount bool) ListWorkspacePrivateEndpointsApiRequest {
 	r.includeCount = &includeCount
 	return r

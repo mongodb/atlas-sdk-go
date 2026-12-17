@@ -18,7 +18,7 @@ type EncryptionAtRestUsingCustomerKeyManagementAPI interface {
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-		@param cloudProvider Human-readable label that identifies the cloud provider for the private endpoint to create.
+		@param cloudProvider Human-readable label that identifies the cloud provider for the private endpoint to create. Possible values are `AZURE` and `AWS`.
 		@param eARPrivateEndpoint Creates a private endpoint in the specified region.
 		@return CreateRestPrivateEndpointApiRequest
 	*/
@@ -68,7 +68,7 @@ type EncryptionAtRestUsingCustomerKeyManagementAPI interface {
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-		@param cloudProvider Human-readable label that identifies the cloud provider of the private endpoint.
+		@param cloudProvider Human-readable label that identifies the cloud provider of the private endpoint. Possible values are `AZURE` and `AWS`.
 		@param endpointId Unique 24-hexadecimal digit string that identifies the private endpoint.
 		@return GetRestPrivateEndpointApiRequest
 	*/
@@ -93,7 +93,7 @@ type EncryptionAtRestUsingCustomerKeyManagementAPI interface {
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-		@param cloudProvider Human-readable label that identifies the cloud provider for the private endpoints to return.
+		@param cloudProvider Human-readable label that identifies the cloud provider for the private endpoints to return. Possible values are `AZURE` and `AWS`.
 		@return ListRestPrivateEndpointsApiRequest
 	*/
 	ListRestPrivateEndpoints(ctx context.Context, groupId string, cloudProvider string) ListRestPrivateEndpointsApiRequest
@@ -117,7 +117,7 @@ type EncryptionAtRestUsingCustomerKeyManagementAPI interface {
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-		@param cloudProvider Human-readable label that identifies the cloud provider of the private endpoint to delete.
+		@param cloudProvider Human-readable label that identifies the cloud provider of the private endpoint to delete. Possible values are `AZURE` and `AWS`.
 		@param endpointId Unique 24-hexadecimal digit string that identifies the private endpoint to delete.
 		@return RequestPrivateEndpointDeletionApiRequest
 	*/
@@ -200,7 +200,7 @@ Creates a private endpoint in the specified region for encryption at rest using 
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-	@param cloudProvider Human-readable label that identifies the cloud provider for the private endpoint to create.
+	@param cloudProvider Human-readable label that identifies the cloud provider for the private endpoint to create. Possible values are `AZURE` and `AWS`.
 	@return CreateRestPrivateEndpointApiRequest
 */
 func (a *EncryptionAtRestUsingCustomerKeyManagementAPIService) CreateRestPrivateEndpoint(ctx context.Context, groupId string, cloudProvider string, eARPrivateEndpoint *EARPrivateEndpoint) CreateRestPrivateEndpointApiRequest {
@@ -457,7 +457,7 @@ Returns one private endpoint, identified by its ID, for encryption at rest using
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-	@param cloudProvider Human-readable label that identifies the cloud provider of the private endpoint.
+	@param cloudProvider Human-readable label that identifies the cloud provider of the private endpoint. Possible values are `AZURE` and `AWS`.
 	@param endpointId Unique 24-hexadecimal digit string that identifies the private endpoint.
 	@return GetRestPrivateEndpointApiRequest
 */
@@ -593,7 +593,7 @@ func (a *EncryptionAtRestUsingCustomerKeyManagementAPIService) ListRestPrivateEn
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListRestPrivateEndpointsApiRequest) IncludeCount(includeCount bool) ListRestPrivateEndpointsApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -622,7 +622,7 @@ Returns the private endpoints of the specified cloud provider for encryption at 
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-	@param cloudProvider Human-readable label that identifies the cloud provider for the private endpoints to return.
+	@param cloudProvider Human-readable label that identifies the cloud provider for the private endpoints to return. Possible values are `AZURE` and `AWS`.
 	@return ListRestPrivateEndpointsApiRequest
 */
 func (a *EncryptionAtRestUsingCustomerKeyManagementAPIService) ListRestPrivateEndpoints(ctx context.Context, groupId string, cloudProvider string) ListRestPrivateEndpointsApiRequest {
@@ -775,7 +775,7 @@ Deletes one private endpoint, identified by its ID, for encryption at rest using
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-	@param cloudProvider Human-readable label that identifies the cloud provider of the private endpoint to delete.
+	@param cloudProvider Human-readable label that identifies the cloud provider of the private endpoint to delete. Possible values are `AZURE` and `AWS`.
 	@param endpointId Unique 24-hexadecimal digit string that identifies the private endpoint to delete.
 	@return RequestPrivateEndpointDeletionApiRequest
 */

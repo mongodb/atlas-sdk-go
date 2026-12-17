@@ -451,13 +451,13 @@ func (a *ShardingInsightsAPIService) GetShardMetricMeasurementsWithParams(ctx co
 	}
 }
 
-// One or more measurements to return. If omitted, the resource returns all measurements. To specify multiple values for &#x60;m&#x60;, repeat the &#x60;m&#x60; parameter for each value.
+// One or more measurements to return. If omitted, the resource returns all measurements. To specify multiple values for `m`, repeat the `m` parameter for each value. Possible values are `SYSTEM_CPU`, `SYSTEM_MEMORY`, `SYSTEM_NETWORK`, `DISK_IOPS`, `DISK_LATENCY`, `DISK_THROUGHPUT`, `DISK_SPACE`, `CONNECTIONS`, `OPCOUNTERS`, `QUEUES`, and `REPLICATION_LAG`.
 func (r GetShardMetricMeasurementsApiRequest) M(m []string) GetShardMetricMeasurementsApiRequest {
 	r.m = &m
 	return r
 }
 
-// Interval between consecutive data points, in ISO 8601 duration format. If omitted, MongoDB Cloud chooses the resolution from the width of the window.
+// Interval between consecutive data points, in ISO 8601 duration format. If omitted, MongoDB Cloud chooses the resolution from the width of the window. Possible values are `PT30S`, `PT1M`, `PT3M`, `PT15M`, `PT1H`, and `PT3H`.
 func (r GetShardMetricMeasurementsApiRequest) Granularity(granularity string) GetShardMetricMeasurementsApiRequest {
 	r.granularity = &granularity
 	return r
@@ -481,7 +481,7 @@ func (r GetShardMetricMeasurementsApiRequest) End(end time.Time) GetShardMetricM
 	return r
 }
 
-// Members of the shard whose readings are averaged into the shard&#39;s series.
+// Members of the shard whose readings are averaged into the shard's series. Possible values are `ALL`, `PRIMARIES`, and `SECONDARIES`.
 func (r GetShardMetricMeasurementsApiRequest) NodeType(nodeType string) GetShardMetricMeasurementsApiRequest {
 	r.nodeType = &nodeType
 	return r
@@ -660,7 +660,7 @@ func (a *ShardingInsightsAPIService) ListClusterShardMetricsWithParams(ctx conte
 	}
 }
 
-// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation.
+// Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation.
 func (r ListClusterShardMetricsApiRequest) IncludeCount(includeCount bool) ListClusterShardMetricsApiRequest {
 	r.includeCount = &includeCount
 	return r
@@ -846,13 +846,13 @@ func (a *ShardingInsightsAPIService) ListShardMetricMeasurementsWithParams(ctx c
 	}
 }
 
-// One or more measurements to return. If omitted, the resource returns all measurements. To specify multiple values for &#x60;m&#x60;, repeat the &#x60;m&#x60; parameter for each value.
+// One or more measurements to return. If omitted, the resource returns all measurements. To specify multiple values for `m`, repeat the `m` parameter for each value. Possible values are `SYSTEM_CPU`, `SYSTEM_MEMORY`, `SYSTEM_NETWORK`, `DISK_IOPS`, `DISK_LATENCY`, `DISK_THROUGHPUT`, `DISK_SPACE`, `CONNECTIONS`, `OPCOUNTERS`, `QUEUES`, and `REPLICATION_LAG`.
 func (r ListShardMetricMeasurementsApiRequest) M(m []string) ListShardMetricMeasurementsApiRequest {
 	r.m = &m
 	return r
 }
 
-// Interval between consecutive data points, in ISO 8601 duration format. If omitted, MongoDB Cloud chooses the resolution from the width of the window.
+// Interval between consecutive data points, in ISO 8601 duration format. If omitted, MongoDB Cloud chooses the resolution from the width of the window. Possible values are `PT30S`, `PT1M`, `PT3M`, `PT15M`, `PT1H`, and `PT3H`.
 func (r ListShardMetricMeasurementsApiRequest) Granularity(granularity string) ListShardMetricMeasurementsApiRequest {
 	r.granularity = &granularity
 	return r
@@ -876,7 +876,7 @@ func (r ListShardMetricMeasurementsApiRequest) End(end time.Time) ListShardMetri
 	return r
 }
 
-// Members of each shard whose readings are averaged into the shard&#39;s series.
+// Members of each shard whose readings are averaged into the shard's series. Possible values are `ALL`, `PRIMARIES`, and `SECONDARIES`.
 func (r ListShardMetricMeasurementsApiRequest) NodeType(nodeType string) ListShardMetricMeasurementsApiRequest {
 	r.nodeType = &nodeType
 	return r

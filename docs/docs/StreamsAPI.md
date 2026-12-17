@@ -1454,8 +1454,8 @@ Other parameters are passed through a pointer to a apiGetAccountDetailsRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **cloudProvider** | **string** | One of \&quot;aws\&quot;, \&quot;azure\&quot; or \&quot;gcp\&quot;. | 
- **regionName** | **string** | The cloud provider specific region name, i.e. \&quot;US_EAST_1\&quot; for cloud provider \&quot;aws\&quot;. | 
+ **cloudProvider** | **string** | One of \"aws\", \"azure\" or \"gcp\". | 
+ **regionName** | **string** | The cloud provider specific region name, i.e. \"US_EAST_1\" for cloud provider \"aws\". | 
 
 ### Return type
 
@@ -1888,7 +1888,7 @@ Name | Type | Description  | Notes
 
  **itemsPerPage** | **int** | Number of items that the response returns per page. | [default to 100]
  **pageNum** | **int** | Number of the page that displays the current set of the total objects that the response returns. | [default to 1]
- **includeCount** | **bool** | Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation. | [default to true]
+ **includeCount** | **bool** | Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation. | [default to true]
 
 ### Return type
 
@@ -2655,7 +2655,7 @@ Other parameters are passed through a pointer to a apiListWorkspacePrivateEndpoi
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **includeCount** | **bool** | Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation. | [default to true]
+ **includeCount** | **bool** | Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation. | [default to true]
  **itemsPerPage** | **int** | Number of items that the response returns per page. | [default to 100]
  **pageNum** | **int** | Number of the page that displays the current set of the total objects that the response returns. | [default to 1]
 

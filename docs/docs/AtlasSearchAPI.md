@@ -4,24 +4,24 @@ All URIs are relative to *https://cloud.mongodb.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**CreateClusterFtsIndex**](AtlasSearchAPI.md#CreateClusterFtsIndex) | **Post** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes | Create One Atlas Search Index
+[**CreateClusterFtsIndex**](AtlasSearchAPI.md#CreateClusterFtsIndex) | **Post** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes | Create One MongoDB Search Index
 [**CreateClusterSearchDeployment**](AtlasSearchAPI.md#CreateClusterSearchDeployment) | **Post** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/deployment | Create Search Nodes
-[**CreateClusterSearchIndex**](AtlasSearchAPI.md#CreateClusterSearchIndex) | **Post** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes | Create One Atlas Search Index
-[**DeleteClusterFtsIndex**](AtlasSearchAPI.md#DeleteClusterFtsIndex) | **Delete** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{indexId} | Remove One Atlas Search Index
+[**CreateClusterSearchIndex**](AtlasSearchAPI.md#CreateClusterSearchIndex) | **Post** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes | Create One MongoDB Search Index
+[**DeleteClusterFtsIndex**](AtlasSearchAPI.md#DeleteClusterFtsIndex) | **Delete** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{indexId} | Remove One MongoDB Search Index
 [**DeleteClusterSearchDeployment**](AtlasSearchAPI.md#DeleteClusterSearchDeployment) | **Delete** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/deployment | Delete Search Nodes
-[**DeleteClusterSearchIndex**](AtlasSearchAPI.md#DeleteClusterSearchIndex) | **Delete** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{indexId} | Remove One Atlas Search Index by ID
-[**DeleteIndexByName**](AtlasSearchAPI.md#DeleteIndexByName) | **Delete** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName}/{indexName} | Remove One Atlas Search Index by Name
-[**GetClusterFtsIndex**](AtlasSearchAPI.md#GetClusterFtsIndex) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{indexId} | Return One Atlas Search Index
+[**DeleteClusterSearchIndex**](AtlasSearchAPI.md#DeleteClusterSearchIndex) | **Delete** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{indexId} | Remove One MongoDB Search Index by ID
+[**DeleteIndexByName**](AtlasSearchAPI.md#DeleteIndexByName) | **Delete** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName}/{indexName} | Remove One MongoDB Search Index by Name
+[**GetClusterFtsIndex**](AtlasSearchAPI.md#GetClusterFtsIndex) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{indexId} | Return One MongoDB Search Index
 [**GetClusterSearchDeployment**](AtlasSearchAPI.md#GetClusterSearchDeployment) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/deployment | Return All Search Nodes
-[**GetClusterSearchIndex**](AtlasSearchAPI.md#GetClusterSearchIndex) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{indexId} | Return One Atlas Search Index by ID
-[**GetIndexByName**](AtlasSearchAPI.md#GetIndexByName) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName}/{indexName} | Return One Atlas Search Index by Name
-[**ListClusterFtsIndex**](AtlasSearchAPI.md#ListClusterFtsIndex) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{databaseName}/{collectionName} | Return All Atlas Search Indexes for One Collection
-[**ListClusterSearchIndexes**](AtlasSearchAPI.md#ListClusterSearchIndexes) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes | Return All Atlas Search Indexes for One Cluster
-[**ListSearchIndex**](AtlasSearchAPI.md#ListSearchIndex) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName} | Return All Atlas Search Indexes for One Collection
-[**UpdateClusterFtsIndex**](AtlasSearchAPI.md#UpdateClusterFtsIndex) | **Patch** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{indexId} | Update One Atlas Search Index
+[**GetClusterSearchIndex**](AtlasSearchAPI.md#GetClusterSearchIndex) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{indexId} | Return One MongoDB Search Index by ID
+[**GetIndexByName**](AtlasSearchAPI.md#GetIndexByName) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName}/{indexName} | Return One MongoDB Search Index by Name
+[**ListClusterFtsIndex**](AtlasSearchAPI.md#ListClusterFtsIndex) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{databaseName}/{collectionName} | Return All MongoDB Search Indexes for One Collection
+[**ListClusterSearchIndexes**](AtlasSearchAPI.md#ListClusterSearchIndexes) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes | Return All MongoDB Search Indexes for One Cluster
+[**ListSearchIndex**](AtlasSearchAPI.md#ListSearchIndex) | **Get** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName} | Return All MongoDB Search Indexes for One Collection
+[**UpdateClusterFtsIndex**](AtlasSearchAPI.md#UpdateClusterFtsIndex) | **Patch** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/fts/indexes/{indexId} | Update One MongoDB Search Index
 [**UpdateClusterSearchDeployment**](AtlasSearchAPI.md#UpdateClusterSearchDeployment) | **Patch** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/deployment | Update Search Nodes
-[**UpdateClusterSearchIndex**](AtlasSearchAPI.md#UpdateClusterSearchIndex) | **Patch** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{indexId} | Update One Atlas Search Index by ID
-[**UpdateIndexByName**](AtlasSearchAPI.md#UpdateIndexByName) | **Patch** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName}/{indexName} | Update One Atlas Search Index by Name
+[**UpdateClusterSearchIndex**](AtlasSearchAPI.md#UpdateClusterSearchIndex) | **Patch** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{indexId} | Update One MongoDB Search Index by ID
+[**UpdateIndexByName**](AtlasSearchAPI.md#UpdateIndexByName) | **Patch** /api/atlas/v2/groups/{groupId}/clusters/{clusterName}/search/indexes/{databaseName}/{collectionName}/{indexName} | Update One MongoDB Search Index by Name
 
 
 
@@ -29,7 +29,7 @@ Method | HTTP request | Description
 
 > ClusterSearchIndex CreateClusterFtsIndex(ctx, groupId, clusterName, clusterSearchIndex ClusterSearchIndex).Execute()
 
-Create One Atlas Search Index
+Create One MongoDB Search Index
 
 
 ### Example
@@ -80,7 +80,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **groupId** | **string** | Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. | 
-**clusterName** | **string** | Name of the cluster that contains the collection on which to create an Atlas Search index. | 
+**clusterName** | **string** | Name of the cluster that contains the collection on which to create a MongoDB Search index. | 
 
 ### Other Parameters
 
@@ -91,7 +91,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **clusterSearchIndex** | [**ClusterSearchIndex**](ClusterSearchIndex.md) | Creates one Atlas Search index on the specified collection. | 
+ **clusterSearchIndex** | [**ClusterSearchIndex**](ClusterSearchIndex.md) | Creates one MongoDB Search index on the specified collection. | 
 
 ### Return type
 
@@ -112,7 +112,7 @@ Name | Type | Description  | Notes
 
 ## CreateClusterSearchDeployment
 
-> ApiSearchDeploymentResponse CreateClusterSearchDeployment(ctx, groupId, clusterName, apiSearchDeploymentRequest ApiSearchDeploymentRequest).Execute()
+> ApiSearchDeployment20261209Response CreateClusterSearchDeployment(ctx, groupId, clusterName, apiSearchDeploymentRequest ApiSearchDeploymentRequest).Execute()
 
 Create Search Nodes
 
@@ -153,7 +153,7 @@ func main() {
         }
         return
     }
-    // response from `CreateClusterSearchDeployment`: ApiSearchDeploymentResponse
+    // response from `CreateClusterSearchDeployment`: ApiSearchDeployment20261209Response
     fmt.Fprintf(os.Stdout, "Response from `AtlasSearchAPI.CreateClusterSearchDeployment`: %v (%v)\n", resp, r)
 }
 ```
@@ -180,15 +180,15 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ApiSearchDeploymentResponse**](ApiSearchDeploymentResponse.md)
+[**ApiSearchDeployment20261209Response**](ApiSearchDeployment20261209Response.md)
 
 ### Authorization
 [DigestAuth](../README.md#Authentication)
 
 ### HTTP request headers
 
-- **Content-Type**: application/vnd.atlas.2024-05-30+json
-- **Accept**: application/vnd.atlas.2024-05-30+json
+- **Content-Type**: application/vnd.atlas.2026-12-09+json
+- **Accept**: application/vnd.atlas.2026-12-09+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -199,7 +199,7 @@ Name | Type | Description  | Notes
 
 > SearchIndexResponse CreateClusterSearchIndex(ctx, groupId, clusterName, searchIndexCreateRequest SearchIndexCreateRequest).Execute()
 
-Create One Atlas Search Index
+Create One MongoDB Search Index
 
 
 ### Example
@@ -250,7 +250,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **groupId** | **string** | Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. | 
-**clusterName** | **string** | Name of the cluster that contains the collection on which to create an Atlas Search index. | 
+**clusterName** | **string** | Name of the cluster that contains the collection on which to create a MongoDB Search index. | 
 
 ### Other Parameters
 
@@ -261,7 +261,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **searchIndexCreateRequest** | [**SearchIndexCreateRequest**](SearchIndexCreateRequest.md) | Creates one Atlas Search index on the specified collection. | 
+ **searchIndexCreateRequest** | [**SearchIndexCreateRequest**](SearchIndexCreateRequest.md) | Creates one MongoDB Search index on the specified collection. | 
 
 ### Return type
 
@@ -284,7 +284,7 @@ Name | Type | Description  | Notes
 
 > DeleteClusterFtsIndex(ctx, groupId, clusterName, indexId).Execute()
 
-Remove One Atlas Search Index
+Remove One MongoDB Search Index
 
 
 ### Example
@@ -334,7 +334,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **groupId** | **string** | Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. | 
 **clusterName** | **string** | Name of the cluster that contains the database and collection with one or more Application Search indexes. | 
-**indexId** | **string** | Unique 24-hexadecimal digit string that identifies the Atlas Search index. Use the [Get All Atlas Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all Atlas Search indexes. | 
+**indexId** | **string** | Unique 24-hexadecimal digit string that identifies the MongoDB Search index. Use the [Get All MongoDB Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all MongoDB Search indexes. | 
 
 ### Other Parameters
 
@@ -438,7 +438,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/vnd.atlas.2024-05-30+json
+- **Accept**: application/vnd.atlas.2026-12-09+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -449,7 +449,7 @@ Name | Type | Description  | Notes
 
 > DeleteClusterSearchIndex(ctx, groupId, clusterName, indexId).Execute()
 
-Remove One Atlas Search Index by ID
+Remove One MongoDB Search Index by ID
 
 
 ### Example
@@ -499,7 +499,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **groupId** | **string** | Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. | 
 **clusterName** | **string** | Name of the cluster that contains the database and collection with one or more Application Search indexes. | 
-**indexId** | **string** | Unique 24-hexadecimal digit string that identifies the Atlas Search index. Use the [Get All Atlas Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all Atlas Search indexes. | 
+**indexId** | **string** | Unique 24-hexadecimal digit string that identifies the MongoDB Search index. Use the [Get All MongoDB Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all MongoDB Search indexes. | 
 
 ### Other Parameters
 
@@ -533,7 +533,7 @@ Name | Type | Description  | Notes
 
 > DeleteIndexByName(ctx, groupId, clusterName, collectionName, databaseName, indexName).Execute()
 
-Remove One Atlas Search Index by Name
+Remove One MongoDB Search Index by Name
 
 
 ### Example
@@ -585,9 +585,9 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **groupId** | **string** | Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. | 
 **clusterName** | **string** | Name of the cluster that contains the database and collection with one or more Application Search indexes. | 
-**collectionName** | **string** | Name of the collection that contains one or more Atlas Search indexes. | 
-**databaseName** | **string** | Label that identifies the database that contains the collection with one or more Atlas Search indexes. | 
-**indexName** | **string** | Name of the Atlas Search index to delete. | 
+**collectionName** | **string** | Name of the collection that contains one or more MongoDB Search indexes. | 
+**databaseName** | **string** | Label that identifies the database that contains the collection with one or more MongoDB Search indexes. | 
+**indexName** | **string** | Name of the MongoDB Search index to delete. | 
 
 ### Other Parameters
 
@@ -623,7 +623,7 @@ Name | Type | Description  | Notes
 
 > ClusterSearchIndex GetClusterFtsIndex(ctx, groupId, clusterName, indexId).Execute()
 
-Return One Atlas Search Index
+Return One MongoDB Search Index
 
 
 ### Example
@@ -674,7 +674,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **groupId** | **string** | Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. | 
-**clusterName** | **string** | Name of the cluster that contains the collection with one or more Atlas Search indexes. | 
+**clusterName** | **string** | Name of the cluster that contains the collection with one or more MongoDB Search indexes. | 
 **indexId** | **string** | Unique 24-hexadecimal digit string that identifies the Application Search [index](https://dochub.mongodb.org/core/index-definitions-fts). Use the [Get All Application Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all Application Search indexes. | 
 
 ### Other Parameters
@@ -707,7 +707,7 @@ Name | Type | Description  | Notes
 
 ## GetClusterSearchDeployment
 
-> ApiSearchDeploymentResponse GetClusterSearchDeployment(ctx, groupId, clusterName).Execute()
+> ApiSearchDeployment20261209Response GetClusterSearchDeployment(ctx, groupId, clusterName).Execute()
 
 Return All Search Nodes
 
@@ -747,7 +747,7 @@ func main() {
         }
         return
     }
-    // response from `GetClusterSearchDeployment`: ApiSearchDeploymentResponse
+    // response from `GetClusterSearchDeployment`: ApiSearchDeployment20261209Response
     fmt.Fprintf(os.Stdout, "Response from `AtlasSearchAPI.GetClusterSearchDeployment`: %v (%v)\n", resp, r)
 }
 ```
@@ -773,7 +773,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ApiSearchDeploymentResponse**](ApiSearchDeploymentResponse.md)
+[**ApiSearchDeployment20261209Response**](ApiSearchDeployment20261209Response.md)
 
 ### Authorization
 [DigestAuth](../README.md#Authentication)
@@ -781,7 +781,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/vnd.atlas.2025-03-12+json
+- **Accept**: application/vnd.atlas.2026-12-09+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -792,7 +792,7 @@ Name | Type | Description  | Notes
 
 > SearchIndexResponse GetClusterSearchIndex(ctx, groupId, clusterName, indexId).Execute()
 
-Return One Atlas Search Index by ID
+Return One MongoDB Search Index by ID
 
 
 ### Example
@@ -843,7 +843,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **groupId** | **string** | Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. | 
-**clusterName** | **string** | Name of the cluster that contains the collection with one or more Atlas Search indexes. | 
+**clusterName** | **string** | Name of the cluster that contains the collection with one or more MongoDB Search indexes. | 
 **indexId** | **string** | Unique 24-hexadecimal digit string that identifies the Application Search [index](https://dochub.mongodb.org/core/index-definitions-fts). Use the [Get All Application Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all Application Search indexes. | 
 
 ### Other Parameters
@@ -878,7 +878,7 @@ Name | Type | Description  | Notes
 
 > SearchIndexResponse GetIndexByName(ctx, groupId, clusterName, collectionName, databaseName, indexName).Execute()
 
-Return One Atlas Search Index by Name
+Return One MongoDB Search Index by Name
 
 
 ### Example
@@ -931,10 +931,10 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **groupId** | **string** | Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. | 
-**clusterName** | **string** | Name of the cluster that contains the collection with one or more Atlas Search indexes. | 
-**collectionName** | **string** | Name of the collection that contains one or more Atlas Search indexes. | 
-**databaseName** | **string** | Label that identifies the database that contains the collection with one or more Atlas Search indexes. | 
-**indexName** | **string** | Name of the Atlas Search index to return. | 
+**clusterName** | **string** | Name of the cluster that contains the collection with one or more MongoDB Search indexes. | 
+**collectionName** | **string** | Name of the collection that contains one or more MongoDB Search indexes. | 
+**databaseName** | **string** | Label that identifies the database that contains the collection with one or more MongoDB Search indexes. | 
+**indexName** | **string** | Name of the MongoDB Search index to return. | 
 
 ### Other Parameters
 
@@ -970,7 +970,7 @@ Name | Type | Description  | Notes
 
 > []ClusterSearchIndex ListClusterFtsIndex(ctx, groupId, clusterName, collectionName, databaseName).Execute()
 
-Return All Atlas Search Indexes for One Collection
+Return All MongoDB Search Indexes for One Collection
 
 
 ### Example
@@ -1022,9 +1022,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **groupId** | **string** | Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. | 
-**clusterName** | **string** | Name of the cluster that contains the collection with one or more Atlas Search indexes. | 
-**collectionName** | **string** | Name of the collection that contains one or more Atlas Search indexes. | 
-**databaseName** | **string** | Human-readable label that identifies the database that contains the collection with one or more Atlas Search indexes. | 
+**clusterName** | **string** | Name of the cluster that contains the collection with one or more MongoDB Search indexes. | 
+**collectionName** | **string** | Name of the collection that contains one or more MongoDB Search indexes. | 
+**databaseName** | **string** | Human-readable label that identifies the database that contains the collection with one or more MongoDB Search indexes. | 
 
 ### Other Parameters
 
@@ -1059,7 +1059,7 @@ Name | Type | Description  | Notes
 
 > []SearchIndexResponse ListClusterSearchIndexes(ctx, groupId, clusterName).Execute()
 
-Return All Atlas Search Indexes for One Cluster
+Return All MongoDB Search Indexes for One Cluster
 
 
 ### Example
@@ -1109,7 +1109,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **groupId** | **string** | Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. | 
-**clusterName** | **string** | Name of the cluster that contains the collection with one or more Atlas Search indexes. | 
+**clusterName** | **string** | Name of the cluster that contains the collection with one or more MongoDB Search indexes. | 
 
 ### Other Parameters
 
@@ -1142,7 +1142,7 @@ Name | Type | Description  | Notes
 
 > []SearchIndexResponse ListSearchIndex(ctx, groupId, clusterName, collectionName, databaseName).Execute()
 
-Return All Atlas Search Indexes for One Collection
+Return All MongoDB Search Indexes for One Collection
 
 
 ### Example
@@ -1194,9 +1194,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **groupId** | **string** | Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. | 
-**clusterName** | **string** | Name of the cluster that contains the collection with one or more Atlas Search indexes. | 
-**collectionName** | **string** | Name of the collection that contains one or more Atlas Search indexes. | 
-**databaseName** | **string** | Label that identifies the database that contains the collection with one or more Atlas Search indexes. | 
+**clusterName** | **string** | Name of the cluster that contains the collection with one or more MongoDB Search indexes. | 
+**collectionName** | **string** | Name of the collection that contains one or more MongoDB Search indexes. | 
+**databaseName** | **string** | Label that identifies the database that contains the collection with one or more MongoDB Search indexes. | 
 
 ### Other Parameters
 
@@ -1231,7 +1231,7 @@ Name | Type | Description  | Notes
 
 > ClusterSearchIndex UpdateClusterFtsIndex(ctx, groupId, clusterName, indexId, clusterSearchIndex ClusterSearchIndex).Execute()
 
-Update One Atlas Search Index
+Update One MongoDB Search Index
 
 
 ### Example
@@ -1283,8 +1283,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **groupId** | **string** | Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. | 
-**clusterName** | **string** | Name of the cluster that contains the collection whose Atlas Search index to update. | 
-**indexId** | **string** | Unique 24-hexadecimal digit string that identifies the Atlas Search [index](https://dochub.mongodb.org/core/index-definitions-fts). Use the [Get All Atlas Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all Atlas Search indexes. | 
+**clusterName** | **string** | Name of the cluster that contains the collection whose MongoDB Search index to update. | 
+**indexId** | **string** | Unique 24-hexadecimal digit string that identifies the MongoDB Search [index](https://dochub.mongodb.org/core/index-definitions-fts). Use the [Get All MongoDB Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all MongoDB Search indexes. | 
 
 ### Other Parameters
 
@@ -1296,7 +1296,7 @@ Name | Type | Description  | Notes
 
 
 
- **clusterSearchIndex** | [**ClusterSearchIndex**](ClusterSearchIndex.md) | Details to update on the Atlas Search index. | 
+ **clusterSearchIndex** | [**ClusterSearchIndex**](ClusterSearchIndex.md) | Details to update on the MongoDB Search index. | 
 
 ### Return type
 
@@ -1317,7 +1317,7 @@ Name | Type | Description  | Notes
 
 ## UpdateClusterSearchDeployment
 
-> ApiSearchDeploymentResponse UpdateClusterSearchDeployment(ctx, groupId, clusterName, apiSearchDeploymentRequest ApiSearchDeploymentRequest).Execute()
+> ApiSearchDeployment20261209Response UpdateClusterSearchDeployment(ctx, groupId, clusterName, apiSearchDeploymentRequest ApiSearchDeploymentRequest).Execute()
 
 Update Search Nodes
 
@@ -1358,7 +1358,7 @@ func main() {
         }
         return
     }
-    // response from `UpdateClusterSearchDeployment`: ApiSearchDeploymentResponse
+    // response from `UpdateClusterSearchDeployment`: ApiSearchDeployment20261209Response
     fmt.Fprintf(os.Stdout, "Response from `AtlasSearchAPI.UpdateClusterSearchDeployment`: %v (%v)\n", resp, r)
 }
 ```
@@ -1385,15 +1385,15 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ApiSearchDeploymentResponse**](ApiSearchDeploymentResponse.md)
+[**ApiSearchDeployment20261209Response**](ApiSearchDeployment20261209Response.md)
 
 ### Authorization
 [DigestAuth](../README.md#Authentication)
 
 ### HTTP request headers
 
-- **Content-Type**: application/vnd.atlas.2024-05-30+json
-- **Accept**: application/vnd.atlas.2024-05-30+json
+- **Content-Type**: application/vnd.atlas.2026-12-09+json
+- **Accept**: application/vnd.atlas.2026-12-09+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -1404,7 +1404,7 @@ Name | Type | Description  | Notes
 
 > SearchIndexResponse UpdateClusterSearchIndex(ctx, groupId, clusterName, indexId, searchIndexUpdateRequest SearchIndexUpdateRequest).Execute()
 
-Update One Atlas Search Index by ID
+Update One MongoDB Search Index by ID
 
 
 ### Example
@@ -1456,8 +1456,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **groupId** | **string** | Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. | 
-**clusterName** | **string** | Name of the cluster that contains the collection whose Atlas Search index you want to update. | 
-**indexId** | **string** | Unique 24-hexadecimal digit string that identifies the Atlas Search [index](https://dochub.mongodb.org/core/index-definitions-fts). Use the [Get All Atlas Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all Atlas Search indexes. | 
+**clusterName** | **string** | Name of the cluster that contains the collection whose MongoDB Search index you want to update. | 
+**indexId** | **string** | Unique 24-hexadecimal digit string that identifies the MongoDB Search [index](https://dochub.mongodb.org/core/index-definitions-fts). Use the [Get All MongoDB Search Indexes for a Collection API](https://docs.atlas.mongodb.com/reference/api/fts-indexes-get-all/) endpoint to find the IDs of all MongoDB Search indexes. | 
 
 ### Other Parameters
 
@@ -1469,7 +1469,7 @@ Name | Type | Description  | Notes
 
 
 
- **searchIndexUpdateRequest** | [**SearchIndexUpdateRequest**](SearchIndexUpdateRequest.md) | Details to update on the Atlas Search index. | 
+ **searchIndexUpdateRequest** | [**SearchIndexUpdateRequest**](SearchIndexUpdateRequest.md) | Details to update on the MongoDB Search index. | 
 
 ### Return type
 
@@ -1492,7 +1492,7 @@ Name | Type | Description  | Notes
 
 > SearchIndexResponse UpdateIndexByName(ctx, groupId, clusterName, collectionName, databaseName, indexName, searchIndexUpdateRequest SearchIndexUpdateRequest).Execute()
 
-Update One Atlas Search Index by Name
+Update One MongoDB Search Index by Name
 
 
 ### Example
@@ -1546,10 +1546,10 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **groupId** | **string** | Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. | 
-**clusterName** | **string** | Name of the cluster that contains the collection whose Atlas Search index you want to update. | 
-**collectionName** | **string** | Name of the collection that contains one or more Atlas Search indexes. | 
-**databaseName** | **string** | Label that identifies the database that contains the collection with one or more Atlas Search indexes. | 
-**indexName** | **string** | Name of the Atlas Search index to update. | 
+**clusterName** | **string** | Name of the cluster that contains the collection whose MongoDB Search index you want to update. | 
+**collectionName** | **string** | Name of the collection that contains one or more MongoDB Search indexes. | 
+**databaseName** | **string** | Label that identifies the database that contains the collection with one or more MongoDB Search indexes. | 
+**indexName** | **string** | Name of the MongoDB Search index to update. | 
 
 ### Other Parameters
 
@@ -1563,7 +1563,7 @@ Name | Type | Description  | Notes
 
 
 
- **searchIndexUpdateRequest** | [**SearchIndexUpdateRequest**](SearchIndexUpdateRequest.md) | Details to update the Atlas Search index with. | 
+ **searchIndexUpdateRequest** | [**SearchIndexUpdateRequest**](SearchIndexUpdateRequest.md) | Details to update the MongoDB Search index with. | 
 
 ### Return type
 

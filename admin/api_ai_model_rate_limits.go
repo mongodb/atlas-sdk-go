@@ -41,8 +41,8 @@ type AIModelRateLimitsAPI interface {
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-		@param cloud Cloud provider scope. Must be \"ANY\". Additional values will be supported in future API versions.
-		@param geography Geography scope. Must be \"ANY\". Additional values will be supported in future API versions.
+		@param cloud Cloud provider scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`.
+		@param geography Geography scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`.
 		@param modelGroupName The name of the model group to be retrieved.
 		@return GetGroupRateLimitsApiRequest
 	*/
@@ -90,8 +90,8 @@ type AIModelRateLimitsAPI interface {
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param orgId Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [`/orgs`](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access.
-		@param cloud Cloud provider scope. Must be \"ANY\". Additional values will be supported in future API versions.
-		@param geography Geography scope. Must be \"ANY\". Additional values will be supported in future API versions.
+		@param cloud Cloud provider scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`.
+		@param geography Geography scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`.
 		@param modelGroupName The name of the model group to be retrieved.
 		@return GetOrgRateLimitsApiRequest
 	*/
@@ -116,8 +116,8 @@ type AIModelRateLimitsAPI interface {
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-		@param cloud Cloud provider scope. Must be \"ANY\". Additional values will be supported in future API versions.
-		@param geography Geography scope. Must be \"ANY\". Additional values will be supported in future API versions.
+		@param cloud Cloud provider scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`.
+		@param geography Geography scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`.
 		@param modelGroupName The name of the model group to be reset to default rate limits.
 		@return ResetGroupModelLimitsApiRequest
 	*/
@@ -165,8 +165,8 @@ type AIModelRateLimitsAPI interface {
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-		@param cloud Cloud provider scope. Must be \"ANY\". Additional values will be supported in future API versions.
-		@param geography Geography scope. Must be \"ANY\". Additional values will be supported in future API versions.
+		@param cloud Cloud provider scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`.
+		@param geography Geography scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`.
 		@param modelGroupName The name of the model group to be updated.
 		@param aiModelsRateLimitUpdateRequest A request containing the new rate limits for the given model group.
 		@return UpdateGroupRateLimitsApiRequest
@@ -376,8 +376,8 @@ Retrieve a single scoped AI model rate limit for the given group.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-	@param cloud Cloud provider scope. Must be \"ANY\". Additional values will be supported in future API versions.
-	@param geography Geography scope. Must be \"ANY\". Additional values will be supported in future API versions.
+	@param cloud Cloud provider scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`.
+	@param geography Geography scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`.
 	@param modelGroupName The name of the model group to be retrieved.
 	@return GetGroupRateLimitsApiRequest
 */
@@ -678,8 +678,8 @@ Retrieve a single scoped AI model rate limit for the given organization.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param orgId Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [`/orgs`](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access.
-	@param cloud Cloud provider scope. Must be \"ANY\". Additional values will be supported in future API versions.
-	@param geography Geography scope. Must be \"ANY\". Additional values will be supported in future API versions.
+	@param cloud Cloud provider scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`.
+	@param geography Geography scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`.
 	@param modelGroupName The name of the model group to be retrieved.
 	@return GetOrgRateLimitsApiRequest
 */
@@ -831,8 +831,8 @@ Reset the scoped AI model rate limit for the given model group to default values
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-	@param cloud Cloud provider scope. Must be \"ANY\". Additional values will be supported in future API versions.
-	@param geography Geography scope. Must be \"ANY\". Additional values will be supported in future API versions.
+	@param cloud Cloud provider scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`.
+	@param geography Geography scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`.
 	@param modelGroupName The name of the model group to be reset to default rate limits.
 	@return ResetGroupModelLimitsApiRequest
 */
@@ -1104,8 +1104,8 @@ Update a scoped AI model rate limit for the given model group.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param groupId Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access.  **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups.
-	@param cloud Cloud provider scope. Must be \"ANY\". Additional values will be supported in future API versions.
-	@param geography Geography scope. Must be \"ANY\". Additional values will be supported in future API versions.
+	@param cloud Cloud provider scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`.
+	@param geography Geography scope. Must be \"ANY\". Additional values will be supported in future API versions. Possible values are `ANY`.
 	@param modelGroupName The name of the model group to be updated.
 	@return UpdateGroupRateLimitsApiRequest
 */

@@ -255,12 +255,12 @@ Name | Type | Description  | Notes
 
 
 
- **m** | **[]string** | One or more measurements to return. If omitted, the resource returns all measurements. To specify multiple values for &#x60;m&#x60;, repeat the &#x60;m&#x60; parameter for each value. | 
- **granularity** | **string** | Interval between consecutive data points, in ISO 8601 duration format. If omitted, MongoDB Cloud chooses the resolution from the width of the window. | 
+ **m** | **[]string** | One or more measurements to return. If omitted, the resource returns all measurements. To specify multiple values for `m`, repeat the `m` parameter for each value. Possible values are `SYSTEM_CPU`, `SYSTEM_MEMORY`, `SYSTEM_NETWORK`, `DISK_IOPS`, `DISK_LATENCY`, `DISK_THROUGHPUT`, `DISK_SPACE`, `CONNECTIONS`, `OPCOUNTERS`, `QUEUES`, and `REPLICATION_LAG`. | 
+ **granularity** | **string** | Interval between consecutive data points, in ISO 8601 duration format. If omitted, MongoDB Cloud chooses the resolution from the width of the window. Possible values are `PT30S`, `PT1M`, `PT3M`, `PT15M`, `PT1H`, and `PT3H`. | 
  **period** | **string** | Duration over which Atlas reports the metrics. This parameter expresses its value in the ISO 8601 duration format in UTC. Include this parameter when you do not set **start** and **end**. | 
  **start** | **time.Time** | Date and time when MongoDB Cloud begins reporting the metrics. This parameter expresses its value in the ISO 8601 timestamp format in UTC. Include this parameter when you do not set **period**. | 
  **end** | **time.Time** | Date and time when MongoDB Cloud stops reporting the metrics. This parameter expresses its value in the ISO 8601 timestamp format in UTC. Include this parameter when you do not set **period**. | 
- **nodeType** | **string** | Members of the shard whose readings are averaged into the shard&#39;s series. | [default to &quot;ALL&quot;]
+ **nodeType** | **string** | Members of the shard whose readings are averaged into the shard's series. Possible values are `ALL`, `PRIMARIES`, and `SECONDARIES`. | [default to &quot;ALL&quot;]
 
 ### Return type
 
@@ -347,7 +347,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **includeCount** | **bool** | Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to &#x60;false&#x60;, MongoDB Cloud may skip an additional count operation. The response may still include &#x60;totalCount&#x60; when the count is available without additional calculation. | [default to true]
+ **includeCount** | **bool** | Flag that indicates whether MongoDB Cloud calculates the total number of items for the response. When set to `false`, MongoDB Cloud may skip an additional count operation. The response may still include `totalCount` when the count is available without additional calculation. | [default to true]
  **itemsPerPage** | **int** | Number of items that the response returns per page. | [default to 100]
  **pageNum** | **int** | Number of the page that displays the current set of the total objects that the response returns. | [default to 1]
 
@@ -439,12 +439,12 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **m** | **[]string** | One or more measurements to return. If omitted, the resource returns all measurements. To specify multiple values for &#x60;m&#x60;, repeat the &#x60;m&#x60; parameter for each value. | 
- **granularity** | **string** | Interval between consecutive data points, in ISO 8601 duration format. If omitted, MongoDB Cloud chooses the resolution from the width of the window. | 
+ **m** | **[]string** | One or more measurements to return. If omitted, the resource returns all measurements. To specify multiple values for `m`, repeat the `m` parameter for each value. Possible values are `SYSTEM_CPU`, `SYSTEM_MEMORY`, `SYSTEM_NETWORK`, `DISK_IOPS`, `DISK_LATENCY`, `DISK_THROUGHPUT`, `DISK_SPACE`, `CONNECTIONS`, `OPCOUNTERS`, `QUEUES`, and `REPLICATION_LAG`. | 
+ **granularity** | **string** | Interval between consecutive data points, in ISO 8601 duration format. If omitted, MongoDB Cloud chooses the resolution from the width of the window. Possible values are `PT30S`, `PT1M`, `PT3M`, `PT15M`, `PT1H`, and `PT3H`. | 
  **period** | **string** | Duration over which Atlas reports the metrics. This parameter expresses its value in the ISO 8601 duration format in UTC. Include this parameter when you do not set **start** and **end**. | 
  **start** | **time.Time** | Date and time when MongoDB Cloud begins reporting the metrics. This parameter expresses its value in the ISO 8601 timestamp format in UTC. Include this parameter when you do not set **period**. | 
  **end** | **time.Time** | Date and time when MongoDB Cloud stops reporting the metrics. This parameter expresses its value in the ISO 8601 timestamp format in UTC. Include this parameter when you do not set **period**. | 
- **nodeType** | **string** | Members of each shard whose readings are averaged into the shard&#39;s series. | [default to &quot;ALL&quot;]
+ **nodeType** | **string** | Members of each shard whose readings are averaged into the shard's series. Possible values are `ALL`, `PRIMARIES`, and `SECONDARIES`. | [default to &quot;ALL&quot;]
 
 ### Return type
 

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **InstanceSizes** | Pointer to [**[]ClusterCloudProviderInstanceSize**](ClusterCloudProviderInstanceSize.md) | List of instances sizes that this cloud provider supports. | [optional] [readonly] 
-**Provider** | Pointer to **string** | Human-readable label that identifies the Cloud provider. | [optional] 
+**Provider** | Pointer to **string** | Human-readable label that identifies the Cloud provider. Possible values are &#x60;AWS&#x60;, &#x60;GCP&#x60;, and &#x60;AZURE&#x60;. | [optional] 
 
 ## Methods
 

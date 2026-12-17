@@ -6,7 +6,7 @@ package admin
 type AlertsNotificationRootForGroup struct {
 	// Datadog API Key that MongoDB Cloud needs to send alert notifications to Datadog. You can find this API key in the Datadog dashboard. The resource requires this parameter when `\"notifications.[n].typeName\" : \"DATADOG\"`.  **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you:  * View or edit the alert through the Atlas UI.  * Query the alert for the notification through the Atlas Administration API.
 	DatadogApiKey *string `json:"datadogApiKey,omitempty"`
-	// Datadog region that indicates which API Uniform Resource Locator (URL) to use. The resource requires this parameter when `\"notifications.[n].typeName\" : \"DATADOG\"`.
+	// Datadog region that indicates which API Uniform Resource Locator (URL) to use. The resource requires this parameter when `\"notifications.[n].typeName\" : \"DATADOG\"`. Possible values are `US`, `EU`, `US3`, `US5`, `AP1`, `AP2`, and `US1_FED`.
 	DatadogRegion *string `json:"datadogRegion,omitempty"`
 	// Number of minutes that MongoDB Cloud waits after detecting an alert condition before it sends out the first notification.
 	DelayMin *int `json:"delayMin,omitempty"`
@@ -16,13 +16,13 @@ type AlertsNotificationRootForGroup struct {
 	IntervalMin *int `json:"intervalMin,omitempty"`
 	// The `notifierId` is a system-generated unique identifier assigned to each notification method. This is needed when updating third-party notifications without requiring explicit authentication credentials.
 	NotifierId *string `json:"notifierId,omitempty"`
-	// Human-readable label that displays the alert notification type.
+	// Human-readable label that displays the alert notification type. Possible values are `DATADOG`, `EMAIL`, `GROUP`, `HIP_CHAT`, `MICROSOFT_TEAMS`, `OPERATIONS_CONTACT`, `OPS_GENIE`, `ORG`, `PAGER_DUTY`, `SLACK`, `SMS`, `TEAM`, `USER`, `VICTOR_OPS`, and `WEBHOOK`.
 	TypeName *string `json:"typeName,omitempty"`
 	// Email address to which MongoDB Cloud sends alert notifications. The resource requires this parameter when `\"notifications.[n].typeName\" : \"EMAIL\"`. You don't need to set this value to send emails to individual or groups of MongoDB Cloud users including:  - specific MongoDB Cloud users (`\"notifications.[n].typeName\" : \"USER\"`) - MongoDB Cloud users with specific project roles (`\"notifications.[n].typeName\" : \"GROUP\"`) - MongoDB Cloud users with specific organization roles (`\"notifications.[n].typeName\" : \"ORG\"`) - MongoDB Cloud teams (`\"notifications.[n].typeName\" : \"TEAM\"`)  To send emails to one MongoDB Cloud user or grouping of users, set the `notifications.[n].emailEnabled` parameter.
 	EmailAddress *string `json:"emailAddress,omitempty"`
 	// Flag that indicates whether MongoDB Cloud should send email notifications. The resource requires this parameter when one of the following values have been set:  - `\"notifications.[n].typeName\" : \"ORG\"` - `\"notifications.[n].typeName\" : \"GROUP\"` - `\"notifications.[n].typeName\" : \"USER\"`
 	EmailEnabled *bool `json:"emailEnabled,omitempty"`
-	// List that contains the one or more organization roles that receive the configured alert. This parameter is available when `\"notifications.[n].typeName\" : \"GROUP\"` or `\"notifications.[n].typeName\" : \"ORG\"`. If you include this parameter, MongoDB Cloud sends alerts only to users assigned the roles you specify in the array. If you omit this parameter, MongoDB Cloud sends alerts to users assigned any role.
+	// List that contains the one or more organization roles that receive the configured alert. This parameter is available when `\"notifications.[n].typeName\" : \"GROUP\"` or `\"notifications.[n].typeName\" : \"ORG\"`. If you include this parameter, MongoDB Cloud sends alerts only to users assigned the roles you specify in the array. If you omit this parameter, MongoDB Cloud sends alerts to users assigned any role. Possible values are `ORG_OWNER`, `ORG_MEMBER`, `ORG_GROUP_CREATOR`, `ORG_BILLING_ADMIN`, `ORG_BILLING_READ_ONLY`, and `ORG_READ_ONLY`.
 	Roles *[]string `json:"roles,omitempty"`
 	// Flag that indicates whether MongoDB Cloud should send text message notifications. The resource requires this parameter when one of the following values have been set:  - `\"notifications.[n].typeName\" : \"ORG\"` - `\"notifications.[n].typeName\" : \"GROUP\"` - `\"notifications.[n].typeName\" : \"USER\"`
 	SmsEnabled *bool `json:"smsEnabled,omitempty"`
@@ -34,9 +34,9 @@ type AlertsNotificationRootForGroup struct {
 	MicrosoftTeamsWebhookUrl *string `json:"microsoftTeamsWebhookUrl,omitempty"`
 	// API Key that MongoDB Cloud needs to send this notification via OpsGenie. The resource requires this parameter when `\"notifications.[n].typeName\" : \"OPS_GENIE\"`. If the key later becomes invalid, MongoDB Cloud sends an email to the project owners. If the key remains invalid, MongoDB Cloud removes it.  **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you:  * View or edit the alert through the Atlas UI.  * Query the alert for the notification through the Atlas Administration API.
 	OpsGenieApiKey *string `json:"opsGenieApiKey,omitempty"`
-	// OpsGenie region that indicates which API Uniform Resource Locator (URL) to use.
+	// OpsGenie region that indicates which API Uniform Resource Locator (URL) to use. Possible values are `US` and `EU`.
 	OpsGenieRegion *string `json:"opsGenieRegion,omitempty"`
-	// PagerDuty region that indicates which API Uniform Resource Locator (URL) to use.
+	// PagerDuty region that indicates which API Uniform Resource Locator (URL) to use. Possible values are `US` and `EU`.
 	Region *string `json:"region,omitempty"`
 	// PagerDuty service key that MongoDB Cloud needs to send notifications via PagerDuty. The resource requires this parameter when `\"notifications.[n].typeName\" : \"PAGER_DUTY\"`. If the key later becomes invalid, MongoDB Cloud sends an email to the project owners. If the key remains invalid, MongoDB Cloud removes it.  **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you:  * View or edit the alert through the Atlas UI.  * Query the alert for the notification through the Atlas Administration API.
 	ServiceKey *string `json:"serviceKey,omitempty"`

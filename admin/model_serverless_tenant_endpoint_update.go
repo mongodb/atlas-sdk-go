@@ -7,7 +7,7 @@ type ServerlessTenantEndpointUpdate struct {
 	// Human-readable comment associated with the private endpoint.
 	// Write only field.
 	Comment *string `json:"comment,omitempty"`
-	// Human-readable label that identifies the cloud provider of the tenant endpoint.
+	// Human-readable label that identifies the cloud provider of the tenant endpoint. Possible values are `AWS` and `AZURE`.
 	// Write only field.
 	ProviderName string `json:"providerName"`
 	// Unique string that identifies the Azure private endpoint's network interface for this private endpoint service.

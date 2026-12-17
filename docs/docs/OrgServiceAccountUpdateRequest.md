@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Description** | Pointer to **string** | Human readable description for the Service Account. | [optional] 
 **Name** | Pointer to **string** | Human-readable name for the Service Account. The name is modifiable and does not have to be unique. | [optional] 
-**Roles** | Pointer to **[]string** | A list of organization-level roles for the Service Account. | [optional] 
+**Roles** | Pointer to **[]string** | A list of organization-level roles for the Service Account. Possible values are &#x60;ORG_MEMBER&#x60;, &#x60;ORG_READ_ONLY&#x60;, &#x60;ORG_BILLING_ADMIN&#x60;, &#x60;ORG_BILLING_READ_ONLY&#x60;, &#x60;ORG_STREAM_PROCESSING_ADMIN&#x60;, &#x60;ORG_GROUP_CREATOR&#x60;, and &#x60;ORG_OWNER&#x60;. | [optional] 
 
 ## Methods
 

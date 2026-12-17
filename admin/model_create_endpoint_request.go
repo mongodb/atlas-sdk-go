@@ -4,7 +4,7 @@ package admin
 
 // CreateEndpointRequest struct for CreateEndpointRequest
 type CreateEndpointRequest struct {
-	// Cloud service provider that manages this private endpoint.
+	// Cloud service provider that manages this private endpoint. Possible values are `AWS`, `AZURE`, and `GCP`.
 	CloudProvider *string `json:"cloudProvider,omitempty"`
 	// Unique string that identifies the private endpoint's network interface that someone added to this private endpoint service.
 	// Write only field.

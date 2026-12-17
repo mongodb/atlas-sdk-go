@@ -56,7 +56,7 @@ type BackupRestoreJob struct {
 	PointInTimeUTCMillis *int64 `json:"pointInTimeUTCMillis,omitempty"`
 	// Unique 24-hexadecimal digit string that identifies the snapshot to restore. If you set `snapshotId`, you can't set `oplogInc`, `oplogTs`, `pointInTimeUTCMillis`, or `checkpointId`.
 	SnapshotId *string `json:"snapshotId,omitempty"`
-	// Human-readable label that identifies the status of the downloadable file at the time of the request.
+	// Human-readable label that identifies the status of the downloadable file at the time of the request. Possible values are `IN_PROGRESS`, `BROKEN`, `KILLED`, and `FINISHED`.
 	// Read only field.
 	StatusName *string           `json:"statusName,omitempty"`
 	Timestamp  *ApiBSONTimestamp `json:"timestamp,omitempty"`

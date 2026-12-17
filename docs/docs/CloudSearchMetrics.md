@@ -5,11 +5,11 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **GroupId** | **string** | Unique 24-hexadecimal digit string that identifies the project. | [readonly] 
-**HardwareMetrics** | [**[]FTSMetric**](FTSMetric.md) | List that contains all host compute, memory, and storage utilization dedicated to Atlas Search when MongoDB Atlas received this request. | [readonly] 
-**IndexMetrics** | [**[]FTSMetric**](FTSMetric.md) | List that contains all performance and utilization measurements that Atlas Search index performed by the time MongoDB Atlas received this request. | [readonly] 
+**HardwareMetrics** | [**[]FTSMetric**](FTSMetric.md) | List that contains all host compute, memory, and storage utilization dedicated to MongoDB Search when MongoDB Atlas received this request. | [readonly] 
+**IndexMetrics** | [**[]FTSMetric**](FTSMetric.md) | List that contains all performance and utilization measurements that MongoDB Search index performed by the time MongoDB Atlas received this request. | [readonly] 
 **Links** | Pointer to [**[]Link**](Link.md) | List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships. | [optional] [readonly] 
 **ProcessId** | **string** | Hostname and port that identifies the process. | [readonly] 
-**StatusMetrics** | [**[]FTSMetric**](FTSMetric.md) | List that contains all available Atlas Search status metrics when MongoDB Atlas received this request. | 
+**StatusMetrics** | [**[]FTSMetric**](FTSMetric.md) | List that contains all available MongoDB Search status metrics when MongoDB Atlas received this request. | 
 
 ## Methods
 

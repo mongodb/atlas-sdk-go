@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AutoScaling** | Pointer to [**ApiSearchAutoScaling**](ApiSearchAutoScaling.md) | Settings that let Atlas change the Search Node tier on its own. Bounds apply to the whole deployment, and Atlas scales each region and shard independently within them. Omit to keep autoscaling off. | [optional] 
+**AutoScaling** | Pointer to [**ApiSearchAutoScalingRequest**](ApiSearchAutoScalingRequest.md) |  | [optional] 
 **DefaultNodeCount** | Pointer to **int** | Default number of Search Nodes per region. Applied to a region without an explicit override. | [optional] 
 **Specs** | [**[]ApiSearchDeploymentRequestSpec**](ApiSearchDeploymentRequestSpec.md) | List of settings that configure the Search Nodes for your cluster. Provide one element per region when configuring asymmetric deployments; a single element applies to all regions. | 
 
@@ -29,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetAutoScaling
 
-`func (o *ApiSearchDeploymentRequest) GetAutoScaling() ApiSearchAutoScaling`
+`func (o *ApiSearchDeploymentRequest) GetAutoScaling() ApiSearchAutoScalingRequest`
 
 GetAutoScaling returns the AutoScaling field if non-nil, zero value otherwise.
 
 ### GetAutoScalingOk
 
-`func (o *ApiSearchDeploymentRequest) GetAutoScalingOk() (*ApiSearchAutoScaling, bool)`
+`func (o *ApiSearchDeploymentRequest) GetAutoScalingOk() (*ApiSearchAutoScalingRequest, bool)`
 
 GetAutoScalingOk returns a tuple with the AutoScaling field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAutoScaling
 
-`func (o *ApiSearchDeploymentRequest) SetAutoScaling(v ApiSearchAutoScaling)`
+`func (o *ApiSearchDeploymentRequest) SetAutoScaling(v ApiSearchAutoScalingRequest)`
 
 SetAutoScaling sets AutoScaling field to given value.
 

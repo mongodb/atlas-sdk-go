@@ -4,24 +4,25 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CollectionName** | Pointer to **string** | Label that identifies the collection that contains one or more Atlas Search indexes. | [optional] 
-**Database** | Pointer to **string** | Label that identifies the database that contains the collection with one or more Atlas Search indexes. | [optional] 
-**IndexID** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies this Atlas Search index. | [optional] 
+**CollectionName** | Pointer to **string** | Label that identifies the collection that contains one or more MongoDB Search indexes. | [optional] 
+**Database** | Pointer to **string** | Label that identifies the database that contains the collection with one or more MongoDB Search indexes. | [optional] 
+**EffectiveNumPartitions** | **int** | Number of partitions the index is configured to use. | [readonly] 
+**IndexID** | Pointer to **string** | Unique 24-hexadecimal digit string that identifies this MongoDB Search index. | [optional] 
 **LatestDefinition** | Pointer to [**BaseSearchIndexResponseLatestDefinition**](BaseSearchIndexResponseLatestDefinition.md) |  | [optional] 
 **LatestDefinitionVersion** | Pointer to [**SearchIndexDefinitionVersion**](SearchIndexDefinitionVersion.md) |  | [optional] 
 **Name** | Pointer to **string** | Label that identifies this index. Within each namespace, the names of all indexes must be unique. | [optional] 
 **Queryable** | Pointer to **bool** | Flag that indicates whether the index is queryable on the nodes currently receiving query traffic. | [optional] 
-**Status** | Pointer to **string** | Condition of the search index when you made this request.  - &#x60;DELETING&#x60;: The index is being deleted. - &#x60;FAILED&#x60; The index build failed. Indexes can enter the FAILED state due to an invalid index definition. - &#x60;STALE&#x60;: The index is queryable but has stopped replicating data from the indexed collection. Searches on the index may return out-of-date data. - &#x60;PENDING&#x60;: Atlas has not yet started building the index. - &#x60;BUILDING&#x60;: Atlas is building or re-building the index after an edit. - &#x60;READY&#x60;: The index is ready and can support queries. | [optional] 
+**Status** | Pointer to **string** | Condition of the search index when you made this request.  - &#x60;DELETING&#x60;: The index is being deleted. - &#x60;FAILED&#x60; The index build failed. Indexes can enter the FAILED state due to an invalid index definition. - &#x60;STALE&#x60;: The index is queryable but has stopped replicating data from the indexed collection. Searches on the index may return out-of-date data. - &#x60;PENDING&#x60;: Atlas has not yet started building the index. - &#x60;BUILDING&#x60;: Atlas is building or re-building the index after an edit. - &#x60;READY&#x60;: The index is ready and can support queries. Additional possible values are &#x60;DOES_NOT_EXIST&#x60;. | [optional] 
 **StatusDetail** | Pointer to [**[]VectorSearchHostStatusDetail**](VectorSearchHostStatusDetail.md) | List of documents detailing index status on each host. | [optional] 
-**Type** | Pointer to **string** | Type of the index. The default type is search. | [optional] 
-**SynonymMappingStatus** | Pointer to **string** | Status that describes this index&#39;s synonym mappings. This status appears only if the index has synonyms defined. | [optional] 
+**Type** | Pointer to **string** | Type of the index. The default type is search. Possible values are &#x60;search&#x60; and &#x60;vectorSearch&#x60;. | [optional] 
+**SynonymMappingStatus** | Pointer to **string** | Status that describes this index&#39;s synonym mappings. This status appears only if the index has synonyms defined. Possible values are &#x60;FAILED&#x60;, &#x60;BUILDING&#x60;, and &#x60;READY&#x60;. | [optional] 
 **SynonymMappingStatusDetail** | Pointer to [**[]map[string]SynonymMappingStatusDetail**](map[string]SynonymMappingStatusDetail.md) | A list of documents describing the status of the index&#39;s synonym mappings on each search host. Only appears if the index has synonyms defined. | [optional] 
 
 ## Methods
 
 ### NewSearchIndexResponse
 
-`func NewSearchIndexResponse() *SearchIndexResponse`
+`func NewSearchIndexResponse(effectiveNumPartitions int, ) *SearchIndexResponse`
 
 NewSearchIndexResponse instantiates a new SearchIndexResponse object
 This constructor will assign default values to properties that have it defined,
@@ -97,6 +98,25 @@ HasDatabase returns a boolean if a field has been set.
 `func (o *SearchIndexResponse) SetDatabaseNil()`
 
 SetDatabaseNil sets Database to an explicit JSON null when marshaled, overriding any value previously set with SetDatabase. Calling SetDatabase again clears the null override.
+
+### GetEffectiveNumPartitions
+
+`func (o *SearchIndexResponse) GetEffectiveNumPartitions() int`
+
+GetEffectiveNumPartitions returns the EffectiveNumPartitions field if non-nil, zero value otherwise.
+
+### GetEffectiveNumPartitionsOk
+
+`func (o *SearchIndexResponse) GetEffectiveNumPartitionsOk() (*int, bool)`
+
+GetEffectiveNumPartitionsOk returns a tuple with the EffectiveNumPartitions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEffectiveNumPartitions
+
+`func (o *SearchIndexResponse) SetEffectiveNumPartitions(v int)`
+
+SetEffectiveNumPartitions sets EffectiveNumPartitions field to given value.
 
 ### GetIndexID
 

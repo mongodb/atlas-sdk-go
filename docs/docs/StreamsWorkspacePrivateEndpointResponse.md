@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Id** | Pointer to **string** | Unique identifier of your VPC endpoint. | [optional] 
 **Provider** | Pointer to **string** | Cloud provider hosting the VPC endpoint. | [optional] [readonly] 
 **Region** | Pointer to **string** | Human-readable label identifying the region of your VPC endpoint. | [optional] 
-**Status** | Pointer to **string** | Status of the endpoint registration. | [optional] [readonly] 
+**Status** | Pointer to **string** | Status of the endpoint registration. Possible values are &#x60;PENDING&#x60;, &#x60;OK&#x60;, &#x60;FAILED&#x60;, and &#x60;DELETING&#x60;. | [optional] [readonly] 
 
 ## Methods
 

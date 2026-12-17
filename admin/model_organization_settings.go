@@ -13,8 +13,13 @@ type OrganizationSettings struct {
 	MaxServiceAccountSecretValidityInHours *int `json:"maxServiceAccountSecretValidityInHours,omitempty"`
 	// Flag that indicates whether to require users to set up Multi-Factor Authentication (MFA) before accessing the specified organization. To learn more, see: https://www.mongodb.com/docs/atlas/security-multi-factor-authentication/.
 	MultiFactorAuthRequired *bool `json:"multiFactorAuthRequired,omitempty"`
-	// String that specifies a distribution list email address for the specified organization to receive proactive notifications about its infrastructure. The operations contact is used for notifications only and is not authorized to make decisions or approvals. Passing an explicit null clears the existing operations contact (if any). An empty string is invalid and is rejected with a validation error. Addresses are trimmed and converted to lowercase before validation; each normalized address must contain at most 254 characters.
+	// String that specifies a distribution list email address for the specified organization to receive proactive notifications about its infrastructure. The operations contact is used for notifications only and is not authorized to make decisions or approvals. Passing an explicit null clears the existing operations contact (if any). An empty string is invalid and is rejected with a validation error. Addresses are trimmed and converted to lowercase before validation; each normalized address must contain at most 254 characters. Changing this field preserves the `operationsContacts` list and the saved alert preference. This field is deprecated. Both contact fields remain supported and can be used together or independently. Migrate to `operationsContacts` for future updates.
+	// Deprecated
 	OperationsContact *string `json:"operationsContact,omitempty"`
+	// Flag that indicates whether Atlas alerts are enabled for organization operations contacts. You can set this preference independently of whether any operations contacts are configured. Atlas omits this field from the response when the organization has no operations contacts and no saved preference.
+	OperationsContactAlertsEnabled *bool `json:"operationsContactAlertsEnabled,omitempty"`
+	// Set of email addresses for proactive organization infrastructure notifications. Addresses that differ only in case are distinct. The combined length must not exceed 1,024 characters. Changing this list preserves `operationsContact` and the saved alert preference. An explicit null clears only this list.
+	OperationsContacts *[]string `json:"operationsContacts,omitempty"`
 	// Flag that indicates whether to block MongoDB Support from accessing Atlas infrastructure and cluster logs for any deployment in the specified organization without explicit permission. Once this setting is turned on, you can grant MongoDB Support a 24-hour bypass access to the Atlas deployment to resolve support issues. To learn more, see: https://www.mongodb.com/docs/atlas/security-restrict-support-access/.
 	RestrictEmployeeAccess *bool `json:"restrictEmployeeAccess,omitempty"`
 	// String that specifies a single email address for the specified organization to receive security-related notifications. Specifying a security contact does not grant them authorization or access to Atlas for security decisions or approvals. An empty string is valid and clears the existing security contact (if any). Addresses are trimmed and converted to lowercase before validation; each normalized address must contain at most 254 characters.
@@ -41,6 +46,8 @@ func NewOrganizationSettings() *OrganizationSettings {
 	this := OrganizationSettings{}
 	var genAIFeaturesEnabled bool = true
 	this.GenAIFeaturesEnabled = &genAIFeaturesEnabled
+	var operationsContactAlertsEnabled bool = false
+	this.OperationsContactAlertsEnabled = &operationsContactAlertsEnabled
 	return &this
 }
 
@@ -51,6 +58,8 @@ func NewOrganizationSettingsWithDefaults() *OrganizationSettings {
 	this := OrganizationSettings{}
 	var genAIFeaturesEnabled bool = true
 	this.GenAIFeaturesEnabled = &genAIFeaturesEnabled
+	var operationsContactAlertsEnabled bool = false
+	this.OperationsContactAlertsEnabled = &operationsContactAlertsEnabled
 	return &this
 }
 
@@ -255,6 +264,7 @@ func (o *OrganizationSettings) SetMultiFactorAuthRequiredNil() {
 }
 
 // GetOperationsContact returns the OperationsContact field value if set, zero value otherwise
+// Deprecated
 func (o *OrganizationSettings) GetOperationsContact() string {
 	if o == nil || IsNil(o.OperationsContact) {
 		var ret string
@@ -265,6 +275,7 @@ func (o *OrganizationSettings) GetOperationsContact() string {
 
 // GetOperationsContactOk returns a tuple with the OperationsContact field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *OrganizationSettings) GetOperationsContactOk() (*string, bool) {
 	if o == nil || IsNil(o.OperationsContact) {
 		return nil, false
@@ -283,6 +294,7 @@ func (o *OrganizationSettings) HasOperationsContact() bool {
 }
 
 // SetOperationsContact gets a reference to the given string and assigns it to the OperationsContact field.
+// Deprecated
 func (o *OrganizationSettings) SetOperationsContact(v string) {
 	o.OperationsContact = &v
 	o.NullFields = removeNullField(o.NullFields, "OperationsContact")
@@ -292,6 +304,86 @@ func (o *OrganizationSettings) SetOperationsContact(v string) {
 func (o *OrganizationSettings) SetOperationsContactNil() {
 	o.OperationsContact = nil
 	o.NullFields = addNullField(o.NullFields, "OperationsContact")
+}
+
+// GetOperationsContactAlertsEnabled returns the OperationsContactAlertsEnabled field value if set, zero value otherwise
+func (o *OrganizationSettings) GetOperationsContactAlertsEnabled() bool {
+	if o == nil || IsNil(o.OperationsContactAlertsEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.OperationsContactAlertsEnabled
+}
+
+// GetOperationsContactAlertsEnabledOk returns a tuple with the OperationsContactAlertsEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrganizationSettings) GetOperationsContactAlertsEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.OperationsContactAlertsEnabled) {
+		return nil, false
+	}
+
+	return o.OperationsContactAlertsEnabled, true
+}
+
+// HasOperationsContactAlertsEnabled returns a boolean if a field has been set.
+func (o *OrganizationSettings) HasOperationsContactAlertsEnabled() bool {
+	if o != nil && !IsNil(o.OperationsContactAlertsEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetOperationsContactAlertsEnabled gets a reference to the given bool and assigns it to the OperationsContactAlertsEnabled field.
+func (o *OrganizationSettings) SetOperationsContactAlertsEnabled(v bool) {
+	o.OperationsContactAlertsEnabled = &v
+	o.NullFields = removeNullField(o.NullFields, "OperationsContactAlertsEnabled")
+}
+
+// SetOperationsContactAlertsEnabledNil sets OperationsContactAlertsEnabled to an explicit JSON null when marshaled.
+func (o *OrganizationSettings) SetOperationsContactAlertsEnabledNil() {
+	o.OperationsContactAlertsEnabled = nil
+	o.NullFields = addNullField(o.NullFields, "OperationsContactAlertsEnabled")
+}
+
+// GetOperationsContacts returns the OperationsContacts field value if set, zero value otherwise
+func (o *OrganizationSettings) GetOperationsContacts() []string {
+	if o == nil || IsNil(o.OperationsContacts) {
+		var ret []string
+		return ret
+	}
+	return *o.OperationsContacts
+}
+
+// GetOperationsContactsOk returns a tuple with the OperationsContacts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrganizationSettings) GetOperationsContactsOk() (*[]string, bool) {
+	if o == nil || IsNil(o.OperationsContacts) {
+		return nil, false
+	}
+
+	return o.OperationsContacts, true
+}
+
+// HasOperationsContacts returns a boolean if a field has been set.
+func (o *OrganizationSettings) HasOperationsContacts() bool {
+	if o != nil && !IsNil(o.OperationsContacts) {
+		return true
+	}
+
+	return false
+}
+
+// SetOperationsContacts gets a reference to the given []string and assigns it to the OperationsContacts field.
+func (o *OrganizationSettings) SetOperationsContacts(v []string) {
+	o.OperationsContacts = &v
+	o.NullFields = removeNullField(o.NullFields, "OperationsContacts")
+}
+
+// SetOperationsContactsNil sets OperationsContacts to an explicit JSON null when marshaled.
+func (o *OrganizationSettings) SetOperationsContactsNil() {
+	o.OperationsContacts = nil
+	o.NullFields = addNullField(o.NullFields, "OperationsContacts")
 }
 
 // GetRestrictEmployeeAccess returns the RestrictEmployeeAccess field value if set, zero value otherwise
