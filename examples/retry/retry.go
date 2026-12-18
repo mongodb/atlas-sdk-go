@@ -7,8 +7,8 @@ import (
 
 	"context"
 
-	"go.mongodb.org/atlas-sdk/v20261209001/admin"
-	"go.mongodb.org/atlas-sdk/v20261209001/auth"
+	"github.com/mongodb/atlas-sdk-go/admin"
+	"github.com/mongodb/atlas-sdk-go/auth"
 
 	retryablehttp "github.com/hashicorp/go-retryablehttp"
 )
