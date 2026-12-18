@@ -184,6 +184,30 @@ type MongoDBCloudUsersAPI interface {
 	CreateUserExecute(r CreateUserApiRequest) (*CloudAppUser, *http.Response, error)
 
 	/*
+			GetCurrentUser Return the Current MongoDB Cloud User
+
+			This API is in preview. Breaking changes might be introduced before it is released. Don't use preview APIs in production.
+
+		 Returns the identity of the MongoDB Cloud user that this request is authenticated as. Requests authenticated as an API key or a service account return 404. Requests authenticated with a temporary API key return 401.
+
+			@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+			@return GetCurrentUserApiRequest
+	*/
+	GetCurrentUser(ctx context.Context) GetCurrentUserApiRequest
+	/*
+		GetCurrentUser Return the Current MongoDB Cloud User
+
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param GetCurrentUserApiParams - Parameters for the request
+		@return GetCurrentUserApiRequest
+	*/
+	GetCurrentUserWithParams(ctx context.Context, args *GetCurrentUserApiParams) GetCurrentUserApiRequest
+
+	// Method available only for mocking purposes
+	GetCurrentUserExecute(r GetCurrentUserApiRequest) (*CurrentUserResponse, *http.Response, error)
+
+	/*
 			GetGroupUser Return One MongoDB Cloud User in One Project
 
 			Returns information about the specified MongoDB Cloud user within the context of the specified project.
@@ -1319,6 +1343,113 @@ func (a *MongoDBCloudUsersAPIService) CreateUserExecute(r CreateUserApiRequest) 
 	}
 	// body params
 	localVarPostBody = r.cloudAppUser
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := a.client.makeApiError(localVarHTTPResponse, localVarHTTPMethod, localVarPath)
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarHTTPResponse.Body, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		defer localVarHTTPResponse.Body.Close()
+		buf, readErr := io.ReadAll(localVarHTTPResponse.Body)
+		if readErr != nil {
+			err = readErr
+		}
+		newErr := &GenericOpenAPIError{
+			body:  buf,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type GetCurrentUserApiRequest struct {
+	ctx        context.Context
+	ApiService MongoDBCloudUsersAPI
+}
+
+type GetCurrentUserApiParams struct {
+}
+
+func (a *MongoDBCloudUsersAPIService) GetCurrentUserWithParams(ctx context.Context, args *GetCurrentUserApiParams) GetCurrentUserApiRequest {
+	return GetCurrentUserApiRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+func (r GetCurrentUserApiRequest) Execute() (*CurrentUserResponse, *http.Response, error) {
+	return r.ApiService.GetCurrentUserExecute(r)
+}
+
+/*
+GetCurrentUser Return the Current MongoDB Cloud User
+
+This API is in preview. Breaking changes might be introduced before it is released. Don't use preview APIs in production.
+
+	Returns the identity of the MongoDB Cloud user that this request is authenticated as. Requests authenticated as an API key or a service account return 404. Requests authenticated with a temporary API key return 401.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GetCurrentUserApiRequest
+*/
+func (a *MongoDBCloudUsersAPIService) GetCurrentUser(ctx context.Context) GetCurrentUserApiRequest {
+	return GetCurrentUserApiRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// GetCurrentUserExecute executes the request
+//
+//	@return CurrentUserResponse
+func (a *MongoDBCloudUsersAPIService) GetCurrentUserExecute(r GetCurrentUserApiRequest) (*CurrentUserResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    any
+		formFiles           []formFile
+		localVarReturnValue *CurrentUserResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MongoDBCloudUsersAPIService.GetCurrentUser")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/atlas/v2/me"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header (only first one)
+	localVarHTTPHeaderAccepts := []string{"application/vnd.atlas.preview+json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
