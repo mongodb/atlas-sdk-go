@@ -16,9 +16,12 @@ const {
  * Transforms provided API JSON file using oneOf transformation
  *
  * @param {*} api OpenAPI JSON File
+ * @param {object} [options] Transformation options
+ * @param {boolean} [options.nestedDiscriminators] When true, variants that carry their own
+ *   discriminator record it as a nested `discriminator` entry in `x-xgen-discriminator`.
  * @returns OpenAPI JSON File
  */
-function applyOneOfTransformations(api) {
+function applyOneOfTransformations(api, options = {}) {
   const oneOfTransformations = getAllObjects(api, (obj) => {
     return canApplyOneOfTransformation(obj, api);
   }).filter((e) => !ignoreModels.includes(e.path));
@@ -32,14 +35,14 @@ function applyOneOfTransformations(api) {
   for (let { path } of oneOfTransformations) {
     // Skip nodes already collapsed on demand.
     if (getObjectFromYamlPath(path, api).oneOf) {
-      transformOneOf(path, api);
+      transformOneOf(path, api, options);
     }
   }
   return api;
 }
 
 // Moves all the properties/enum values of the children into the parent
-function transformOneOf(objectPath, api) {
+function transformOneOf(objectPath, api, options = {}) {
   const parentObject = getObjectFromYamlPath(objectPath, api);
   const parentName = getNameFromYamlPath(objectPath);
 
@@ -47,12 +50,12 @@ function transformOneOf(objectPath, api) {
     throw new Error(`Invalid object for OneOf Transformation: ${parentName}`);
   }
 
-  transformOneOfObject(parentObject, api, new Set());
+  transformOneOfObject(parentObject, api, new Set(), options);
 }
 
 // Collapses a oneOf into a flat schema, collapsing the oneOfs it reads first so
 // the result does not depend on processing order. `seen` stops reference cycles.
-function transformOneOfObject(parentObject, api, seen) {
+function transformOneOfObject(parentObject, api, seen, options = {}) {
   seen.add(parentObject);
 
   // Expand references
@@ -72,7 +75,7 @@ function transformOneOfObject(parentObject, api, seen) {
 
   for (let childObject of childObjects) {
     if (childObject.oneOf && !seen.has(childObject)) {
-      transformOneOfObject(childObject, api, seen);
+      transformOneOfObject(childObject, api, seen, options);
     }
   }
 
@@ -154,7 +157,7 @@ function collectAllRequired(childObject, api) {
 
 // Builds the x-xgen-discriminator extension object from the parent's discriminator metadata.
 // Returns null if the parent has no discriminator with propertyName and mapping.
-function buildDiscriminatorExtension(parentObject, api) {
+function buildDiscriminatorExtension(parentObject, api, options = {}) {
   const discriminator = parentObject.discriminator;
   if (!discriminator || !discriminator.propertyName || !discriminator.mapping) {
     return null;
@@ -197,13 +200,22 @@ function buildDiscriminatorExtension(parentObject, api) {
 }
 
 // Moves all the properties of the children into the parent
-function transformOneOfProperties(parentObject, api, seen = new Set()) {
+function transformOneOfProperties(
+  parentObject,
+  api,
+  seen = new Set(),
+  options = {},
+) {
   // Collapse nested oneOfs first so the duplicate check compares final shapes.
-  collapseNestedOneOfs(parentObject.properties, api, seen);
+  collapseNestedOneOfs(parentObject.properties, api, seen, options);
 
   // Capture discriminator metadata before it gets deleted
   // Enables terraform auto-generation to support plan-phase validations of required and allowed properties associated to each type
-  const discriminatorExtension = buildDiscriminatorExtension(parentObject, api);
+  const discriminatorExtension = buildDiscriminatorExtension(
+    parentObject,
+    api,
+    options,
+  );
 
   const childObjects = parentObject.oneOf.map((childRef) =>
     getObjectFromReference(childRef, api),
@@ -233,7 +245,7 @@ function transformOneOfProperties(parentObject, api, seen = new Set()) {
       throw new Error(`${JSON.stringify(childObject, "", 2)}`);
     }
     console.debug(`${childObject.title}: moving child properties into parent`);
-    collapseNestedOneOfs(childObject.properties, api, seen);
+    collapseNestedOneOfs(childObject.properties, api, seen, options);
     handleDuplicates(parentObject, childObject);
     const childProperties = JSON.parse(JSON.stringify(childObject.properties));
 
@@ -258,14 +270,14 @@ function transformOneOfProperties(parentObject, api, seen = new Set()) {
 }
 
 // Collapses the oneOfs nested in a properties object before a parent clones it.
-function collapseNestedOneOfs(properties, api, seen) {
+function collapseNestedOneOfs(properties, api, seen, options = {}) {
   if (!properties) {
     return;
   }
   const nested = getAllObjects(properties, (obj) => !!obj.oneOf);
   for (const { obj } of nested) {
     if (!seen.has(obj)) {
-      transformOneOfObject(obj, api, seen);
+      transformOneOfObject(obj, api, seen, options);
     }
   }
 }
