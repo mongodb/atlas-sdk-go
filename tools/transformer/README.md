@@ -101,6 +101,36 @@ Driven by [field.transformations.json](./src/field.transformations.json). Each e
 
 Main use case: properties that are both `required` and `readOnly: true` in the spec. Per OpenAPI 3.0, read-only properties must not be sent in requests, and `required` on them applies to responses only. The generator derives pointer type and `omitempty` from `required` alone, so such fields would otherwise be serialized on every request body with their zero value and forced as a constructor argument. Add an entry here for each such field on a request schema (see `StreamsProcessor.effectiveTier`, CLOUDP-437811).
 
+8. Nested discriminators (optional, opt-in)
+
+The oneOf transformation flattens a discriminated `oneOf` into one object and records `x-xgen-discriminator: { propertyName, mapping: { <VALUE>: { properties, required? } } }`. When a variant schema is itself discriminated (a nested `oneOf`), that second level is normally lost.
+
+Passing `--nested-discriminators` to the `flatten` command records the variant's own discriminator as a nested entry:
+
+```yaml
+x-xgen-discriminator:
+  propertyName: type
+  mapping:
+    OTEL_LOG_EXPORT:
+      properties: [otelEndpoint, authType, otelSuppliedHeaders, oauthConfig]
+      required: [otelEndpoint]
+      discriminator:
+        propertyName: authType
+        mapping:
+          HEADER:
+            properties: [otelSuppliedHeaders, authType]
+            required: [otelSuppliedHeaders]
+          OAUTH2:
+            properties: [oauthConfig, authType]
+            required: [oauthConfig]
+```
+
+Notes:
+
+- Default is off: the emitted spec for existing single-level discriminators is byte-identical with and without this change. Only specs that already contain variant-scoped discriminators (e.g. `StreamsConnection` → `DataCatalog` → `catalogProvider`) gain the nested entries when the flag is set.
+- A nested entry is emitted only when its `propertyName` is listed in the parent variant's `properties`; otherwise the consumer would discard the declaration, so the nested metadata is skipped.
+- This output is consumed by the Terraform provider autogen, which passes the flag in its spec generation (see `scripts/generate-autogen-api-spec.sh` in `mongodb/terraform-provider-mongodbatlas`). The SDK generation pipeline (`transform` command) never sets it.
+
 ## Transformation Validation
 
 Transformation engine does perform validation for invalid cases.
