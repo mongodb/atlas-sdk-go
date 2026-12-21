@@ -940,7 +940,9 @@ describe("applyOneOfTransformations with nested discriminators", () => {
             type: "object",
           },
         ],
-        required: ["otelSuppliedHeaders"],
+        // authType is required in the leaf's input, so the nested entries'
+        // exclusion of the nested propertyName is exercised, not vacuous.
+        required: ["otelSuppliedHeaders", "authType"],
         type: "object",
       },
       OtelOauthLogIntegrationRequest: {
@@ -990,8 +992,8 @@ describe("applyOneOfTransformations with nested discriminators", () => {
   };
 
   test.each([
-    ["variants declared before the parent", false],
-    ["parent declared before the variants", true],
+    ["parent declared before the variants", false],
+    ["variants declared before the parent", true],
   ])(
     "emits nested discriminators for variant-scoped discriminated oneOfs (%s)",
     (_name, reverseOrder) => {
@@ -1198,49 +1200,29 @@ describe("applyOneOfTransformations with nested discriminators", () => {
     ).toEqual(expectedOtelNestedDiscriminator);
   });
 
-  test("collapses a non-discriminated inner oneOf without nested metadata", () => {
+  test("flattens an inner oneOf without a discriminator without nested metadata", () => {
     const api = buildNestedLogIntegrationApi();
-    // Replace the OTEL variant's inner discriminated oneOf with a plain
-    // referenced union, like StreamsConnection variants do for enums.
-    api.components.schemas.OtelLogIntegrationRequest = {
-      allOf: [
-        { $ref: "#/components/schemas/LogIntegrationRequest" },
-        {
-          properties: {
-            otelEndpoint: {
-              oneOf: [{ $ref: "#/components/schemas/RegionUnion" }],
-            },
-          },
-          type: "object",
-        },
-      ],
-      type: "object",
-    };
-    api.components.schemas.RegionUnion = {
-      oneOf: [{ enum: ["US_EAST_1", "US_WEST_1"], type: "string" }],
-    };
-    api.components.schemas.LogIntegrationRequest.discriminator.mapping = {
-      OTEL_LOG_EXPORT: "#/components/schemas/OtelLogIntegrationRequest",
-      S3_LOG_EXPORT: "#/components/schemas/S3LogIntegrationRequest",
-    };
-    api.components.schemas.LogIntegrationRequest.oneOf = [
-      { $ref: "#/components/schemas/OtelLogIntegrationRequest" },
-      { $ref: "#/components/schemas/S3LogIntegrationRequest" },
-    ];
+    // The inner variants exist but the OTEL variant no longer declares its
+    // discriminator: its inner oneOf still collapses and the inner fields
+    // still flatten, with no nested metadata to emit.
+    delete api.components.schemas.OtelLogIntegrationRequest.discriminator;
 
-    expect(() =>
-      applyOneOfTransformations(api, { nestedDiscriminators: true }),
-    ).not.toThrow();
+    applyOneOfTransformations(api, { nestedDiscriminators: true });
 
     const mapping =
       api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"]
         .mapping;
-    expect(mapping.OTEL_LOG_EXPORT.properties).toContain("otelEndpoint");
     expect(mapping.OTEL_LOG_EXPORT.discriminator).toBeUndefined();
-    // The inner union still collapses to its enum values.
+
+    const properties = api.components.schemas.LogIntegrationRequest.properties;
+    expect(properties.otelSuppliedHeaders).toBeDefined();
+    expect(properties.oauthConfig).toBeDefined();
+    expect(properties.authType).toBeDefined();
+
+    // No extension is emitted on the variant without a discriminator.
     expect(
-      api.components.schemas.LogIntegrationRequest.properties.otelEndpoint,
-    ).toEqual({ enum: ["US_EAST_1", "US_WEST_1"], type: "string" });
+      api.components.schemas.OtelLogIntegrationRequest["x-xgen-discriminator"],
+    ).toBeUndefined();
   });
 
   test("reprocessing an opt-in flattened spec leaves nested entries untouched", () => {

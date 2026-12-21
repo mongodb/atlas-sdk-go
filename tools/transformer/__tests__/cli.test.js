@@ -202,7 +202,9 @@ describe("flatten --nested-discriminators", () => {
         outputPath,
         ...extraArgs,
       ],
-      { encoding: "utf8" },
+      // Silence stderr: flatten logs the expected SearchTransformation
+      // missing-model errors for specs without search schemas.
+      { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
     );
     const out = parse(fs.readFileSync(outputPath, "utf8"));
     fs.rmSync(dir, { recursive: true, force: true });

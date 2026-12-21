@@ -129,7 +129,7 @@ Notes:
 
 - Default is off: the emitted spec for existing single-level discriminators is byte-identical with and without this change. Only specs that already contain variant-scoped discriminators (e.g. `StreamsConnection` → `DataCatalog` → `catalogProvider`) gain the nested entries when the flag is set.
 - A nested entry is emitted only when its `propertyName` is listed in the parent variant's `properties`; otherwise the consumer would discard the declaration, so the nested metadata is skipped.
-- This output is consumed by the Terraform provider autogen, which passes the flag in its spec generation (see `scripts/generate-autogen-api-spec.sh` in `mongodb/terraform-provider-mongodbatlas`). The SDK generation pipeline (`transform` command) never sets it.
+- This output is consumed by the Terraform provider autogen, which needs these nested entries to generate per-variant validations. Its spec generation (`scripts/generate-autogen-api-spec.sh` in `mongodb/terraform-provider-mongodbatlas`) must opt in by passing `--nested-discriminators`; it does not do so yet. The SDK generation pipeline (`transform` command) is unaffected.
 
 ## Transformation Validation
 
