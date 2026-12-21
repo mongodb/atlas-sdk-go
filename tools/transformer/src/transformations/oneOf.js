@@ -87,7 +87,7 @@ function transformOneOfObject(parentObject, api, seen, options = {}) {
   if (isEnum) {
     transformOneOfEnum(parentObject, api);
   } else {
-    transformOneOfProperties(parentObject, api, seen);
+    transformOneOfProperties(parentObject, api, seen, options);
   }
 }
 
@@ -193,10 +193,27 @@ function buildDiscriminatorExtension(parentObject, api, options = {}) {
     if (typeSpecificRequired.length > 0) {
       entry.required = typeSpecificRequired;
     }
+    if (options.nestedDiscriminators) {
+      attachNestedDiscriminator(entry, childObject);
+    }
     mapping[discriminatorValue] = entry;
   }
 
   return { propertyName, mapping };
+}
+
+// Records a nested discriminator when the variant schema was a discriminated
+// oneOf that collapsed earlier and kept its own x-xgen-discriminator extension.
+// The consumer requires the nested propertyName to be listed among the variant's
+// properties; when it is absent (declared only in the outer base, for example)
+// the nested metadata is skipped rather than emitting a declaration that would
+// be discarded downstream.
+function attachNestedDiscriminator(entry, childObject) {
+  const nested = childObject["x-xgen-discriminator"];
+  if (!nested || !entry.properties.includes(nested.propertyName)) {
+    return;
+  }
+  entry.discriminator = JSON.parse(JSON.stringify(nested));
 }
 
 // Moves all the properties of the children into the parent
