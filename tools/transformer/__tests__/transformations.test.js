@@ -15,6 +15,7 @@ const cases = require("./transformations-snapshots");
 const {
   cloudProviderAccessFeatureUsageTransformation,
 } = require("../src/atlasTransformations");
+const { runFlatteningTransformations } = require("../src/atlasTransformations");
 
 let api = {};
 beforeEach(() => {
@@ -1240,5 +1241,45 @@ describe("applyOneOfTransformations with nested discriminators", () => {
     expect(
       api.components.schemas.LogIntegrationRequest.properties.otelEndpoint,
     ).toEqual({ enum: ["US_EAST_1", "US_WEST_1"], type: "string" });
+  });
+
+  test("reprocessing an opt-in flattened spec leaves nested entries untouched", () => {
+    // The nested entries store a `discriminator` key inside the extension.
+    // A second flattening pass must not treat them as OpenAPI discriminators.
+    const api = buildNestedLogIntegrationApi();
+    api.paths = {
+      "/api/atlas/v2/logIntegrations": {
+        post: {
+          operationId: "createLogIntegration",
+          requestBody: {
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/LogIntegrationRequest",
+                },
+              },
+            },
+          },
+          responses: { 201: { description: "Created" } },
+        },
+      },
+    };
+
+    applyOneOfTransformations(api, { nestedDiscriminators: true });
+    const extension =
+      api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"];
+
+    let reprocessed;
+    expect(() => {
+      reprocessed = runFlatteningTransformations(api, {
+        nestedDiscriminators: true,
+      });
+    }).not.toThrow();
+
+    expect(
+      reprocessed.components.schemas.LogIntegrationRequest[
+        "x-xgen-discriminator"
+      ],
+    ).toEqual(extension);
   });
 });

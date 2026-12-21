@@ -16,7 +16,14 @@ const { filterObjectProperties } = require("../engine/transformers");
  * @returns OpenAPI JSON File
  */
 function applyDiscriminatorTransformations(api) {
-  const transformations = getAllObjects(api, isTransformable);
+  // The x-xgen-discriminator extension stores nested discriminators under a
+  // `discriminator` key. Those entries are extension payloads, not schemas, so
+  // they must not be treated as objects with an OpenAPI discriminator.
+  // Reprocessing an already flattened spec would otherwise interpret their
+  // object-valued mapping entries as $refs and fail.
+  const transformations = getAllObjects(api, isTransformable).filter(
+    ({ path }) => !path.includes(".x-xgen-discriminator."),
+  );
 
   console.info(
     "# Discriminator transformations: ",
