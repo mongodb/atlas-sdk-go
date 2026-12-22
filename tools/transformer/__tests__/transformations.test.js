@@ -1200,6 +1200,33 @@ describe("applyOneOfTransformations with nested discriminators", () => {
     ).toEqual(expectedOtelNestedDiscriminator);
   });
 
+  test.each([
+    ["default", {}],
+    ["nested discriminators enabled", { nestedDiscriminators: true }],
+  ])(
+    "unions the nested selector's enum values declared only by the variants (%s)",
+    (_name, options) => {
+      // Mirrors StreamsConnection → DataCatalog → catalogProvider: the nested
+      // selector is declared only by the nested variants with single-value
+      // enums, and no union is pre-seeded on the intermediate schema.
+      const api = buildNestedLogIntegrationApi();
+      delete api.components.schemas.OtelLogIntegrationRequest.allOf[1]
+        .properties.authType;
+
+      applyOneOfTransformations(api, options);
+
+      // The inner collapse unions the variants' single-value enums instead of
+      // keeping the last one, and the outer collapse propagates the union.
+      expect(
+        api.components.schemas.OtelLogIntegrationRequest.properties.authType
+          .enum,
+      ).toEqual(["HEADER", "OAUTH2"]);
+      expect(
+        api.components.schemas.LogIntegrationRequest.properties.authType.enum,
+      ).toEqual(["HEADER", "OAUTH2"]);
+    },
+  );
+
   test("flattens an inner oneOf without a discriminator without nested metadata", () => {
     const api = buildNestedLogIntegrationApi();
     // The inner variants exist but the OTEL variant no longer declares its
