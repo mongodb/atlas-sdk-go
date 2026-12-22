@@ -16,7 +16,7 @@ require (
 
 require (
 	github.com/hashicorp/go-cleanhttp v0.5.2 // indirect
-	github.com/stretchr/objx v0.8.0 // indirect
+	github.com/stretchr/objx v0.9.0 // indirect
 	github.com/stretchr/testify v1.12.1
 	golang.org/x/oauth2 v0.38.0 // indirect
 )
