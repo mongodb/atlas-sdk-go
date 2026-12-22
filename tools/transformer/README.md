@@ -131,6 +131,29 @@ Notes:
 - A nested entry is emitted only when its `propertyName` is listed in the parent variant's `properties`; otherwise the consumer would discard the declaration, so the nested metadata is skipped.
 - This output is consumed by the Terraform provider autogen, which needs these nested entries to generate per-variant validations. Its spec generation (`scripts/generate-autogen-api-spec.sh` in `mongodb/terraform-provider-mongodbatlas`) must opt in by passing `--nested-discriminators`; it does not do so yet. The SDK generation pipeline (`transform` command) is unaffected.
 
+## Pinning the transformer
+
+The `atlas-openapi-transformer` CLI is typically consumed from this repository, for example:
+
+```bash
+npx -y --package github:mongodb/atlas-sdk-go atlas-openapi-transformer flatten -i spec.yaml -o flattened.yaml
+```
+
+Without a ref, `npx` resolves the repository's default branch at run time. That is a reproducibility risk: a pipeline's output can change without any local change when the tooling changes. Consumers that depend on stable output (for example `terraform-provider-mongodbatlas`'s `scripts/generate-autogen-api-spec.sh`) should pin a reachable ref — a full commit SHA or an existing release tag:
+
+```bash
+# Full commit SHA (recommended)
+npx -y --package "github:mongodb/atlas-sdk-go#7ffda83f8c18f30608d9337f722d8b835000d55c" atlas-openapi-transformer flatten -i "$SPEC" -o "$OUT"
+
+# Or a release tag
+npx -y --package "github:mongodb/atlas-sdk-go#v20261209001.0.0" atlas-openapi-transformer flatten -i "$SPEC" -o "$OUT"
+```
+
+Notes:
+
+- The root `package.json` that publishes the `atlas-openapi-transformer` bin has no `version` field, and the `0.1.0` in `tools/package.json` belongs to a private package that is not bumped per change. There is no package version to bump for tooling changes; pin by ref instead.
+- `--nested-discriminators` is only available from a ref that contains the change. Releases tagged before it do not have the flag, so consumers that need it must pin a commit (or a later tag) containing it.
+
 ## Transformation Validation
 
 Transformation engine does perform validation for invalid cases.
