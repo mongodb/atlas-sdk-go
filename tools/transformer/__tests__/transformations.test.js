@@ -1565,6 +1565,51 @@ describe("x-xgen-discriminator defaultMapping", () => {
     },
   );
 
+  test.each([
+    [
+      "x-xgen-default-mapping",
+      { schemaExtension: { "x-xgen-default-mapping": "S3_LOG_EXPORT" } },
+    ],
+    [
+      "discriminator.defaultMapping (schema name)",
+      { discriminator: { defaultMapping: "S3LogIntegrationRequest" } },
+    ],
+    [
+      "discriminator.defaultMapping (URI reference)",
+      {
+        discriminator: {
+          defaultMapping: "#/components/schemas/S3LogIntegrationRequest",
+        },
+      },
+    ],
+  ])(
+    "both input forms produce identical output (%s)",
+    (_name, defaultFields) => {
+      const api = buildTopLevelDefaultApi(defaultFields);
+
+      applyOneOfTransformations(api);
+
+      // The extension form carries the key directly; the OpenAPI 3.2 form is
+      // resolved back to the same key, so the flattened output is identical.
+      expect(
+        api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"],
+      ).toEqual({
+        propertyName: "type",
+        mapping: {
+          OTEL_LOG_EXPORT: {
+            properties: ["otelEndpoint"],
+            required: ["otelEndpoint"],
+          },
+          S3_LOG_EXPORT: {
+            properties: ["bucketName"],
+            required: ["bucketName"],
+          },
+        },
+        defaultMapping: "S3_LOG_EXPORT",
+      });
+    },
+  );
+
   test("throws when a default is declared on an enum-only or empty synthesized union", () => {
     // A discriminator without explicit oneOf synthesizes oneOf from the
     // mapping; an empty (or enum-only) union cannot carry selector metadata,
