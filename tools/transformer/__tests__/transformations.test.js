@@ -1565,6 +1565,76 @@ describe("x-xgen-discriminator defaultMapping", () => {
     },
   );
 
+  test("throws when a default is declared on an enum-only or empty synthesized union", () => {
+    // A discriminator without explicit oneOf synthesizes oneOf from the
+    // mapping; an empty (or enum-only) union cannot carry selector metadata,
+    // so the declared default must fail loudly instead of disappearing (and
+    // must not leave the source extension stale on the schema).
+    const apis = [
+      buildTopLevelDefaultApi({
+        schemaExtension: { "x-xgen-default-mapping": "BOGUS" },
+      }),
+      buildTopLevelDefaultApi({
+        discriminator: { defaultMapping: "S3LogIntegrationRequest" },
+      }),
+    ].map((api) => {
+      // An empty mapping and no explicit oneOf: the discriminator pass
+      // synthesizes oneOf: [], which the oneOf pass treats as enum-only.
+      api.components.schemas.LogIntegrationRequest.discriminator.mapping = {};
+      delete api.components.schemas.LogIntegrationRequest.oneOf;
+      return api;
+    });
+
+    for (const api of apis) {
+      // Runs both passes so the empty oneOf is synthesized from the mapping.
+      expect(() => {
+        applyDiscriminatorTransformations(api);
+        applyOneOfTransformations(api);
+      }).toThrow(/cannot carry selector metadata/);
+    }
+  });
+
+  test("throws when the resolved default key is empty", () => {
+    // A mapping entry with an empty key resolves the OpenAPI 3.2 default to
+    // "", which the consumer would read as an absent default.
+    const api = buildTopLevelDefaultApi({
+      discriminator: { defaultMapping: "S3LogIntegrationRequest" },
+    });
+    api.components.schemas.LogIntegrationRequest.discriminator.mapping = {
+      "": "#/components/schemas/S3LogIntegrationRequest",
+      BASE: "#/components/schemas/OtelLogIntegrationRequest",
+    };
+
+    expect(() => applyOneOfTransformations(api)).toThrow(
+      /is not a non-empty key of the emitted mapping/,
+    );
+  });
+
+  test("retains prototype-like mapping keys and validates their defaults", () => {
+    const api = buildTopLevelDefaultApi({
+      schemaExtension: { "x-xgen-default-mapping": "__proto__" },
+    });
+    // JSON.parse creates "__proto__" as an own property, unlike an object
+    // literal, where it would trigger the prototype setter.
+    api.components.schemas.LogIntegrationRequest.discriminator.mapping =
+      JSON.parse(
+        '{"__proto__": "#/components/schemas/S3LogIntegrationRequest", "BASE": "#/components/schemas/OtelLogIntegrationRequest"}',
+      );
+
+    applyOneOfTransformations(api);
+
+    const extension =
+      api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"];
+    expect(extension.defaultMapping).toEqual("__proto__");
+    expect(
+      Object.prototype.hasOwnProperty.call(extension.mapping, "__proto__"),
+    ).toBe(true);
+    expect(extension.mapping.__proto__).toEqual({
+      properties: ["bucketName"],
+      required: ["bucketName"],
+    });
+  });
+
   test("keeps defaultMapping stable when reprocessing the flattened output", () => {
     const api = buildTopLevelDefaultApi({
       schemaExtension: { "x-xgen-default-mapping": "S3_LOG_EXPORT" },
