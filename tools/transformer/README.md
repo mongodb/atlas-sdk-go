@@ -131,6 +131,30 @@ Notes:
 - A nested entry is emitted only when its `propertyName` is listed in the parent variant's `properties`; otherwise the consumer would discard the declaration, so the nested metadata is skipped.
 - This output is consumed by the Terraform provider autogen, which needs these nested entries to generate per-variant validations. Its spec generation (`scripts/generate-autogen-api-spec.sh` in `mongodb/terraform-provider-mongodbatlas`) must opt in by passing `--nested-discriminators`; it does not do so yet. The SDK generation pipeline (`transform` command) is unaffected.
 
+### Default mapping (omitted selector)
+
+A discriminated schema may declare which mapping entry applies when the selector is omitted. Two input forms are accepted, both resolved to a mapping key and emitted as `defaultMapping` next to `propertyName`/`mapping` (top level, or inside a nested entry):
+
+- `x-xgen-default-mapping: <mapping key>` on the schema holding the `discriminator` (the extension carries the key directly). The extension is consumed during flattening, so the flattened output does not carry it alongside the emitted metadata.
+- The OpenAPI 3.2 `discriminator.defaultMapping`, which holds the schema name or URI reference of a mapping entry and is resolved back to its key (e.g. `S3LogIntegrationRequest` or `#/components/schemas/S3LogIntegrationRequest` → `S3_LOG_EXPORT`). Only local schema references are resolved — no general URI lookup.
+
+```yaml
+LogIntegrationRequest:
+  x-xgen-default-mapping: S3_LOG_EXPORT
+  discriminator:
+    propertyName: type
+    mapping:
+      S3_LOG_EXPORT: "#/components/schemas/S3LogIntegrationRequest"
+      OTEL_LOG_EXPORT: "#/components/schemas/OtelLogIntegrationRequest"
+# → flattened:
+#   x-xgen-discriminator:
+#     propertyName: type
+#     mapping: ...
+#     defaultMapping: S3_LOG_EXPORT
+```
+
+Transformation fails with a clear error when the declared default does not name a mapping key (extension form), references a schema that no mapping entry covers or is ambiguous (OpenAPI 3.2 form), when the two forms resolve to different keys, when either value is not a non-empty string, or when a default is declared on a discriminator without `propertyName`/`mapping`. Top-level defaults are emitted in both modes; nested entries (and their defaults) require `--nested-discriminators`.
+
 ## Pinning the transformer
 
 The `atlas-openapi-transformer` CLI is typically consumed from this repository, for example:
