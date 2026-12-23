@@ -4,6 +4,7 @@ const {
   getNameFromYamlPath,
   getObjectFromYamlPath,
   getAllObjects,
+  getObjectNameFromReferenceString,
 } = require("../engine/readers");
 const { ignoreModels } = require("../oneOf.ignore.json");
 const { ignoredProperties } = require("../duplicate.ignore.json");
@@ -12,6 +13,12 @@ const {
   mergeVariantEnums,
   X_XGEN_DISCRIMINATOR_KEY,
 } = require("../engine/transformers");
+
+// Name of the schema-level extension declaring the default mapping key used
+// when a discriminator selector is omitted.
+const X_XGEN_DEFAULT_MAPPING = "x-xgen-default-mapping";
+// Name of the emitted field carrying the resolved default mapping key.
+const DEFAULT_MAPPING = "defaultMapping";
 
 /**
  * Transforms provided API JSON file using oneOf transformation
@@ -160,7 +167,20 @@ function collectAllRequired(childObject, api) {
 // Returns null if the parent has no discriminator with propertyName and mapping.
 function buildDiscriminatorExtension(parentObject, api, options = {}) {
   const discriminator = parentObject.discriminator;
+  const defaultMappingKey = resolveDefaultMappingKey(
+    parentObject,
+    discriminator,
+  );
+  // Consume the source extension after capture so reprocessed output does not
+  // carry stale duplicate metadata next to the emitted x-xgen-discriminator.
+  delete parentObject[X_XGEN_DEFAULT_MAPPING];
   if (!discriminator || !discriminator.propertyName || !discriminator.mapping) {
+    // An explicit default must never silently disappear.
+    if (defaultMappingKey !== undefined) {
+      throw new Error(
+        `${schemaLabel(parentObject, discriminator)}: declares a default mapping but the discriminator is missing propertyName or mapping.`,
+      );
+    }
     return null;
   }
 
@@ -200,7 +220,113 @@ function buildDiscriminatorExtension(parentObject, api, options = {}) {
     mapping[discriminatorValue] = entry;
   }
 
-  return { propertyName, mapping };
+  const extension = { propertyName, mapping };
+  if (defaultMappingKey !== undefined) {
+    extension[DEFAULT_MAPPING] = defaultMappingKey;
+  }
+  return extension;
+}
+
+// Resolves the default mapping key declared for an omitted discriminator
+// selector, returning undefined when no default is declared. Two input forms
+// are accepted:
+// - `x-xgen-default-mapping` on the schema holding the discriminator, which
+//   already holds a mapping key;
+// - the OpenAPI 3.2 `discriminator.defaultMapping`, which holds the schema
+//   name or URI reference of a mapping entry and is resolved back to its key.
+// Throws on invalid input; never returns an unvalidated key.
+function resolveDefaultMappingKey(parentObject, discriminator) {
+  const extensionDefault = parentObject[X_XGEN_DEFAULT_MAPPING];
+  const oasDefault = discriminator && discriminator[DEFAULT_MAPPING];
+  if (extensionDefault === undefined && oasDefault === undefined) {
+    return undefined;
+  }
+
+  const label = schemaLabel(parentObject, discriminator);
+  if (
+    typeof extensionDefault !== "undefined" &&
+    !isNonEmptyString(extensionDefault)
+  ) {
+    throw new Error(
+      `${label}: x-xgen-default-mapping must be a non-empty mapping key, got ${JSON.stringify(extensionDefault)}.`,
+    );
+  }
+  if (typeof oasDefault !== "undefined" && !isNonEmptyString(oasDefault)) {
+    throw new Error(
+      `${label}: discriminator.defaultMapping must be a non-empty schema name or URI reference, got ${JSON.stringify(oasDefault)}.`,
+    );
+  }
+  if (!discriminator || !discriminator.mapping) {
+    throw new Error(
+      `${label}: declares a default mapping but the discriminator has no mapping to resolve it against.`,
+    );
+  }
+
+  const knownKeys = Object.keys(discriminator.mapping);
+  let resolved;
+  if (extensionDefault !== undefined) {
+    if (
+      !Object.prototype.hasOwnProperty.call(
+        discriminator.mapping,
+        extensionDefault,
+      )
+    ) {
+      throw new Error(
+        `${label}: x-xgen-default-mapping "${extensionDefault}" is not a mapping key. Known keys: ${knownKeys.join(", ")}.`,
+      );
+    }
+    resolved = extensionDefault;
+  }
+  if (oasDefault !== undefined) {
+    const oasKey = mappingKeyForSchemaName(
+      label,
+      oasDefault,
+      discriminator.mapping,
+      knownKeys,
+    );
+    if (resolved !== undefined && resolved !== oasKey) {
+      throw new Error(
+        `${label}: x-xgen-default-mapping "${extensionDefault}" and discriminator.defaultMapping "${oasDefault}" resolve to different mapping keys ("${resolved}" and "${oasKey}").`,
+      );
+    }
+    resolved = oasKey;
+  }
+  return resolved;
+}
+
+// Resolves an OpenAPI 3.2 discriminator.defaultMapping value (schema name or
+// local URI reference) to the mapping key whose entry references that schema.
+// Throws when no entry matches or when several keys reference the same schema.
+function mappingKeyForSchemaName(label, defaultValue, mapping, knownKeys) {
+  const schemaName = getObjectNameFromReferenceString(defaultValue);
+  const matches = knownKeys.filter(
+    (key) => getObjectNameFromReferenceString(mapping[key]) === schemaName,
+  );
+  if (matches.length === 0) {
+    throw new Error(
+      `${label}: discriminator.defaultMapping "${defaultValue}" does not match any mapping entry. Known keys: ${knownKeys.join(", ")}.`,
+    );
+  }
+  if (matches.length > 1) {
+    throw new Error(
+      `${label}: discriminator.defaultMapping "${defaultValue}" is ambiguous, mapping keys ${matches.join(", ")} reference the same schema.`,
+    );
+  }
+  return matches[0];
+}
+
+function isNonEmptyString(value) {
+  return typeof value === "string" && value !== "";
+}
+
+// Label used in error messages: the schema title, falling back to the
+// discriminator selector name when the title is absent.
+function schemaLabel(parentObject, discriminator) {
+  return (
+    parentObject.title ||
+    (discriminator && discriminator.propertyName) ||
+    "unknown schema"
+  );
 }
 
 // Records a nested discriminator when the variant schema was a discriminated

@@ -22,6 +22,112 @@ beforeEach(() => {
   api = JSON.parse(fs.readFileSync(__dirname + "/input.json", "utf8"));
 });
 
+// Mirrors the Logs integration request: LogIntegrationRequest is
+// discriminated by `type`, and its OTEL_LOG_EXPORT variant is itself
+// discriminated by `authType` (HEADER uses otelSuppliedHeaders, OAUTH2 uses
+// oauthConfig). Variants use allOf $refs to their base, as in the Atlas spec.
+const buildNestedLogIntegrationApi = () => {
+  const schemas = {
+    LogIntegrationRequest: {
+      description: "Request schema for creating or updating a log integration.",
+      discriminator: {
+        mapping: {
+          OTEL_LOG_EXPORT: "#/components/schemas/OtelLogIntegrationRequest",
+          S3_LOG_EXPORT: "#/components/schemas/S3LogIntegrationRequest",
+        },
+        propertyName: "type",
+      },
+      oneOf: [
+        { $ref: "#/components/schemas/OtelLogIntegrationRequest" },
+        { $ref: "#/components/schemas/S3LogIntegrationRequest" },
+      ],
+      properties: {
+        logTypes: { type: "array", items: { type: "string" } },
+        type: {
+          type: "string",
+          enum: ["OTEL_LOG_EXPORT", "S3_LOG_EXPORT"],
+        },
+      },
+      required: ["logTypes", "type"],
+      type: "object",
+    },
+    OtelLogIntegrationRequest: {
+      allOf: [
+        { $ref: "#/components/schemas/LogIntegrationRequest" },
+        {
+          properties: {
+            otelEndpoint: { type: "string" },
+            authType: { type: "string", enum: ["HEADER", "OAUTH2"] },
+          },
+          type: "object",
+        },
+      ],
+      description: "OTel log export integration.",
+      discriminator: {
+        mapping: {
+          HEADER: "#/components/schemas/OtelHeaderAuthLogIntegrationRequest",
+          OAUTH2: "#/components/schemas/OtelOauthLogIntegrationRequest",
+        },
+        propertyName: "authType",
+      },
+      oneOf: [
+        { $ref: "#/components/schemas/OtelHeaderAuthLogIntegrationRequest" },
+        { $ref: "#/components/schemas/OtelOauthLogIntegrationRequest" },
+      ],
+      required: ["logTypes", "otelEndpoint", "type"],
+      type: "object",
+    },
+    OtelHeaderAuthLogIntegrationRequest: {
+      allOf: [
+        { $ref: "#/components/schemas/OtelLogIntegrationRequest" },
+        {
+          properties: {
+            otelSuppliedHeaders: {
+              type: "array",
+              items: { type: "string" },
+            },
+            authType: { type: "string", enum: ["HEADER"] },
+          },
+          type: "object",
+        },
+      ],
+      // authType is required in the leaf's input, so the nested entries'
+      // exclusion of the nested propertyName is exercised, not vacuous.
+      required: ["otelSuppliedHeaders", "authType"],
+      type: "object",
+    },
+    OtelOauthLogIntegrationRequest: {
+      allOf: [
+        { $ref: "#/components/schemas/OtelLogIntegrationRequest" },
+        {
+          properties: {
+            oauthConfig: {
+              type: "object",
+              properties: { clientId: { type: "string" } },
+            },
+            authType: { type: "string", enum: ["OAUTH2"] },
+          },
+          type: "object",
+        },
+      ],
+      required: ["oauthConfig"],
+      type: "object",
+    },
+    S3LogIntegrationRequest: {
+      allOf: [
+        { $ref: "#/components/schemas/LogIntegrationRequest" },
+        {
+          properties: { bucketName: { type: "string" } },
+          type: "object",
+        },
+      ],
+      required: ["bucketName"],
+      type: "object",
+    },
+  };
+  return { components: { schemas } };
+};
+
 test("Transform oneOf enum", () => {
   transformOneOf(
     ".components.schemas.ApiAtlasRegionConfigView.properties.regionName",
@@ -870,113 +976,6 @@ describe("applyOneOfTransformations", () => {
 });
 
 describe("applyOneOfTransformations with nested discriminators", () => {
-  // Mirrors the Logs integration request: LogIntegrationRequest is
-  // discriminated by `type`, and its OTEL_LOG_EXPORT variant is itself
-  // discriminated by `authType` (HEADER uses otelSuppliedHeaders, OAUTH2 uses
-  // oauthConfig). Variants use allOf $refs to their base, as in the Atlas spec.
-  const buildNestedLogIntegrationApi = () => {
-    const schemas = {
-      LogIntegrationRequest: {
-        description:
-          "Request schema for creating or updating a log integration.",
-        discriminator: {
-          mapping: {
-            OTEL_LOG_EXPORT: "#/components/schemas/OtelLogIntegrationRequest",
-            S3_LOG_EXPORT: "#/components/schemas/S3LogIntegrationRequest",
-          },
-          propertyName: "type",
-        },
-        oneOf: [
-          { $ref: "#/components/schemas/OtelLogIntegrationRequest" },
-          { $ref: "#/components/schemas/S3LogIntegrationRequest" },
-        ],
-        properties: {
-          logTypes: { type: "array", items: { type: "string" } },
-          type: {
-            type: "string",
-            enum: ["OTEL_LOG_EXPORT", "S3_LOG_EXPORT"],
-          },
-        },
-        required: ["logTypes", "type"],
-        type: "object",
-      },
-      OtelLogIntegrationRequest: {
-        allOf: [
-          { $ref: "#/components/schemas/LogIntegrationRequest" },
-          {
-            properties: {
-              otelEndpoint: { type: "string" },
-              authType: { type: "string", enum: ["HEADER", "OAUTH2"] },
-            },
-            type: "object",
-          },
-        ],
-        description: "OTel log export integration.",
-        discriminator: {
-          mapping: {
-            HEADER: "#/components/schemas/OtelHeaderAuthLogIntegrationRequest",
-            OAUTH2: "#/components/schemas/OtelOauthLogIntegrationRequest",
-          },
-          propertyName: "authType",
-        },
-        oneOf: [
-          { $ref: "#/components/schemas/OtelHeaderAuthLogIntegrationRequest" },
-          { $ref: "#/components/schemas/OtelOauthLogIntegrationRequest" },
-        ],
-        required: ["logTypes", "otelEndpoint", "type"],
-        type: "object",
-      },
-      OtelHeaderAuthLogIntegrationRequest: {
-        allOf: [
-          { $ref: "#/components/schemas/OtelLogIntegrationRequest" },
-          {
-            properties: {
-              otelSuppliedHeaders: {
-                type: "array",
-                items: { type: "string" },
-              },
-              authType: { type: "string", enum: ["HEADER"] },
-            },
-            type: "object",
-          },
-        ],
-        // authType is required in the leaf's input, so the nested entries'
-        // exclusion of the nested propertyName is exercised, not vacuous.
-        required: ["otelSuppliedHeaders", "authType"],
-        type: "object",
-      },
-      OtelOauthLogIntegrationRequest: {
-        allOf: [
-          { $ref: "#/components/schemas/OtelLogIntegrationRequest" },
-          {
-            properties: {
-              oauthConfig: {
-                type: "object",
-                properties: { clientId: { type: "string" } },
-              },
-              authType: { type: "string", enum: ["OAUTH2"] },
-            },
-            type: "object",
-          },
-        ],
-        required: ["oauthConfig"],
-        type: "object",
-      },
-      S3LogIntegrationRequest: {
-        allOf: [
-          { $ref: "#/components/schemas/LogIntegrationRequest" },
-          {
-            properties: { bucketName: { type: "string" } },
-            type: "object",
-          },
-        ],
-        required: ["bucketName"],
-        type: "object",
-      },
-    };
-    return { components: { schemas } };
-  };
-
   const expectedOtelNestedDiscriminator = {
     propertyName: "authType",
     mapping: {
@@ -1290,5 +1289,321 @@ describe("applyOneOfTransformations with nested discriminators", () => {
         "x-xgen-discriminator"
       ],
     ).toEqual(extension);
+  });
+});
+
+describe("x-xgen-discriminator defaultMapping", () => {
+  // Two mapping keys pointing at the same schema, to exercise ambiguity.
+  const buildSharedTargetApi = (extra) => {
+    const api = {
+      components: {
+        schemas: {
+          LogIntegrationRequest: {
+            discriminator: {
+              mapping: {
+                HEADER: "#/components/schemas/HeaderAuthLogIntegrationRequest",
+                OAUTH2: "#/components/schemas/HeaderAuthLogIntegrationRequest",
+              },
+              propertyName: "type",
+              ...((extra && extra.discriminator) || {}),
+            },
+            oneOf: [
+              {
+                $ref: "#/components/schemas/HeaderAuthLogIntegrationRequest",
+              },
+            ],
+            properties: { type: { type: "string" } },
+            type: "object",
+          },
+          HeaderAuthLogIntegrationRequest: {
+            allOf: [
+              { $ref: "#/components/schemas/LogIntegrationRequest" },
+              {
+                properties: { otelSuppliedHeaders: { type: "array" } },
+                type: "object",
+              },
+            ],
+            required: ["otelSuppliedHeaders"],
+            type: "object",
+          },
+        },
+      },
+    };
+    if (extra && extra.schemaExtensions) {
+      Object.assign(
+        api.components.schemas.LogIntegrationRequest,
+        extra.schemaExtensions,
+      );
+    }
+    return api;
+  };
+
+  const buildTopLevelDefaultApi = (defaultFields) => {
+    const api = {
+      components: {
+        schemas: {
+          LogIntegrationRequest: {
+            discriminator: {
+              mapping: {
+                OTEL_LOG_EXPORT:
+                  "#/components/schemas/OtelLogIntegrationRequest",
+                S3_LOG_EXPORT: "#/components/schemas/S3LogIntegrationRequest",
+              },
+              propertyName: "type",
+              ...((defaultFields && defaultFields.discriminator) || {}),
+            },
+            oneOf: [
+              { $ref: "#/components/schemas/OtelLogIntegrationRequest" },
+              { $ref: "#/components/schemas/S3LogIntegrationRequest" },
+            ],
+            properties: { type: { type: "string" } },
+            type: "object",
+          },
+          OtelLogIntegrationRequest: {
+            allOf: [
+              { $ref: "#/components/schemas/LogIntegrationRequest" },
+              {
+                properties: { otelEndpoint: { type: "string" } },
+                type: "object",
+              },
+            ],
+            required: ["otelEndpoint"],
+            type: "object",
+          },
+          S3LogIntegrationRequest: {
+            allOf: [
+              { $ref: "#/components/schemas/LogIntegrationRequest" },
+              {
+                properties: { bucketName: { type: "string" } },
+                type: "object",
+              },
+            ],
+            required: ["bucketName"],
+            type: "object",
+          },
+        },
+      },
+    };
+    if (defaultFields && defaultFields.schemaExtension) {
+      Object.assign(
+        api.components.schemas.LogIntegrationRequest,
+        defaultFields.schemaExtension,
+      );
+    }
+    return api;
+  };
+
+  test.each([
+    ["default mode", {}],
+    ["nested discriminators enabled", { nestedDiscriminators: true }],
+  ])(
+    "emits the schema-level extension default as defaultMapping (%s)",
+    (_name, options) => {
+      const api = buildTopLevelDefaultApi({
+        schemaExtension: { "x-xgen-default-mapping": "S3_LOG_EXPORT" },
+      });
+
+      applyOneOfTransformations(api, options);
+
+      const extension =
+        api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"];
+      expect(extension.defaultMapping).toEqual("S3_LOG_EXPORT");
+
+      // The source extension is consumed after capture.
+      expect(
+        api.components.schemas.LogIntegrationRequest["x-xgen-default-mapping"],
+      ).toBeUndefined();
+    },
+  );
+
+  test.each([
+    ["schema name form", "S3LogIntegrationRequest"],
+    ["URI reference form", "#/components/schemas/S3LogIntegrationRequest"],
+  ])(
+    "resolves the OpenAPI 3.2 discriminator.defaultMapping to its key (%s)",
+    (_name, defaultValue) => {
+      const api = buildTopLevelDefaultApi({
+        discriminator: { defaultMapping: defaultValue },
+      });
+
+      applyOneOfTransformations(api);
+
+      expect(
+        api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"]
+          .defaultMapping,
+      ).toEqual("S3_LOG_EXPORT");
+    },
+  );
+
+  test("emits the resolved key when both declarations agree", () => {
+    const api = buildTopLevelDefaultApi({
+      schemaExtension: { "x-xgen-default-mapping": "S3_LOG_EXPORT" },
+      discriminator: { defaultMapping: "S3LogIntegrationRequest" },
+    });
+
+    applyOneOfTransformations(api);
+
+    expect(
+      api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"]
+        .defaultMapping,
+    ).toEqual("S3_LOG_EXPORT");
+  });
+
+  test("throws when both default declarations resolve to different keys", () => {
+    const api = buildTopLevelDefaultApi({
+      schemaExtension: { "x-xgen-default-mapping": "S3_LOG_EXPORT" },
+      discriminator: { defaultMapping: "OtelLogIntegrationRequest" },
+    });
+
+    expect(() => applyOneOfTransformations(api)).toThrow(
+      /resolve to different mapping keys/,
+    );
+  });
+
+  test("throws when the extension default is not a mapping key", () => {
+    const api = buildTopLevelDefaultApi({
+      schemaExtension: { "x-xgen-default-mapping": "BOGUS" },
+    });
+
+    expect(() => applyOneOfTransformations(api)).toThrow(
+      /"BOGUS" is not a mapping key. Known keys: OTEL_LOG_EXPORT, S3_LOG_EXPORT/,
+    );
+  });
+
+  test("throws when the OpenAPI 3.2 default matches no mapping entry", () => {
+    const api = buildTopLevelDefaultApi({
+      discriminator: { defaultMapping: "NoSuchSchema" },
+    });
+
+    expect(() => applyOneOfTransformations(api)).toThrow(
+      /does not match any mapping entry/,
+    );
+  });
+
+  test("throws when the OpenAPI 3.2 default is ambiguous", () => {
+    const api = buildSharedTargetApi({
+      discriminator: { defaultMapping: "HeaderAuthLogIntegrationRequest" },
+    });
+
+    expect(() => applyOneOfTransformations(api)).toThrow(/is ambiguous/);
+  });
+
+  test.each([
+    [
+      "empty extension default",
+      { schemaExtension: { "x-xgen-default-mapping": "" } },
+    ],
+    [
+      "non-string extension default",
+      { schemaExtension: { "x-xgen-default-mapping": 42 } },
+    ],
+    ["empty OpenAPI 3.2 default", { discriminator: { defaultMapping: "" } }],
+    [
+      "non-string OpenAPI 3.2 default",
+      { discriminator: { defaultMapping: {} } },
+    ],
+  ])("throws on invalid default values (%s)", (_name, defaultFields) => {
+    const api = buildTopLevelDefaultApi(defaultFields);
+
+    expect(() => applyOneOfTransformations(api)).toThrow(/must be a non-empty/);
+  });
+
+  test("throws when a default is declared without a mapping to resolve against", () => {
+    const api = buildTopLevelDefaultApi({
+      schemaExtension: { "x-xgen-default-mapping": "S3_LOG_EXPORT" },
+    });
+    delete api.components.schemas.LogIntegrationRequest.discriminator.mapping;
+
+    expect(() => applyOneOfTransformations(api)).toThrow(
+      /declares a default mapping but the discriminator has no mapping/,
+    );
+  });
+
+  test("throws when a default is declared without a propertyName", () => {
+    const api = buildTopLevelDefaultApi({
+      schemaExtension: { "x-xgen-default-mapping": "S3_LOG_EXPORT" },
+    });
+    delete api.components.schemas.LogIntegrationRequest.discriminator
+      .propertyName;
+
+    expect(() => applyOneOfTransformations(api)).toThrow(
+      /declares a default mapping but the discriminator is missing propertyName or mapping/,
+    );
+  });
+
+  test.each([
+    ["default mode", {}],
+    ["nested discriminators enabled", { nestedDiscriminators: true }],
+  ])(
+    "resolves nested defaults on the variant schema (%s)",
+    (_name, options) => {
+      const api = buildNestedLogIntegrationApi();
+      api.components.schemas.OtelLogIntegrationRequest[
+        "x-xgen-default-mapping"
+      ] = "HEADER";
+
+      applyOneOfTransformations(api, options);
+
+      const childExtension =
+        api.components.schemas.OtelLogIntegrationRequest[
+          "x-xgen-discriminator"
+        ];
+      expect(childExtension.defaultMapping).toEqual("HEADER");
+
+      if (options.nestedDiscriminators) {
+        expect(
+          api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"]
+            .mapping.OTEL_LOG_EXPORT.discriminator.defaultMapping,
+        ).toEqual("HEADER");
+      } else {
+        // Without the flag the nested metadata is not emitted at all.
+        expect(
+          api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"]
+            .mapping.OTEL_LOG_EXPORT.discriminator,
+        ).toBeUndefined();
+      }
+    },
+  );
+
+  test("keeps defaultMapping stable when reprocessing the flattened output", () => {
+    const api = buildTopLevelDefaultApi({
+      schemaExtension: { "x-xgen-default-mapping": "S3_LOG_EXPORT" },
+    });
+    api.paths = {
+      "/api/atlas/v2/logIntegrations": {
+        post: {
+          operationId: "createLogIntegration",
+          requestBody: {
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/LogIntegrationRequest",
+                },
+              },
+            },
+          },
+          responses: { 201: { description: "Created" } },
+        },
+      },
+    };
+
+    applyOneOfTransformations(api, { nestedDiscriminators: true });
+    // Snapshot the extension so an in-place mutation cannot satisfy the
+    // equality check below.
+    const extensionSnapshot = JSON.parse(
+      JSON.stringify(
+        api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"],
+      ),
+    );
+
+    const reprocessed = runFlatteningTransformations(api, {
+      nestedDiscriminators: true,
+    });
+
+    expect(
+      reprocessed.components.schemas.LogIntegrationRequest[
+        "x-xgen-discriminator"
+      ],
+    ).toEqual(extensionSnapshot);
   });
 });
