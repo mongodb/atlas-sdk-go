@@ -7,7 +7,10 @@ const {
 
 const isModelIgnored = require("../engine/ignoreModel");
 const ignoreModels = require("../discriminator.ignore.json").ignoreModels;
-const { filterObjectProperties } = require("../engine/transformers");
+const {
+  filterObjectProperties,
+  X_XGEN_DISCRIMINATOR_KEY,
+} = require("../engine/transformers");
 
 /**
  * Transforms provided API JSON file using discriminatorOneOf transformation
@@ -22,7 +25,7 @@ function applyDiscriminatorTransformations(api) {
   // Reprocessing an already flattened spec would otherwise interpret their
   // object-valued mapping entries as $refs and fail.
   const transformations = getAllObjects(api, isTransformable).filter(
-    ({ path }) => !path.includes(".x-xgen-discriminator."),
+    ({ path }) => !path.includes(`.${X_XGEN_DISCRIMINATOR_KEY}.`),
   );
 
   console.info(

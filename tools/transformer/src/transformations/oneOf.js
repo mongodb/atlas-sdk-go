@@ -10,6 +10,7 @@ const { ignoredProperties } = require("../duplicate.ignore.json");
 const {
   detectDuplicates,
   mergeVariantEnums,
+  X_XGEN_DISCRIMINATOR_KEY,
 } = require("../engine/transformers");
 
 /**
@@ -209,7 +210,7 @@ function buildDiscriminatorExtension(parentObject, api, options = {}) {
 // the nested metadata is skipped rather than emitting a declaration that would
 // be discarded downstream.
 function attachNestedDiscriminator(entry, childObject) {
-  const nested = childObject["x-xgen-discriminator"];
+  const nested = childObject[X_XGEN_DISCRIMINATOR_KEY];
   if (!nested || !entry.properties.includes(nested.propertyName)) {
     return;
   }
@@ -278,7 +279,7 @@ function transformOneOfProperties(
 
   // Emit discriminator extension before cleanup
   if (discriminatorExtension) {
-    parentObject["x-xgen-discriminator"] = discriminatorExtension;
+    parentObject[X_XGEN_DISCRIMINATOR_KEY] = discriminatorExtension;
   }
 
   // Remove invalid fields
