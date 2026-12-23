@@ -12,13 +12,13 @@ function filterObjectProperties(object, filter = (_k, _v) => true) {
     }, {});
 }
 
-// Detects duplicates in array of object properties
-// Function detects duplicates in type and $ref values.
 // Shared name of the extension the oneOf transformation emits for
 // discriminator metadata (also referenced by the discriminator transformation
 // when it excludes extension payloads from its object walk).
 const X_XGEN_DISCRIMINATOR_KEY = "x-xgen-discriminator";
 
+// Detects duplicates in array of object properties
+// Function detects duplicates in type and $ref values.
 function detectDuplicates(objArray) {
   const allKeys = {};
   const duplicates = [];
