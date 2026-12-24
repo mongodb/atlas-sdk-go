@@ -1331,6 +1331,115 @@ describe("x-xgen-discriminator defaultMapping", () => {
     );
   });
 
+  test("hints at the key form when the OpenAPI 3.2 default is a mapping key", () => {
+    // A common mistake is passing the mapping key where the OpenAPI 3.2 form
+    // expects a schema name or URI reference.
+    const api = buildTopLevelDefaultApi({
+      discriminator: { defaultMapping: "S3_LOG_EXPORT" },
+    });
+
+    expect(() => applyOneOfTransformations(api)).toThrow(
+      /does not match any mapping entry. "S3_LOG_EXPORT" is a mapping key; pass a schema name or URI reference instead, or use x-xgen-default-mapping/s,
+    );
+  });
+
+  test("fails when a schema still carries x-xgen-default-mapping after flattening", () => {
+    // A schema that never collapses cannot consume its declared default (the
+    // same happens to schemas listed in oneOf.ignore.json); the declared
+    // default would silently disappear, so the transformation must fail.
+    const api = buildDefaultMappingApi();
+    api.components.schemas.IgnoredLogIntegrationRequest = {
+      description: "Plain schema without oneOf; it is never collapsed.",
+      "x-xgen-default-mapping": "S3_LOG_EXPORT",
+      type: "object",
+    };
+
+    expect(() => applyOneOfTransformations(api)).toThrow(
+      /IgnoredLogIntegrationRequest: still carries x-xgen-default-mapping after flattening/,
+    );
+
+    // No leftovers: a collapsed schema consumes the extension and succeeds.
+    const consumed = buildDefaultMappingApi();
+    consumed.components.schemas.LogIntegrationRequest[
+      "x-xgen-default-mapping"
+    ] = "S3_LOG_EXPORT";
+    expect(() => applyOneOfTransformations(consumed)).not.toThrow();
+  });
+
+  test("fails when a nested or inline schema still carries x-xgen-default-mapping", () => {
+    const leftoverMessage = (label) =>
+      `${label}: still carries x-xgen-default-mapping after flattening, so its declared default mapping would be lost. Remove the extension or add the schema's oneOf so it can collapse.`;
+
+    const nested = buildDefaultMappingApi();
+    nested.components.schemas.LogSettings = {
+      properties: {
+        integration: {
+          "x-xgen-default-mapping": "S3_LOG_EXPORT",
+          type: "object",
+        },
+      },
+      type: "object",
+    };
+    expect(() => applyOneOfTransformations(nested)).toThrow(
+      leftoverMessage(".components.schemas.LogSettings.properties.integration"),
+    );
+
+    const inline = buildDefaultMappingApi();
+    inline.paths = {
+      "/logIntegrations": {
+        post: {
+          requestBody: {
+            content: {
+              "application/json": {
+                schema: {
+                  "x-xgen-default-mapping": "S3_LOG_EXPORT",
+                  type: "object",
+                },
+              },
+            },
+          },
+        },
+      },
+    };
+    expect(() => applyOneOfTransformations(inline)).toThrow(
+      leftoverMessage(
+        ".paths./logIntegrations.post.requestBody.content.application/json.schema",
+      ),
+    );
+  });
+
+  test("ignores x-xgen-default-mapping keys outside schema objects", () => {
+    // Only a schema can declare a default. A property named after the
+    // extension, example payloads and other extensions' payloads may carry the
+    // same key without declaring anything, so they must not fail the run.
+    const api = buildDefaultMappingApi();
+    api.components.schemas.LogSettings = {
+      example: { "x-xgen-default-mapping": "S3_LOG_EXPORT" },
+      properties: { "x-xgen-default-mapping": { type: "string" } },
+      type: "object",
+      "x-custom": { "x-xgen-default-mapping": "S3_LOG_EXPORT" },
+    };
+    api.paths = {
+      "/logSettings": {
+        post: {
+          requestBody: {
+            content: {
+              "application/json": {
+                example: { "x-xgen-default-mapping": "S3_LOG_EXPORT" },
+                examples: {
+                  s3: { value: { "x-xgen-default-mapping": "S3_LOG_EXPORT" } },
+                },
+                schema: { $ref: "#/components/schemas/LogSettings" },
+              },
+            },
+          },
+        },
+      },
+    };
+
+    expect(() => applyOneOfTransformations(api)).not.toThrow();
+  });
+
   test("fails when the OpenAPI 3.2 default is ambiguous", () => {
     const api = buildSharedTargetApi({
       discriminator: { defaultMapping: "HeaderAuthLogIntegrationRequest" },

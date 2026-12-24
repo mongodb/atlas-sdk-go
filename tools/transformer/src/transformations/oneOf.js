@@ -46,7 +46,150 @@ function applyOneOfTransformations(api, options = {}) {
       transformOneOf(path, api, options);
     }
   }
+  failOnUnconsumedDefaultMappings(api);
   return api;
+}
+
+// A declared default is consumed when its schema collapses. A schema that
+// never collapses (e.g. it is listed in oneOf.ignore.json) would silently
+// keep its x-xgen-default-mapping while the flattened spec loses the
+// discriminator it belongs to, so the declared default would be lost. Fail
+// instead of dropping it.
+function failOnUnconsumedDefaultMappings(api) {
+  // Only schema objects can declare the extension. Other values may contain
+  // the same key without declaring a default (a property named after it, an
+  // example payload, another extension's payload), so they are not scanned.
+  const leftovers = getAllSchemaObjects(api).filter(
+    ({ obj }) => obj[X_XGEN_DEFAULT_MAPPING] !== undefined,
+  );
+  for (const { path } of leftovers) {
+    throw new Error(
+      `${schemaNameFromPath(path)}: still carries ${X_XGEN_DEFAULT_MAPPING} after flattening, so its declared default mapping would be lost. Remove the extension or add the schema's oneOf so it can collapse.`,
+    );
+  }
+}
+
+// Best-effort schema name for error messages; other paths fall back to the
+// raw path.
+function schemaNameFromPath(path) {
+  const match = path.match(/^\.components\.schemas\.([^.]+)$/);
+  return match ? match[1] : path;
+}
+
+// Schema keywords holding one subschema, and those holding a list of them.
+const SUBSCHEMA_KEYWORDS = ["items", "additionalProperties", "not"];
+const SUBSCHEMA_LIST_KEYWORDS = ["allOf", "oneOf", "anyOf"];
+const OPERATION_METHODS = [
+  "get",
+  "put",
+  "post",
+  "delete",
+  "options",
+  "head",
+  "patch",
+  "trace",
+];
+
+const isPlainObject = (value) =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+const valuesOf = (value) => (isPlainObject(value) ? Object.entries(value) : []);
+const itemsOf = (value) => (Array.isArray(value) ? value.entries() : []);
+
+/**
+ * Collects every schema object in the spec: components.schemas, the schemas of
+ * parameters, headers, request bodies and responses (components and inline in
+ * paths), and every subschema reachable from those through properties, items,
+ * additionalProperties, allOf/oneOf/anyOf and not. Component schemas are the
+ * roots; $refs are not followed. Values that are not schemas (examples,
+ * property names, discriminator mappings, extension payloads) are never
+ * visited.
+ *
+ * Known gaps: webhooks, callbacks, components.pathItems and the OAS 3.1
+ * tuple form of items (an array) are not visited, so the scan is not
+ * exhaustive for specs that use them. The Atlas spec uses none of them.
+ *
+ * @param {*} api OpenAPI JSON File
+ * @returns {{ path: String, obj: Object }[]} paths use the same dotted form as getAllObjects
+ */
+function getAllSchemaObjects(api) {
+  const schemas = [];
+  const seen = new Set();
+
+  const visitSchema = (schema, path) => {
+    if (!isPlainObject(schema) || seen.has(schema)) {
+      return;
+    }
+    seen.add(schema);
+    schemas.push({ path, obj: schema });
+    for (const [name, property] of valuesOf(schema.properties)) {
+      visitSchema(property, `${path}.properties.${name}`);
+    }
+    for (const keyword of SUBSCHEMA_KEYWORDS) {
+      visitSchema(schema[keyword], `${path}.${keyword}`);
+    }
+    for (const keyword of SUBSCHEMA_LIST_KEYWORDS) {
+      for (const [i, subschema] of itemsOf(schema[keyword])) {
+        visitSchema(subschema, `${path}.${keyword}.${i}`);
+      }
+    }
+  };
+  const visitContent = (holder, path) => {
+    for (const [mediaType, media] of valuesOf(holder?.content)) {
+      visitSchema(media?.schema, `${path}.content.${mediaType}.schema`);
+    }
+  };
+  // Parameters and headers hold a schema either directly or per media type.
+  const visitParameter = (parameter, path) => {
+    visitSchema(parameter?.schema, `${path}.schema`);
+    visitContent(parameter, path);
+  };
+  const visitResponse = (response, path) => {
+    visitContent(response, path);
+    for (const [name, header] of valuesOf(response?.headers)) {
+      visitParameter(header, `${path}.headers.${name}`);
+    }
+  };
+  const visitParameters = (parameters, path) => {
+    for (const [i, parameter] of itemsOf(parameters)) {
+      visitParameter(parameter, `${path}.parameters.${i}`);
+    }
+  };
+
+  const components = api?.components;
+  for (const [name, schema] of valuesOf(components?.schemas)) {
+    visitSchema(schema, `.components.schemas.${name}`);
+  }
+  for (const [name, parameter] of valuesOf(components?.parameters)) {
+    visitParameter(parameter, `.components.parameters.${name}`);
+  }
+  for (const [name, header] of valuesOf(components?.headers)) {
+    visitParameter(header, `.components.headers.${name}`);
+  }
+  for (const [name, body] of valuesOf(components?.requestBodies)) {
+    visitContent(body, `.components.requestBodies.${name}`);
+  }
+  for (const [name, response] of valuesOf(components?.responses)) {
+    visitResponse(response, `.components.responses.${name}`);
+  }
+
+  for (const [route, pathItem] of valuesOf(api?.paths)) {
+    const pathItemPath = `.paths.${route}`;
+    visitParameters(pathItem?.parameters, pathItemPath);
+    for (const method of OPERATION_METHODS) {
+      const operation = pathItem?.[method];
+      if (!isPlainObject(operation)) {
+        continue;
+      }
+      const operationPath = `${pathItemPath}.${method}`;
+      visitParameters(operation.parameters, operationPath);
+      visitContent(operation.requestBody, `${operationPath}.requestBody`);
+      for (const [status, response] of valuesOf(operation.responses)) {
+        visitResponse(response, `${operationPath}.responses.${status}`);
+      }
+    }
+  }
+
+  return schemas;
 }
 
 // Moves all the properties/enum values of the children into the parent
@@ -353,8 +496,13 @@ function mappingKeyForSchemaName(label, defaultValue, mapping, knownKeys) {
     (key) => getObjectNameFromReferenceString(mapping[key]) === schemaName,
   );
   if (matches.length === 0) {
+    // A common mistake is passing the mapping key where a schema name or URI
+    // reference is expected (that form is the extension's job).
+    const hint = Object.prototype.hasOwnProperty.call(mapping, defaultValue)
+      ? `"${defaultValue}" is a mapping key; pass a schema name or URI reference instead, or use x-xgen-default-mapping for the key form.`
+      : `Known keys: ${knownKeys.join(", ")}.`;
     throw new Error(
-      `${label}: discriminator.defaultMapping "${defaultValue}" does not match any mapping entry. Known keys: ${knownKeys.join(", ")}.`,
+      `${label}: discriminator.defaultMapping "${defaultValue}" does not match any mapping entry. ${hint}`,
     );
   }
   if (matches.length > 1) {
