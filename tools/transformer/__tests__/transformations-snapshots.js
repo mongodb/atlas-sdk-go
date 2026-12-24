@@ -349,4 +349,276 @@ module.exports = {
   "propertyName": "providerName",
 }
 `,
+  // Entire components.schemas of the nested oneOf fixture, flattened without
+  // the nested-discriminators option. Guards the flag-off contract: adding
+  // the option must not change a single byte of the default output.
+  NestedDiscriminatorFlagOffSchemas: `
+{
+  "LogIntegrationRequest": {
+    "description": "Request schema for creating or updating a log integration.",
+    "properties": {
+      "authType": {
+        "enum": [
+          "HEADER",
+          "OAUTH2",
+        ],
+        "type": "string",
+      },
+      "bucketName": {
+        "type": "string",
+      },
+      "logTypes": {
+        "items": {
+          "type": "string",
+        },
+        "type": "array",
+      },
+      "oauthConfig": {
+        "properties": {
+          "clientId": {
+            "type": "string",
+          },
+        },
+        "type": "object",
+      },
+      "otelEndpoint": {
+        "type": "string",
+      },
+      "otelSuppliedHeaders": {
+        "items": {
+          "type": "string",
+        },
+        "type": "array",
+      },
+      "type": {
+        "enum": [
+          "OTEL_LOG_EXPORT",
+          "S3_LOG_EXPORT",
+        ],
+        "type": "string",
+      },
+    },
+    "required": [
+      "logTypes",
+      "type",
+    ],
+    "type": "object",
+    "x-xgen-discriminator": {
+      "mapping": {
+        "OTEL_LOG_EXPORT": {
+          "properties": [
+            "otelSuppliedHeaders",
+            "authType",
+            "oauthConfig",
+            "otelEndpoint",
+          ],
+          "required": [
+            "otelEndpoint",
+          ],
+        },
+        "S3_LOG_EXPORT": {
+          "properties": [
+            "bucketName",
+          ],
+          "required": [
+            "bucketName",
+          ],
+        },
+      },
+      "propertyName": "type",
+    },
+  },
+  "OtelHeaderAuthLogIntegrationRequest": {
+    "allOf": [
+      {
+        "$ref": "#/components/schemas/OtelLogIntegrationRequest",
+      },
+      {
+        "properties": {
+          "authType": {
+            "enum": [
+              "HEADER",
+            ],
+            "type": "string",
+          },
+          "otelSuppliedHeaders": {
+            "items": {
+              "type": "string",
+            },
+            "type": "array",
+          },
+        },
+        "type": "object",
+      },
+    ],
+    "properties": {
+      "authType": {
+        "enum": [
+          "HEADER",
+        ],
+        "type": "string",
+      },
+      "otelSuppliedHeaders": {
+        "items": {
+          "type": "string",
+        },
+        "type": "array",
+      },
+    },
+    "required": [
+      "otelSuppliedHeaders",
+      "authType",
+    ],
+    "type": "object",
+  },
+  "OtelLogIntegrationRequest": {
+    "allOf": [
+      {
+        "$ref": "#/components/schemas/LogIntegrationRequest",
+      },
+      {
+        "properties": {
+          "authType": {
+            "enum": [
+              "HEADER",
+              "OAUTH2",
+            ],
+            "type": "string",
+          },
+          "otelEndpoint": {
+            "type": "string",
+          },
+        },
+        "type": "object",
+      },
+    ],
+    "description": "OTel log export integration.",
+    "properties": {
+      "authType": {
+        "enum": [
+          "HEADER",
+          "OAUTH2",
+        ],
+        "type": "string",
+      },
+      "oauthConfig": {
+        "properties": {
+          "clientId": {
+            "type": "string",
+          },
+        },
+        "type": "object",
+      },
+      "otelEndpoint": {
+        "type": "string",
+      },
+      "otelSuppliedHeaders": {
+        "items": {
+          "type": "string",
+        },
+        "type": "array",
+      },
+    },
+    "required": [
+      "logTypes",
+      "otelEndpoint",
+      "type",
+    ],
+    "type": "object",
+    "x-xgen-discriminator": {
+      "mapping": {
+        "HEADER": {
+          "properties": [
+            "otelSuppliedHeaders",
+            "authType",
+          ],
+          "required": [
+            "otelSuppliedHeaders",
+          ],
+        },
+        "OAUTH2": {
+          "properties": [
+            "oauthConfig",
+            "authType",
+          ],
+          "required": [
+            "oauthConfig",
+          ],
+        },
+      },
+      "propertyName": "authType",
+    },
+  },
+  "OtelOauthLogIntegrationRequest": {
+    "allOf": [
+      {
+        "$ref": "#/components/schemas/OtelLogIntegrationRequest",
+      },
+      {
+        "properties": {
+          "authType": {
+            "enum": [
+              "OAUTH2",
+            ],
+            "type": "string",
+          },
+          "oauthConfig": {
+            "properties": {
+              "clientId": {
+                "type": "string",
+              },
+            },
+            "type": "object",
+          },
+        },
+        "type": "object",
+      },
+    ],
+    "properties": {
+      "authType": {
+        "enum": [
+          "OAUTH2",
+        ],
+        "type": "string",
+      },
+      "oauthConfig": {
+        "properties": {
+          "clientId": {
+            "type": "string",
+          },
+        },
+        "type": "object",
+      },
+    },
+    "required": [
+      "oauthConfig",
+    ],
+    "type": "object",
+  },
+  "S3LogIntegrationRequest": {
+    "allOf": [
+      {
+        "$ref": "#/components/schemas/LogIntegrationRequest",
+      },
+      {
+        "properties": {
+          "bucketName": {
+            "type": "string",
+          },
+        },
+        "type": "object",
+      },
+    ],
+    "properties": {
+      "bucketName": {
+        "type": "string",
+      },
+    },
+    "required": [
+      "bucketName",
+    ],
+    "type": "object",
+  },
+}
+`,
 };

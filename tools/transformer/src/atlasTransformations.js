@@ -21,8 +21,14 @@ const ignoredModelNames = require("./name.ignore.json").ignoreModels;
 
 /**
  * Function specifies list of transformations to run
+ *
+ * @param {*} openapi OpenAPI file
+ * @param {object} [options] Flattening options
+ * @param {boolean} [options.nestedDiscriminators] When true, variant-scoped
+ *   discriminators are recorded as nested `discriminator` entries in
+ *   `x-xgen-discriminator`. Off by default so the output stays unchanged.
  */
-function runFlatteningTransformations(openapi) {
+function runFlatteningTransformations(openapi, options = {}) {
   // Handles complex polymorphic type from search API
   openapi = searchAPIIssuesTransformation(openapi);
 
@@ -30,7 +36,7 @@ function runFlatteningTransformations(openapi) {
   openapi = cloudProviderAccessFeatureUsageTransformation(openapi);
 
   openapi = applyDiscriminatorTransformations(openapi);
-  openapi = applyOneOfTransformations(openapi);
+  openapi = applyOneOfTransformations(openapi, options);
   openapi = applyAnyOfTransformations(openapi);
   openapi = applyAllOfTransformations(openapi);
 
