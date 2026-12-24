@@ -82,3 +82,164 @@ test("merge-preview CLI layers multiple --preview flags in order", () => {
 
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+describe("flatten --nested-discriminators", () => {
+  // LogIntegrationRequest is discriminated by `type`; its OTEL_LOG_EXPORT
+  // variant is itself discriminated by `authType`.
+  const nestedSpec = {
+    paths: {
+      "/api/atlas/v2/groups/{groupId}/logIntegrations": {
+        post: {
+          operationId: "createLogIntegration",
+          parameters: [
+            {
+              name: "groupId",
+              in: "path",
+              required: true,
+              schema: { type: "string" },
+            },
+          ],
+          requestBody: {
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/LogIntegrationRequest",
+                },
+              },
+            },
+          },
+          responses: { 201: { description: "Created" } },
+        },
+      },
+    },
+    components: {
+      schemas: {
+        LogIntegrationRequest: {
+          discriminator: {
+            mapping: {
+              OTEL_LOG_EXPORT: "#/components/schemas/OtelLogIntegrationRequest",
+            },
+            propertyName: "type",
+          },
+          oneOf: [{ $ref: "#/components/schemas/OtelLogIntegrationRequest" }],
+          properties: { type: { type: "string" } },
+          required: ["type"],
+          type: "object",
+        },
+        OtelLogIntegrationRequest: {
+          allOf: [
+            { $ref: "#/components/schemas/LogIntegrationRequest" },
+            {
+              properties: {
+                otelEndpoint: { type: "string" },
+                authType: { type: "string", enum: ["HEADER", "OAUTH2"] },
+              },
+              type: "object",
+            },
+          ],
+          discriminator: {
+            mapping: {
+              HEADER:
+                "#/components/schemas/OtelHeaderAuthLogIntegrationRequest",
+              OAUTH2: "#/components/schemas/OtelOauthLogIntegrationRequest",
+            },
+            propertyName: "authType",
+          },
+          oneOf: [
+            {
+              $ref: "#/components/schemas/OtelHeaderAuthLogIntegrationRequest",
+            },
+            { $ref: "#/components/schemas/OtelOauthLogIntegrationRequest" },
+          ],
+          required: ["otelEndpoint"],
+          type: "object",
+        },
+        OtelHeaderAuthLogIntegrationRequest: {
+          allOf: [
+            { $ref: "#/components/schemas/OtelLogIntegrationRequest" },
+            {
+              properties: {
+                otelSuppliedHeaders: {
+                  type: "array",
+                  items: { type: "string" },
+                },
+                authType: { type: "string", enum: ["HEADER"] },
+              },
+              type: "object",
+            },
+          ],
+          required: ["otelSuppliedHeaders"],
+          type: "object",
+        },
+        OtelOauthLogIntegrationRequest: {
+          allOf: [
+            { $ref: "#/components/schemas/OtelLogIntegrationRequest" },
+            {
+              properties: {
+                oauthConfig: { type: "object" },
+                authType: { type: "string", enum: ["OAUTH2"] },
+              },
+              type: "object",
+            },
+          ],
+          required: ["oauthConfig"],
+          type: "object",
+        },
+      },
+    },
+  };
+
+  function runFlatten(extraArgs, doc) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nested-disc-cli-"));
+    const inputPath = writeYaml(dir, "input.yaml", doc);
+    const outputPath = path.join(dir, "out.yaml");
+    execFileSync(
+      process.execPath,
+      [
+        CLI_PATH,
+        "flatten",
+        "--input",
+        inputPath,
+        "--output",
+        outputPath,
+        ...extraArgs,
+      ],
+      // Silence stderr: flatten logs the expected SearchTransformation
+      // missing-model errors for specs without search schemas.
+      { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
+    );
+    const out = parse(fs.readFileSync(outputPath, "utf8"));
+    fs.rmSync(dir, { recursive: true, force: true });
+    return out;
+  }
+
+  test("records the variant's nested discriminator when the flag is set", () => {
+    const out = runFlatten(["--nested-discriminators"], nestedSpec);
+
+    const mapping =
+      out.components.schemas.LogIntegrationRequest["x-xgen-discriminator"]
+        .mapping;
+    expect(mapping.OTEL_LOG_EXPORT.discriminator).toEqual({
+      propertyName: "authType",
+      mapping: {
+        HEADER: {
+          properties: ["otelSuppliedHeaders", "authType"],
+          required: ["otelSuppliedHeaders"],
+        },
+        OAUTH2: {
+          properties: ["oauthConfig", "authType"],
+          required: ["oauthConfig"],
+        },
+      },
+    });
+  });
+
+  test("omits nested discriminators without the flag", () => {
+    const out = runFlatten([], nestedSpec);
+
+    const mapping =
+      out.components.schemas.LogIntegrationRequest["x-xgen-discriminator"]
+        .mapping;
+    expect(mapping.OTEL_LOG_EXPORT.discriminator).toBeUndefined();
+  });
+});
