@@ -12,6 +12,12 @@ function filterObjectProperties(object, filter = (_k, _v) => true) {
     }, {});
 }
 
+// Name of the extension the oneOf transformation emits for discriminator
+// metadata. Nested discriminator entries are stored under a `discriminator`
+// key inside its mapping entries, so the discriminator transformation uses
+// this constant to keep extension payloads out of its object walk.
+const X_XGEN_DISCRIMINATOR_KEY = "x-xgen-discriminator";
+
 // Detects duplicates in array of object properties
 // Function detects duplicates in type and $ref values.
 function detectDuplicates(objArray) {
@@ -169,6 +175,7 @@ function resolveOpenAPIReference(openapi, ref) {
 }
 
 module.exports = {
+  X_XGEN_DISCRIMINATOR_KEY,
   removeParentFromAllOf,
   detectDuplicates,
   mergeEnumValues,

@@ -35,6 +35,14 @@ yargs(hideBin(process.argv))
       y
         .option("input", { alias: "i", type: "string", demandOption: true })
         .option("output", { alias: "o", type: "string", demandOption: true })
+        .option("nested-discriminators", {
+          type: "boolean",
+          default: false,
+          describe:
+            "Record variant-scoped discriminators as nested `discriminator` " +
+            "entries in `x-xgen-discriminator` (consumed by the Terraform " +
+            "provider autogen; the SDK output is unaffected)",
+        })
         .option("log-level", { type: "string" }),
     async (args) => {
       const log = configureLogger(args["log-level"]);
@@ -42,7 +50,9 @@ yargs(hideBin(process.argv))
       global.console = log;
       try {
         const doc = readInput(args);
-        const out = runFlatteningTransformations(doc);
+        const out = runFlatteningTransformations(doc, {
+          nestedDiscriminators: args["nested-discriminators"],
+        });
         writeOutput({ doc: out, output: args.output });
       } finally {
         global.console = originalConsole;

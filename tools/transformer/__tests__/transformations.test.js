@@ -14,7 +14,11 @@ const {
 const cases = require("./transformations-snapshots");
 const {
   cloudProviderAccessFeatureUsageTransformation,
+  runFlatteningTransformations,
 } = require("../src/atlasTransformations");
+const {
+  buildNestedLogIntegrationApi,
+} = require("./nested-discriminator.fixture");
 
 let api = {};
 beforeEach(() => {
@@ -865,5 +869,308 @@ describe("applyOneOfTransformations", () => {
     expect(
       api.components.schemas.StreamsConnection.properties,
     ).toMatchInlineSnapshot(cases.NestedOneOfInlineAllOfProperties);
+  });
+});
+
+describe("applyOneOfTransformations with nested discriminators", () => {
+  const expectedOtelNestedDiscriminator = {
+    propertyName: "authType",
+    mapping: {
+      HEADER: {
+        properties: ["otelSuppliedHeaders", "authType"],
+        required: ["otelSuppliedHeaders"],
+      },
+      OAUTH2: {
+        properties: ["oauthConfig", "authType"],
+        required: ["oauthConfig"],
+      },
+    },
+  };
+
+  test.each([
+    ["parent declared before the variants", false],
+    ["variants declared before the parent", true],
+  ])(
+    "emits the variant's own discriminator inside the parent's extension (%s)",
+    (_name, reverseOrder) => {
+      const api = buildNestedLogIntegrationApi();
+      if (reverseOrder) {
+        api.components.schemas = Object.fromEntries(
+          Object.entries(api.components.schemas).reverse(),
+        );
+      }
+
+      applyOneOfTransformations(api, { nestedDiscriminators: true });
+
+      expect(
+        api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"],
+      ).toEqual({
+        propertyName: "type",
+        mapping: {
+          OTEL_LOG_EXPORT: {
+            properties: [
+              "otelSuppliedHeaders",
+              "authType",
+              "oauthConfig",
+              "otelEndpoint",
+            ],
+            required: ["otelEndpoint"],
+            discriminator: expectedOtelNestedDiscriminator,
+          },
+          S3_LOG_EXPORT: {
+            properties: ["bucketName"],
+            required: ["bucketName"],
+          },
+        },
+      });
+
+      // The variant keeps its own extension, unchanged by the parent's.
+      expect(
+        api.components.schemas.OtelLogIntegrationRequest[
+          "x-xgen-discriminator"
+        ],
+      ).toEqual(expectedOtelNestedDiscriminator);
+    },
+  );
+
+  test("flattens a nested oneOf fixture identically to main when the option is off", () => {
+    const api = buildNestedLogIntegrationApi();
+
+    applyDiscriminatorTransformations(api);
+    applyOneOfTransformations(api, {});
+
+    // Golden snapshot of the whole flattened schema set. Nothing may change
+    // in the default output: only an explicit opt-in may add nested entries.
+    expect(api.components.schemas).toMatchInlineSnapshot(
+      cases.NestedDiscriminatorFlagOffSchemas,
+    );
+  });
+
+  test("propagates nested discriminators through three levels", () => {
+    const api = buildNestedLogIntegrationApi();
+    api.components.schemas.OtelOauthLogIntegrationRequest = {
+      allOf: [
+        { $ref: "#/components/schemas/OtelLogIntegrationRequest" },
+        {
+          properties: {
+            oauthConfig: {
+              type: "object",
+              properties: { clientId: { type: "string" } },
+            },
+            authType: { type: "string", enum: ["OAUTH2"] },
+            flow: {
+              type: "string",
+              enum: ["CLIENT_CREDENTIALS", "DEVICE_CODE"],
+            },
+          },
+          type: "object",
+        },
+      ],
+      discriminator: {
+        mapping: {
+          CLIENT_CREDENTIALS:
+            "#/components/schemas/OauthClientCredentialsLogIntegrationRequest",
+          DEVICE_CODE:
+            "#/components/schemas/OauthDeviceCodeLogIntegrationRequest",
+        },
+        propertyName: "flow",
+      },
+      oneOf: [
+        {
+          $ref: "#/components/schemas/OauthClientCredentialsLogIntegrationRequest",
+        },
+        { $ref: "#/components/schemas/OauthDeviceCodeLogIntegrationRequest" },
+      ],
+      required: ["oauthConfig"],
+      type: "object",
+    };
+    api.components.schemas.OauthClientCredentialsLogIntegrationRequest = {
+      allOf: [
+        { $ref: "#/components/schemas/OtelOauthLogIntegrationRequest" },
+        {
+          properties: {
+            clientSecret: { type: "string", format: "password" },
+            flow: { type: "string", enum: ["CLIENT_CREDENTIALS"] },
+          },
+          type: "object",
+        },
+      ],
+      required: ["clientSecret"],
+      type: "object",
+    };
+    api.components.schemas.OauthDeviceCodeLogIntegrationRequest = {
+      allOf: [
+        { $ref: "#/components/schemas/OtelOauthLogIntegrationRequest" },
+        {
+          properties: {
+            deviceCode: { type: "string" },
+            flow: { type: "string", enum: ["DEVICE_CODE"] },
+          },
+          type: "object",
+        },
+      ],
+      required: ["deviceCode"],
+      type: "object",
+    };
+
+    applyOneOfTransformations(api, { nestedDiscriminators: true });
+
+    const otelEntry =
+      api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"]
+        .mapping.OTEL_LOG_EXPORT;
+
+    // Mid-level entries include the deeper subtree's variant-specific
+    // properties (those variants collapse before the mid-level extension is
+    // built), while `required` stays level-local: conditional requireds of
+    // deeper variants are only recorded in the nested metadata.
+    expect(otelEntry.discriminator).toEqual({
+      propertyName: "authType",
+      mapping: {
+        HEADER: {
+          properties: ["otelSuppliedHeaders", "authType"],
+          required: ["otelSuppliedHeaders"],
+        },
+        OAUTH2: {
+          properties: [
+            "clientSecret",
+            "flow",
+            "deviceCode",
+            "oauthConfig",
+            "authType",
+          ],
+          required: ["oauthConfig"],
+          discriminator: {
+            propertyName: "flow",
+            mapping: {
+              CLIENT_CREDENTIALS: {
+                properties: ["clientSecret", "flow"],
+                required: ["clientSecret"],
+              },
+              DEVICE_CODE: {
+                properties: ["deviceCode", "flow"],
+                required: ["deviceCode"],
+              },
+            },
+          },
+        },
+      },
+    });
+  });
+
+  test("fails when the nested propertyName is not among the variant's type-specific properties", () => {
+    // The consumer requires the nested propertyName to be listed among the
+    // variant's properties; when the outer base already declares it, it is
+    // filtered out of the variant entry and the nested declaration would be
+    // silently discarded downstream, so the transformation fails instead.
+    const api = buildNestedLogIntegrationApi();
+    api.components.schemas.LogIntegrationRequest.properties.authType = {
+      type: "string",
+      enum: ["HEADER", "OAUTH2"],
+    };
+
+    expect(() =>
+      applyOneOfTransformations(api, { nestedDiscriminators: true }),
+    ).toThrow(
+      /OtelLogIntegrationRequest.*"authType".*under the "type" discriminator/s,
+    );
+
+    // The same spec flattens without the option, as before this change.
+    const withoutOption = buildNestedLogIntegrationApi();
+    withoutOption.components.schemas.LogIntegrationRequest.properties.authType =
+      api.components.schemas.LogIntegrationRequest.properties.authType;
+    expect(() => applyOneOfTransformations(withoutOption, {})).not.toThrow();
+  });
+
+  test.each([
+    ["default", {}],
+    ["nested discriminators enabled", { nestedDiscriminators: true }],
+  ])(
+    "unions the nested selector's enum values declared only by the variants (%s)",
+    (_name, options) => {
+      // Mirrors StreamsConnection → DataCatalog → catalogProvider: the nested
+      // selector is declared only by the nested variants with single-value
+      // enums, and no union is pre-seeded on the intermediate schema.
+      const api = buildNestedLogIntegrationApi();
+      delete api.components.schemas.OtelLogIntegrationRequest.allOf[1]
+        .properties.authType;
+
+      applyOneOfTransformations(api, options);
+
+      // The inner collapse unions the variants' single-value enums instead of
+      // keeping the last one, and the outer collapse propagates the union.
+      expect(
+        api.components.schemas.OtelLogIntegrationRequest.properties.authType
+          .enum,
+      ).toEqual(["HEADER", "OAUTH2"]);
+      expect(
+        api.components.schemas.LogIntegrationRequest.properties.authType.enum,
+      ).toEqual(["HEADER", "OAUTH2"]);
+    },
+  );
+
+  test("flattens an inner oneOf without a discriminator without nested metadata", () => {
+    const api = buildNestedLogIntegrationApi();
+    // The inner variants exist but the OTEL variant no longer declares its
+    // discriminator: its inner oneOf still collapses and the inner fields
+    // still flatten, with no nested metadata to emit.
+    delete api.components.schemas.OtelLogIntegrationRequest.discriminator;
+
+    applyOneOfTransformations(api, { nestedDiscriminators: true });
+
+    const mapping =
+      api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"]
+        .mapping;
+    expect(mapping.OTEL_LOG_EXPORT.discriminator).toBeUndefined();
+
+    const properties = api.components.schemas.LogIntegrationRequest.properties;
+    expect(properties.otelSuppliedHeaders).toBeDefined();
+    expect(properties.oauthConfig).toBeDefined();
+    expect(properties.authType).toBeDefined();
+
+    // No extension is emitted on the variant without a discriminator.
+    expect(
+      api.components.schemas.OtelLogIntegrationRequest["x-xgen-discriminator"],
+    ).toBeUndefined();
+  });
+
+  test("reprocessing an opt-in flattened spec leaves nested entries untouched", () => {
+    // The nested entries store a `discriminator` key inside the extension,
+    // which the discriminator validation must not treat as an OpenAPI
+    // discriminator on a second pass.
+    const api = buildNestedLogIntegrationApi();
+    api.paths = {
+      "/api/atlas/v2/logIntegrations": {
+        post: {
+          operationId: "createLogIntegration",
+          requestBody: {
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/LogIntegrationRequest",
+                },
+              },
+            },
+          },
+          responses: { 201: { description: "Created" } },
+        },
+      },
+    };
+
+    applyOneOfTransformations(api, { nestedDiscriminators: true });
+    const extension =
+      api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"];
+
+    let reprocessed;
+    expect(() => {
+      reprocessed = runFlatteningTransformations(api, {
+        nestedDiscriminators: true,
+      });
+    }).not.toThrow();
+
+    expect(
+      reprocessed.components.schemas.LogIntegrationRequest[
+        "x-xgen-discriminator"
+      ],
+    ).toEqual(extension);
   });
 });
