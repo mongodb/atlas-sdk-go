@@ -53,8 +53,10 @@ function applyOneOfTransformations(api, options = {}) {
 // A declared default is consumed when its schema collapses. A schema that
 // never collapses (e.g. it is listed in oneOf.ignore.json) would silently
 // keep its x-xgen-default-mapping while the flattened spec loses the
-// discriminator it belongs to, so the declared default would be lost. Fail
-// instead of dropping it.
+// discriminator it belongs to, so the declared default would be lost. Failing
+// here is deliberate, on every flatten and transform run (see
+// resolveDefaultMappingKey for the rationale) — the schema must be fixed or
+// the extension removed, not warned about.
 function failOnUnconsumedDefaultMappings(api) {
   const leftovers = getAllObjects(
     api,
@@ -273,6 +275,10 @@ function buildDiscriminatorExtension(
     // non-empty own key, so an empty resolved key (or one lost during
     // assignment, like __proto__) fails clearly instead of reaching the
     // consumer as an absent or dangling default.
+    //
+    // Default mapping handling runs on every flatten and transform run,
+    // not only with --nested-discriminators, and every problem fails the
+    // run on purpose (see resolveDefaultMappingKey).
     if (
       !isNonEmptyString(defaultMappingKey) ||
       !Object.prototype.hasOwnProperty.call(mapping, defaultMappingKey)
@@ -309,6 +315,13 @@ function defineMappingEntry(mapping, key, entry) {
 //   already holds a mapping key;
 // - the OpenAPI 3.2 `discriminator.defaultMapping`, which holds the schema
 //   name or URI reference of a mapping entry and is resolved back to its key.
+// This runs on every flatten and transform run, not only with
+// --nested-discriminators, and every problem below fails the run on purpose:
+// a declared default that is malformed or unconsumed would silently
+// disappear from the flattened spec, and passing it through with only a
+// warning could cause drift in the generated specs (and SDK/provider output)
+// that would change again once the spec is fixed. Failing hard makes the
+// spec problem visible at generation time.
 // Throws on invalid input; never returns an unvalidated key.
 function resolveDefaultMappingKey(parentObject, discriminator, parentName) {
   const extensionDefault = parentObject[X_XGEN_DEFAULT_MAPPING];
