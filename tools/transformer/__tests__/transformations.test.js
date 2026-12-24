@@ -18,6 +18,7 @@ const {
 } = require("../src/atlasTransformations");
 const {
   buildNestedLogIntegrationApi,
+  buildDefaultMappingApi,
 } = require("./nested-discriminator.fixture");
 
 let api = {};
@@ -1172,5 +1173,437 @@ describe("applyOneOfTransformations with nested discriminators", () => {
         "x-xgen-discriminator"
       ],
     ).toEqual(extension);
+  });
+});
+
+describe("x-xgen-discriminator defaultMapping", () => {
+  // Two mapping keys pointing at the same schema, to exercise ambiguity.
+  const buildSharedTargetApi = (extra) => {
+    const api = {
+      components: {
+        schemas: {
+          LogIntegrationRequest: {
+            discriminator: {
+              mapping: {
+                HEADER: "#/components/schemas/HeaderAuthLogIntegrationRequest",
+                OAUTH2: "#/components/schemas/HeaderAuthLogIntegrationRequest",
+              },
+              propertyName: "type",
+              ...((extra && extra.discriminator) || {}),
+            },
+            oneOf: [
+              {
+                $ref: "#/components/schemas/HeaderAuthLogIntegrationRequest",
+              },
+            ],
+            properties: { type: { type: "string" } },
+            type: "object",
+          },
+          HeaderAuthLogIntegrationRequest: {
+            allOf: [
+              { $ref: "#/components/schemas/LogIntegrationRequest" },
+              {
+                properties: { otelSuppliedHeaders: { type: "array" } },
+                type: "object",
+              },
+            ],
+            required: ["otelSuppliedHeaders"],
+            type: "object",
+          },
+        },
+      },
+    };
+    if (extra && extra.schemaExtensions) {
+      Object.assign(
+        api.components.schemas.LogIntegrationRequest,
+        extra.schemaExtensions,
+      );
+    }
+    return api;
+  };
+
+  const buildTopLevelDefaultApi = (defaultFields) => {
+    const api = buildDefaultMappingApi();
+    if (defaultFields && defaultFields.discriminator) {
+      Object.assign(
+        api.components.schemas.LogIntegrationRequest.discriminator,
+        defaultFields.discriminator,
+      );
+    }
+    if (defaultFields && defaultFields.schemaExtension) {
+      Object.assign(
+        api.components.schemas.LogIntegrationRequest,
+        defaultFields.schemaExtension,
+      );
+    }
+    return api;
+  };
+
+  test.each([
+    ["default mode", {}],
+    ["nested discriminators enabled", { nestedDiscriminators: true }],
+  ])(
+    "emits the schema-level extension default as defaultMapping (%s)",
+    (_name, options) => {
+      const api = buildTopLevelDefaultApi({
+        schemaExtension: { "x-xgen-default-mapping": "S3_LOG_EXPORT" },
+      });
+
+      applyOneOfTransformations(api, options);
+
+      const extension =
+        api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"];
+      expect(extension.defaultMapping).toEqual("S3_LOG_EXPORT");
+
+      // The source extension is consumed after capture.
+      expect(
+        api.components.schemas.LogIntegrationRequest["x-xgen-default-mapping"],
+      ).toBeUndefined();
+    },
+  );
+
+  test.each([
+    ["schema name form", "S3LogIntegrationRequest"],
+    ["URI reference form", "#/components/schemas/S3LogIntegrationRequest"],
+  ])(
+    "resolves the OpenAPI 3.2 discriminator.defaultMapping to its key (%s)",
+    (_name, defaultValue) => {
+      const api = buildTopLevelDefaultApi({
+        discriminator: { defaultMapping: defaultValue },
+      });
+
+      applyOneOfTransformations(api);
+
+      expect(
+        api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"]
+          .defaultMapping,
+      ).toEqual("S3_LOG_EXPORT");
+      // The OpenAPI 3.2 field itself is dropped with the discriminator.
+      expect(
+        api.components.schemas.LogIntegrationRequest.discriminator,
+      ).toBeUndefined();
+    },
+  );
+
+  test("emits the resolved key when both declarations agree", () => {
+    const api = buildTopLevelDefaultApi({
+      schemaExtension: { "x-xgen-default-mapping": "S3_LOG_EXPORT" },
+      discriminator: { defaultMapping: "S3LogIntegrationRequest" },
+    });
+
+    applyOneOfTransformations(api);
+
+    expect(
+      api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"]
+        .defaultMapping,
+    ).toEqual("S3_LOG_EXPORT");
+  });
+
+  test("fails when both default declarations resolve to different keys", () => {
+    const api = buildTopLevelDefaultApi({
+      schemaExtension: { "x-xgen-default-mapping": "S3_LOG_EXPORT" },
+      discriminator: { defaultMapping: "OtelLogIntegrationRequest" },
+    });
+
+    expect(() => applyOneOfTransformations(api)).toThrow(
+      /resolve to different mapping keys/,
+    );
+  });
+
+  test("fails when the extension default is not a mapping key", () => {
+    const api = buildTopLevelDefaultApi({
+      schemaExtension: { "x-xgen-default-mapping": "BOGUS" },
+    });
+
+    expect(() => applyOneOfTransformations(api)).toThrow(
+      /"BOGUS" is not a mapping key. Known keys: OTEL_LOG_EXPORT, S3_LOG_EXPORT/,
+    );
+  });
+
+  test("fails when the OpenAPI 3.2 default matches no mapping entry", () => {
+    const api = buildTopLevelDefaultApi({
+      discriminator: { defaultMapping: "NoSuchSchema" },
+    });
+
+    expect(() => applyOneOfTransformations(api)).toThrow(
+      /does not match any mapping entry/,
+    );
+  });
+
+  test("hints at the key form when the OpenAPI 3.2 default is a mapping key", () => {
+    // A common mistake is passing the mapping key where the OpenAPI 3.2 form
+    // expects a schema name or URI reference.
+    const api = buildTopLevelDefaultApi({
+      discriminator: { defaultMapping: "S3_LOG_EXPORT" },
+    });
+
+    expect(() => applyOneOfTransformations(api)).toThrow(
+      /does not match any mapping entry. "S3_LOG_EXPORT" is a mapping key; pass a schema name or URI reference instead, or use x-xgen-default-mapping for the key form. Known keys: OTEL_LOG_EXPORT, S3_LOG_EXPORT/s,
+    );
+  });
+
+  test("fails when a schema still carries x-xgen-default-mapping after flattening", () => {
+    // A schema that never collapses cannot consume its declared default (the
+    // same happens to schemas listed in oneOf.ignore.json); the declared
+    // default would silently disappear, so the transformation must fail.
+    const api = buildDefaultMappingApi();
+    api.components.schemas.IgnoredLogIntegrationRequest = {
+      description: "Plain schema without oneOf; it is never collapsed.",
+      "x-xgen-default-mapping": "S3_LOG_EXPORT",
+      type: "object",
+    };
+
+    expect(() => applyOneOfTransformations(api)).toThrow(
+      /IgnoredLogIntegrationRequest: still carries x-xgen-default-mapping after flattening/,
+    );
+
+    // No leftovers: a collapsed schema consumes the extension and succeeds.
+    const consumed = buildDefaultMappingApi();
+    consumed.components.schemas.LogIntegrationRequest[
+      "x-xgen-default-mapping"
+    ] = "S3_LOG_EXPORT";
+    expect(() => applyOneOfTransformations(consumed)).not.toThrow();
+  });
+
+  test("fails when the OpenAPI 3.2 default is ambiguous", () => {
+    const api = buildSharedTargetApi({
+      discriminator: { defaultMapping: "HeaderAuthLogIntegrationRequest" },
+    });
+
+    expect(() => applyOneOfTransformations(api)).toThrow(/is ambiguous/);
+  });
+
+  test.each([
+    [
+      "empty extension default",
+      { schemaExtension: { "x-xgen-default-mapping": "" } },
+    ],
+    [
+      "non-string extension default",
+      { schemaExtension: { "x-xgen-default-mapping": 42 } },
+    ],
+    ["empty OpenAPI 3.2 default", { discriminator: { defaultMapping: "" } }],
+    [
+      "non-string OpenAPI 3.2 default",
+      { discriminator: { defaultMapping: {} } },
+    ],
+  ])("fails on invalid default values (%s)", (_name, defaultFields) => {
+    const api = buildTopLevelDefaultApi(defaultFields);
+
+    expect(() => applyOneOfTransformations(api)).toThrow(/must be a non-empty/);
+  });
+
+  test("fails when a default is declared without a mapping to resolve against", () => {
+    const api = buildTopLevelDefaultApi({
+      schemaExtension: { "x-xgen-default-mapping": "S3_LOG_EXPORT" },
+    });
+    delete api.components.schemas.LogIntegrationRequest.discriminator.mapping;
+
+    expect(() => applyOneOfTransformations(api)).toThrow(
+      /declares a default mapping but the discriminator has no mapping/,
+    );
+  });
+
+  test("fails when a default is declared without a propertyName", () => {
+    const api = buildTopLevelDefaultApi({
+      schemaExtension: { "x-xgen-default-mapping": "S3_LOG_EXPORT" },
+    });
+    delete api.components.schemas.LogIntegrationRequest.discriminator
+      .propertyName;
+
+    expect(() => applyOneOfTransformations(api)).toThrow(
+      /declares a default mapping but the discriminator is missing propertyName or mapping/,
+    );
+  });
+
+  test.each([
+    ["default mode", {}],
+    ["nested discriminators enabled", { nestedDiscriminators: true }],
+  ])(
+    "resolves nested defaults declared on the variant schema (%s)",
+    (_name, options) => {
+      const api = buildNestedLogIntegrationApi();
+      api.components.schemas.OtelLogIntegrationRequest[
+        "x-xgen-default-mapping"
+      ] = "HEADER";
+
+      applyOneOfTransformations(api, options);
+
+      const childExtension =
+        api.components.schemas.OtelLogIntegrationRequest[
+          "x-xgen-discriminator"
+        ];
+      expect(childExtension.defaultMapping).toEqual("HEADER");
+
+      if (options.nestedDiscriminators) {
+        expect(
+          api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"]
+            .mapping.OTEL_LOG_EXPORT.discriminator.defaultMapping,
+        ).toEqual("HEADER");
+      } else {
+        // Without the flag the nested metadata is not emitted at all.
+        expect(
+          api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"]
+            .mapping.OTEL_LOG_EXPORT.discriminator,
+        ).toBeUndefined();
+      }
+    },
+  );
+
+  test.each([
+    [
+      "x-xgen-default-mapping",
+      { schemaExtension: { "x-xgen-default-mapping": "S3_LOG_EXPORT" } },
+    ],
+    [
+      "discriminator.defaultMapping (schema name)",
+      { discriminator: { defaultMapping: "S3LogIntegrationRequest" } },
+    ],
+    [
+      "discriminator.defaultMapping (URI reference)",
+      {
+        discriminator: {
+          defaultMapping: "#/components/schemas/S3LogIntegrationRequest",
+        },
+      },
+    ],
+  ])(
+    "both input forms produce identical output (%s)",
+    (_name, defaultFields) => {
+      const api = buildTopLevelDefaultApi(defaultFields);
+
+      applyOneOfTransformations(api);
+
+      // The extension form carries the key directly; the OpenAPI 3.2 form is
+      // resolved back to the same key, so the flattened output is identical.
+      expect(
+        api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"],
+      ).toEqual({
+        propertyName: "type",
+        mapping: {
+          OTEL_LOG_EXPORT: {
+            properties: ["otelEndpoint"],
+            required: ["otelEndpoint"],
+          },
+          S3_LOG_EXPORT: {
+            properties: ["bucketName"],
+            required: ["bucketName"],
+          },
+        },
+        defaultMapping: "S3_LOG_EXPORT",
+      });
+    },
+  );
+
+  test("fails when a default is declared on an enum-only or empty synthesized union", () => {
+    // A discriminator without explicit oneOf synthesizes oneOf from the
+    // mapping; an empty (or enum-only) union cannot carry selector metadata,
+    // so the declared default must fail loudly instead of disappearing (and
+    // must not leave the source extension stale on the schema).
+    const apis = [
+      buildTopLevelDefaultApi({
+        schemaExtension: { "x-xgen-default-mapping": "S3_LOG_EXPORT" },
+      }),
+      buildTopLevelDefaultApi({
+        discriminator: { defaultMapping: "S3LogIntegrationRequest" },
+      }),
+    ].map((api) => {
+      // An empty mapping and no explicit oneOf: the discriminator pass
+      // synthesizes oneOf: [], which the oneOf pass treats as enum-only.
+      api.components.schemas.LogIntegrationRequest.discriminator.mapping = {};
+      delete api.components.schemas.LogIntegrationRequest.oneOf;
+      return api;
+    });
+
+    for (const api of apis) {
+      // Runs both passes so the empty oneOf is synthesized from the mapping.
+      expect(() => {
+        applyDiscriminatorTransformations(api);
+        applyOneOfTransformations(api);
+      }).toThrow(/cannot carry selector metadata/);
+    }
+  });
+
+  test("fails when the resolved default key is empty", () => {
+    // A mapping entry with an empty key resolves the OpenAPI 3.2 default to
+    // "", which the consumer would read as an absent default.
+    const api = buildTopLevelDefaultApi({
+      discriminator: { defaultMapping: "S3LogIntegrationRequest" },
+    });
+    api.components.schemas.LogIntegrationRequest.discriminator.mapping = {
+      "": "#/components/schemas/S3LogIntegrationRequest",
+      BASE: "#/components/schemas/OtelLogIntegrationRequest",
+    };
+
+    expect(() => applyOneOfTransformations(api)).toThrow(
+      /is not a non-empty key of the emitted mapping/,
+    );
+  });
+
+  test("retains prototype-like mapping keys and validates their defaults", () => {
+    const api = buildTopLevelDefaultApi({
+      schemaExtension: { "x-xgen-default-mapping": "__proto__" },
+    });
+    // JSON.parse creates "__proto__" as an own property, unlike an object
+    // literal, where it would trigger the prototype setter.
+    api.components.schemas.LogIntegrationRequest.discriminator.mapping =
+      JSON.parse(
+        '{"__proto__": "#/components/schemas/S3LogIntegrationRequest", "BASE": "#/components/schemas/OtelLogIntegrationRequest"}',
+      );
+
+    applyOneOfTransformations(api);
+
+    const extension =
+      api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"];
+    expect(extension.defaultMapping).toEqual("__proto__");
+    expect(
+      Object.prototype.hasOwnProperty.call(extension.mapping, "__proto__"),
+    ).toBe(true);
+    expect(extension.mapping.__proto__).toEqual({
+      properties: ["bucketName"],
+      required: ["bucketName"],
+    });
+  });
+
+  test("keeps defaultMapping stable when reprocessing the flattened output", () => {
+    const api = buildTopLevelDefaultApi({
+      schemaExtension: { "x-xgen-default-mapping": "S3_LOG_EXPORT" },
+    });
+    api.paths = {
+      "/api/atlas/v2/logIntegrations": {
+        post: {
+          operationId: "createLogIntegration",
+          requestBody: {
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/LogIntegrationRequest",
+                },
+              },
+            },
+          },
+          responses: { 201: { description: "Created" } },
+        },
+      },
+    };
+
+    applyOneOfTransformations(api, { nestedDiscriminators: true });
+    // Snapshot the extension so an in-place mutation cannot satisfy the
+    // equality check below.
+    const extensionSnapshot = JSON.parse(
+      JSON.stringify(
+        api.components.schemas.LogIntegrationRequest["x-xgen-discriminator"],
+      ),
+    );
+
+    const reprocessed = runFlatteningTransformations(api, {
+      nestedDiscriminators: true,
+    });
+
+    expect(
+      reprocessed.components.schemas.LogIntegrationRequest[
+        "x-xgen-discriminator"
+      ],
+    ).toEqual(extensionSnapshot);
   });
 });
