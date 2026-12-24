@@ -46,7 +46,32 @@ function applyOneOfTransformations(api, options = {}) {
       transformOneOf(path, api, options);
     }
   }
+  failOnUnconsumedDefaultMappings(api);
   return api;
+}
+
+// A declared default is consumed when its schema collapses. A schema that
+// never collapses (e.g. it is listed in oneOf.ignore.json) would silently
+// keep its x-xgen-default-mapping while the flattened spec loses the
+// discriminator it belongs to, so the declared default would be lost. Fail
+// instead of dropping it.
+function failOnUnconsumedDefaultMappings(api) {
+  const leftovers = getAllObjects(
+    api,
+    (obj) => obj[X_XGEN_DEFAULT_MAPPING] !== undefined,
+  );
+  for (const { path } of leftovers) {
+    throw new Error(
+      `${schemaNameFromPath(path)}: still carries ${X_XGEN_DEFAULT_MAPPING} after flattening, so its declared default mapping would be lost. Remove the extension or add the schema's oneOf so it can collapse.`,
+    );
+  }
+}
+
+// Best-effort schema name for error messages; other paths fall back to the
+// raw path.
+function schemaNameFromPath(path) {
+  const match = path.match(/^\.components\.schemas\.([^.]+)$/);
+  return match ? match[1] : path;
 }
 
 // Moves all the properties/enum values of the children into the parent
@@ -353,8 +378,13 @@ function mappingKeyForSchemaName(label, defaultValue, mapping, knownKeys) {
     (key) => getObjectNameFromReferenceString(mapping[key]) === schemaName,
   );
   if (matches.length === 0) {
+    // A common mistake is passing the mapping key where a schema name or URI
+    // reference is expected (that form is the extension's job).
+    const hint = Object.prototype.hasOwnProperty.call(mapping, defaultValue)
+      ? `"${defaultValue}" is a mapping key; pass a schema name or URI reference instead, or use x-xgen-default-mapping for the key form.`
+      : `Known keys: ${knownKeys.join(", ")}.`;
     throw new Error(
-      `${label}: discriminator.defaultMapping "${defaultValue}" does not match any mapping entry. Known keys: ${knownKeys.join(", ")}.`,
+      `${label}: discriminator.defaultMapping "${defaultValue}" does not match any mapping entry. ${hint}`,
     );
   }
   if (matches.length > 1) {
