@@ -381,7 +381,7 @@ function mappingKeyForSchemaName(label, defaultValue, mapping, knownKeys) {
     // A common mistake is passing the mapping key where a schema name or URI
     // reference is expected (that form is the extension's job).
     const hint = Object.prototype.hasOwnProperty.call(mapping, defaultValue)
-      ? `"${defaultValue}" is a mapping key; pass a schema name or URI reference instead, or use x-xgen-default-mapping for the key form.`
+      ? `"${defaultValue}" is a mapping key; pass a schema name or URI reference instead, or use x-xgen-default-mapping for the key form. Known keys: ${knownKeys.join(", ")}.`
       : `Known keys: ${knownKeys.join(", ")}.`;
     throw new Error(
       `${label}: discriminator.defaultMapping "${defaultValue}" does not match any mapping entry. ${hint}`,

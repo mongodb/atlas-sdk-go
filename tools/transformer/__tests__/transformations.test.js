@@ -1338,7 +1338,7 @@ describe("x-xgen-discriminator defaultMapping", () => {
     });
 
     expect(() => applyOneOfTransformations(api)).toThrow(
-      /does not match any mapping entry. "S3_LOG_EXPORT" is a mapping key; pass a schema name or URI reference instead, or use x-xgen-default-mapping/s,
+      /does not match any mapping entry. "S3_LOG_EXPORT" is a mapping key; pass a schema name or URI reference instead, or use x-xgen-default-mapping for the key form. Known keys: OTEL_LOG_EXPORT, S3_LOG_EXPORT/s,
     );
   });
 
