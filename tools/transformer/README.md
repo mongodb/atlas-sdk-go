@@ -156,6 +156,8 @@ LogIntegrationRequest:
 
 Transformation fails with a clear error when the declared default does not name a mapping key (extension form), references a schema that no mapping entry covers or is ambiguous (OpenAPI 3.2 form), when the two forms resolve to different keys, when either value is not a non-empty string, or when a default is declared on a discriminator without `propertyName`/`mapping`. Top-level defaults are emitted in both modes; nested entries (and their defaults) require `--nested-discriminators`.
 
+Default mapping is processed on every `flatten` and `transform` run, regardless of the flag, and any of the problems above fails the run hard — there is no warning-only path. A declared default that is silently dropped could cause drift in the generated specs (and SDK/provider output) that would change again once the spec is fixed, so failing surfaces the spec problem at generation time.
+
 ## Pinning the transformer
 
 The `atlas-openapi-transformer` CLI is typically consumed from this repository, for example:
@@ -164,7 +166,7 @@ The `atlas-openapi-transformer` CLI is typically consumed from this repository, 
 npx -y --package github:mongodb/atlas-sdk-go atlas-openapi-transformer flatten -i spec.yaml -o flattened.yaml
 ```
 
-Without a ref, `npx` resolves the repository's default branch at run time. That is a reproducibility risk: a pipeline's output can change without any local change when the tooling changes. It also silently degrades feature availability: `yargs` ignores unknown flags, so a `flatten` invocation that passes `--nested-discriminators` against an older revision does not fail — it just runs without the option and produces output without nested entries. Consumers that depend on stable output (for example `terraform-provider-mongodbatlas`'s `scripts/generate-autogen-api-spec.sh`) should pin a reachable ref — a full commit SHA or an existing release tag:
+Without a ref, `npx` resolves the repository's default branch at run time. That is a reproducibility risk: a pipeline's output can change without any local change when the tooling changes. Passing `--nested-discriminators` to an older revision fails loudly — the CLI parses arguments with yargs `.strict()`, so it exits with `Unknown arguments: nested-discriminators, nestedDiscriminators` instead of silently producing output without nested entries — but a loud failure does not protect against output drift. Consumers that depend on stable output (for example `terraform-provider-mongodbatlas`'s `scripts/generate-autogen-api-spec.sh`) should pin a reachable ref — a full commit SHA or an existing release tag:
 
 ```bash
 # Full commit SHA (recommended)
@@ -177,7 +179,7 @@ npx -y --package "github:mongodb/atlas-sdk-go#<release-tag>" atlas-openapi-trans
 Notes:
 
 - The root `package.json` that publishes the `atlas-openapi-transformer` bin has no `version` field, and the version in `tools/package.json` belongs to a private package that is not bumped per change. There is no package version to bump for tooling changes; pin by ref instead.
-- `--nested-discriminators` is only available from a ref that contains the change. Releases tagged before it do not have the flag, so consumers that need it must pin a commit (or a later tag) containing it.
+- `--nested-discriminators` is only available from a ref that contains the change. Releases tagged before it do not have the flag; passing it to such a revision fails with `Unknown arguments: nested-discriminators, nestedDiscriminators`, which makes the mismatch obvious rather than silent.
 
 ## Transformation Validation
 
