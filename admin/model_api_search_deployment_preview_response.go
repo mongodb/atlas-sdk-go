@@ -2,8 +2,8 @@
 
 package admin
 
-// ApiSearchDeployment20261209Response struct for ApiSearchDeployment20261209Response
-type ApiSearchDeployment20261209Response struct {
+// ApiSearchDeploymentPreviewResponse struct for ApiSearchDeploymentPreviewResponse
+type ApiSearchDeploymentPreviewResponse struct {
 	// Autoscaling settings configured for this Search deployment.
 	// Read only field.
 	AutoScaling *ApiSearchAutoScaling `json:"autoScaling,omitempty"`
@@ -32,30 +32,30 @@ type ApiSearchDeployment20261209Response struct {
 
 // MarshalJSON honors NullFields. It needs a value receiver: nested struct
 // values aren't addressable in marshalWithNullFields.
-func (o ApiSearchDeployment20261209Response) MarshalJSON() ([]byte, error) {
-	type noMethod ApiSearchDeployment20261209Response
+func (o ApiSearchDeploymentPreviewResponse) MarshalJSON() ([]byte, error) {
+	type noMethod ApiSearchDeploymentPreviewResponse
 	return marshalWithNullFields(noMethod(o), o.NullFields)
 }
 
-// NewApiSearchDeployment20261209Response instantiates a new ApiSearchDeployment20261209Response object
+// NewApiSearchDeploymentPreviewResponse instantiates a new ApiSearchDeploymentPreviewResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewApiSearchDeployment20261209Response() *ApiSearchDeployment20261209Response {
-	this := ApiSearchDeployment20261209Response{}
+func NewApiSearchDeploymentPreviewResponse() *ApiSearchDeploymentPreviewResponse {
+	this := ApiSearchDeploymentPreviewResponse{}
 	return &this
 }
 
-// NewApiSearchDeployment20261209ResponseWithDefaults instantiates a new ApiSearchDeployment20261209Response object
+// NewApiSearchDeploymentPreviewResponseWithDefaults instantiates a new ApiSearchDeploymentPreviewResponse object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewApiSearchDeployment20261209ResponseWithDefaults() *ApiSearchDeployment20261209Response {
-	this := ApiSearchDeployment20261209Response{}
+func NewApiSearchDeploymentPreviewResponseWithDefaults() *ApiSearchDeploymentPreviewResponse {
+	this := ApiSearchDeploymentPreviewResponse{}
 	return &this
 }
 
 // GetAutoScaling returns the AutoScaling field value if set, zero value otherwise
-func (o *ApiSearchDeployment20261209Response) GetAutoScaling() ApiSearchAutoScaling {
+func (o *ApiSearchDeploymentPreviewResponse) GetAutoScaling() ApiSearchAutoScaling {
 	if o == nil || IsNil(o.AutoScaling) {
 		var ret ApiSearchAutoScaling
 		return ret
@@ -65,7 +65,7 @@ func (o *ApiSearchDeployment20261209Response) GetAutoScaling() ApiSearchAutoScal
 
 // GetAutoScalingOk returns a tuple with the AutoScaling field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApiSearchDeployment20261209Response) GetAutoScalingOk() (*ApiSearchAutoScaling, bool) {
+func (o *ApiSearchDeploymentPreviewResponse) GetAutoScalingOk() (*ApiSearchAutoScaling, bool) {
 	if o == nil || IsNil(o.AutoScaling) {
 		return nil, false
 	}
@@ -74,7 +74,7 @@ func (o *ApiSearchDeployment20261209Response) GetAutoScalingOk() (*ApiSearchAuto
 }
 
 // HasAutoScaling returns a boolean if a field has been set.
-func (o *ApiSearchDeployment20261209Response) HasAutoScaling() bool {
+func (o *ApiSearchDeploymentPreviewResponse) HasAutoScaling() bool {
 	if o != nil && !IsNil(o.AutoScaling) {
 		return true
 	}
@@ -83,19 +83,19 @@ func (o *ApiSearchDeployment20261209Response) HasAutoScaling() bool {
 }
 
 // SetAutoScaling gets a reference to the given ApiSearchAutoScaling and assigns it to the AutoScaling field.
-func (o *ApiSearchDeployment20261209Response) SetAutoScaling(v ApiSearchAutoScaling) {
+func (o *ApiSearchDeploymentPreviewResponse) SetAutoScaling(v ApiSearchAutoScaling) {
 	o.AutoScaling = &v
 	o.NullFields = removeNullField(o.NullFields, "AutoScaling")
 }
 
 // SetAutoScalingNil sets AutoScaling to an explicit JSON null when marshaled.
-func (o *ApiSearchDeployment20261209Response) SetAutoScalingNil() {
+func (o *ApiSearchDeploymentPreviewResponse) SetAutoScalingNil() {
 	o.AutoScaling = nil
 	o.NullFields = addNullField(o.NullFields, "AutoScaling")
 }
 
 // GetEffectiveSpecs returns the EffectiveSpecs field value if set, zero value otherwise
-func (o *ApiSearchDeployment20261209Response) GetEffectiveSpecs() []ApiSearchDeploymentEffectiveSpec {
+func (o *ApiSearchDeploymentPreviewResponse) GetEffectiveSpecs() []ApiSearchDeploymentEffectiveSpec {
 	if o == nil || IsNil(o.EffectiveSpecs) {
 		var ret []ApiSearchDeploymentEffectiveSpec
 		return ret
@@ -105,7 +105,7 @@ func (o *ApiSearchDeployment20261209Response) GetEffectiveSpecs() []ApiSearchDep
 
 // GetEffectiveSpecsOk returns a tuple with the EffectiveSpecs field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApiSearchDeployment20261209Response) GetEffectiveSpecsOk() (*[]ApiSearchDeploymentEffectiveSpec, bool) {
+func (o *ApiSearchDeploymentPreviewResponse) GetEffectiveSpecsOk() (*[]ApiSearchDeploymentEffectiveSpec, bool) {
 	if o == nil || IsNil(o.EffectiveSpecs) {
 		return nil, false
 	}
@@ -114,7 +114,7 @@ func (o *ApiSearchDeployment20261209Response) GetEffectiveSpecsOk() (*[]ApiSearc
 }
 
 // HasEffectiveSpecs returns a boolean if a field has been set.
-func (o *ApiSearchDeployment20261209Response) HasEffectiveSpecs() bool {
+func (o *ApiSearchDeploymentPreviewResponse) HasEffectiveSpecs() bool {
 	if o != nil && !IsNil(o.EffectiveSpecs) {
 		return true
 	}
@@ -123,19 +123,19 @@ func (o *ApiSearchDeployment20261209Response) HasEffectiveSpecs() bool {
 }
 
 // SetEffectiveSpecs gets a reference to the given []ApiSearchDeploymentEffectiveSpec and assigns it to the EffectiveSpecs field.
-func (o *ApiSearchDeployment20261209Response) SetEffectiveSpecs(v []ApiSearchDeploymentEffectiveSpec) {
+func (o *ApiSearchDeploymentPreviewResponse) SetEffectiveSpecs(v []ApiSearchDeploymentEffectiveSpec) {
 	o.EffectiveSpecs = &v
 	o.NullFields = removeNullField(o.NullFields, "EffectiveSpecs")
 }
 
 // SetEffectiveSpecsNil sets EffectiveSpecs to an explicit JSON null when marshaled.
-func (o *ApiSearchDeployment20261209Response) SetEffectiveSpecsNil() {
+func (o *ApiSearchDeploymentPreviewResponse) SetEffectiveSpecsNil() {
 	o.EffectiveSpecs = nil
 	o.NullFields = addNullField(o.NullFields, "EffectiveSpecs")
 }
 
 // GetEncryptionAtRestProvider returns the EncryptionAtRestProvider field value if set, zero value otherwise
-func (o *ApiSearchDeployment20261209Response) GetEncryptionAtRestProvider() string {
+func (o *ApiSearchDeploymentPreviewResponse) GetEncryptionAtRestProvider() string {
 	if o == nil || IsNil(o.EncryptionAtRestProvider) {
 		var ret string
 		return ret
@@ -145,7 +145,7 @@ func (o *ApiSearchDeployment20261209Response) GetEncryptionAtRestProvider() stri
 
 // GetEncryptionAtRestProviderOk returns a tuple with the EncryptionAtRestProvider field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApiSearchDeployment20261209Response) GetEncryptionAtRestProviderOk() (*string, bool) {
+func (o *ApiSearchDeploymentPreviewResponse) GetEncryptionAtRestProviderOk() (*string, bool) {
 	if o == nil || IsNil(o.EncryptionAtRestProvider) {
 		return nil, false
 	}
@@ -154,7 +154,7 @@ func (o *ApiSearchDeployment20261209Response) GetEncryptionAtRestProviderOk() (*
 }
 
 // HasEncryptionAtRestProvider returns a boolean if a field has been set.
-func (o *ApiSearchDeployment20261209Response) HasEncryptionAtRestProvider() bool {
+func (o *ApiSearchDeploymentPreviewResponse) HasEncryptionAtRestProvider() bool {
 	if o != nil && !IsNil(o.EncryptionAtRestProvider) {
 		return true
 	}
@@ -163,19 +163,19 @@ func (o *ApiSearchDeployment20261209Response) HasEncryptionAtRestProvider() bool
 }
 
 // SetEncryptionAtRestProvider gets a reference to the given string and assigns it to the EncryptionAtRestProvider field.
-func (o *ApiSearchDeployment20261209Response) SetEncryptionAtRestProvider(v string) {
+func (o *ApiSearchDeploymentPreviewResponse) SetEncryptionAtRestProvider(v string) {
 	o.EncryptionAtRestProvider = &v
 	o.NullFields = removeNullField(o.NullFields, "EncryptionAtRestProvider")
 }
 
 // SetEncryptionAtRestProviderNil sets EncryptionAtRestProvider to an explicit JSON null when marshaled.
-func (o *ApiSearchDeployment20261209Response) SetEncryptionAtRestProviderNil() {
+func (o *ApiSearchDeploymentPreviewResponse) SetEncryptionAtRestProviderNil() {
 	o.EncryptionAtRestProvider = nil
 	o.NullFields = addNullField(o.NullFields, "EncryptionAtRestProvider")
 }
 
 // GetGroupId returns the GroupId field value if set, zero value otherwise
-func (o *ApiSearchDeployment20261209Response) GetGroupId() string {
+func (o *ApiSearchDeploymentPreviewResponse) GetGroupId() string {
 	if o == nil || IsNil(o.GroupId) {
 		var ret string
 		return ret
@@ -185,7 +185,7 @@ func (o *ApiSearchDeployment20261209Response) GetGroupId() string {
 
 // GetGroupIdOk returns a tuple with the GroupId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApiSearchDeployment20261209Response) GetGroupIdOk() (*string, bool) {
+func (o *ApiSearchDeploymentPreviewResponse) GetGroupIdOk() (*string, bool) {
 	if o == nil || IsNil(o.GroupId) {
 		return nil, false
 	}
@@ -194,7 +194,7 @@ func (o *ApiSearchDeployment20261209Response) GetGroupIdOk() (*string, bool) {
 }
 
 // HasGroupId returns a boolean if a field has been set.
-func (o *ApiSearchDeployment20261209Response) HasGroupId() bool {
+func (o *ApiSearchDeploymentPreviewResponse) HasGroupId() bool {
 	if o != nil && !IsNil(o.GroupId) {
 		return true
 	}
@@ -203,19 +203,19 @@ func (o *ApiSearchDeployment20261209Response) HasGroupId() bool {
 }
 
 // SetGroupId gets a reference to the given string and assigns it to the GroupId field.
-func (o *ApiSearchDeployment20261209Response) SetGroupId(v string) {
+func (o *ApiSearchDeploymentPreviewResponse) SetGroupId(v string) {
 	o.GroupId = &v
 	o.NullFields = removeNullField(o.NullFields, "GroupId")
 }
 
 // SetGroupIdNil sets GroupId to an explicit JSON null when marshaled.
-func (o *ApiSearchDeployment20261209Response) SetGroupIdNil() {
+func (o *ApiSearchDeploymentPreviewResponse) SetGroupIdNil() {
 	o.GroupId = nil
 	o.NullFields = addNullField(o.NullFields, "GroupId")
 }
 
 // GetId returns the Id field value if set, zero value otherwise
-func (o *ApiSearchDeployment20261209Response) GetId() string {
+func (o *ApiSearchDeploymentPreviewResponse) GetId() string {
 	if o == nil || IsNil(o.Id) {
 		var ret string
 		return ret
@@ -225,7 +225,7 @@ func (o *ApiSearchDeployment20261209Response) GetId() string {
 
 // GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApiSearchDeployment20261209Response) GetIdOk() (*string, bool) {
+func (o *ApiSearchDeploymentPreviewResponse) GetIdOk() (*string, bool) {
 	if o == nil || IsNil(o.Id) {
 		return nil, false
 	}
@@ -234,7 +234,7 @@ func (o *ApiSearchDeployment20261209Response) GetIdOk() (*string, bool) {
 }
 
 // HasId returns a boolean if a field has been set.
-func (o *ApiSearchDeployment20261209Response) HasId() bool {
+func (o *ApiSearchDeploymentPreviewResponse) HasId() bool {
 	if o != nil && !IsNil(o.Id) {
 		return true
 	}
@@ -243,19 +243,19 @@ func (o *ApiSearchDeployment20261209Response) HasId() bool {
 }
 
 // SetId gets a reference to the given string and assigns it to the Id field.
-func (o *ApiSearchDeployment20261209Response) SetId(v string) {
+func (o *ApiSearchDeploymentPreviewResponse) SetId(v string) {
 	o.Id = &v
 	o.NullFields = removeNullField(o.NullFields, "Id")
 }
 
 // SetIdNil sets Id to an explicit JSON null when marshaled.
-func (o *ApiSearchDeployment20261209Response) SetIdNil() {
+func (o *ApiSearchDeploymentPreviewResponse) SetIdNil() {
 	o.Id = nil
 	o.NullFields = addNullField(o.NullFields, "Id")
 }
 
 // GetSpecs returns the Specs field value if set, zero value otherwise
-func (o *ApiSearchDeployment20261209Response) GetSpecs() []ApiSearchDeploymentSpec {
+func (o *ApiSearchDeploymentPreviewResponse) GetSpecs() []ApiSearchDeploymentSpec {
 	if o == nil || IsNil(o.Specs) {
 		var ret []ApiSearchDeploymentSpec
 		return ret
@@ -265,7 +265,7 @@ func (o *ApiSearchDeployment20261209Response) GetSpecs() []ApiSearchDeploymentSp
 
 // GetSpecsOk returns a tuple with the Specs field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApiSearchDeployment20261209Response) GetSpecsOk() (*[]ApiSearchDeploymentSpec, bool) {
+func (o *ApiSearchDeploymentPreviewResponse) GetSpecsOk() (*[]ApiSearchDeploymentSpec, bool) {
 	if o == nil || IsNil(o.Specs) {
 		return nil, false
 	}
@@ -274,7 +274,7 @@ func (o *ApiSearchDeployment20261209Response) GetSpecsOk() (*[]ApiSearchDeployme
 }
 
 // HasSpecs returns a boolean if a field has been set.
-func (o *ApiSearchDeployment20261209Response) HasSpecs() bool {
+func (o *ApiSearchDeploymentPreviewResponse) HasSpecs() bool {
 	if o != nil && !IsNil(o.Specs) {
 		return true
 	}
@@ -283,19 +283,19 @@ func (o *ApiSearchDeployment20261209Response) HasSpecs() bool {
 }
 
 // SetSpecs gets a reference to the given []ApiSearchDeploymentSpec and assigns it to the Specs field.
-func (o *ApiSearchDeployment20261209Response) SetSpecs(v []ApiSearchDeploymentSpec) {
+func (o *ApiSearchDeploymentPreviewResponse) SetSpecs(v []ApiSearchDeploymentSpec) {
 	o.Specs = &v
 	o.NullFields = removeNullField(o.NullFields, "Specs")
 }
 
 // SetSpecsNil sets Specs to an explicit JSON null when marshaled.
-func (o *ApiSearchDeployment20261209Response) SetSpecsNil() {
+func (o *ApiSearchDeploymentPreviewResponse) SetSpecsNil() {
 	o.Specs = nil
 	o.NullFields = addNullField(o.NullFields, "Specs")
 }
 
 // GetStateName returns the StateName field value if set, zero value otherwise
-func (o *ApiSearchDeployment20261209Response) GetStateName() string {
+func (o *ApiSearchDeploymentPreviewResponse) GetStateName() string {
 	if o == nil || IsNil(o.StateName) {
 		var ret string
 		return ret
@@ -305,7 +305,7 @@ func (o *ApiSearchDeployment20261209Response) GetStateName() string {
 
 // GetStateNameOk returns a tuple with the StateName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApiSearchDeployment20261209Response) GetStateNameOk() (*string, bool) {
+func (o *ApiSearchDeploymentPreviewResponse) GetStateNameOk() (*string, bool) {
 	if o == nil || IsNil(o.StateName) {
 		return nil, false
 	}
@@ -314,7 +314,7 @@ func (o *ApiSearchDeployment20261209Response) GetStateNameOk() (*string, bool) {
 }
 
 // HasStateName returns a boolean if a field has been set.
-func (o *ApiSearchDeployment20261209Response) HasStateName() bool {
+func (o *ApiSearchDeploymentPreviewResponse) HasStateName() bool {
 	if o != nil && !IsNil(o.StateName) {
 		return true
 	}
@@ -323,13 +323,13 @@ func (o *ApiSearchDeployment20261209Response) HasStateName() bool {
 }
 
 // SetStateName gets a reference to the given string and assigns it to the StateName field.
-func (o *ApiSearchDeployment20261209Response) SetStateName(v string) {
+func (o *ApiSearchDeploymentPreviewResponse) SetStateName(v string) {
 	o.StateName = &v
 	o.NullFields = removeNullField(o.NullFields, "StateName")
 }
 
 // SetStateNameNil sets StateName to an explicit JSON null when marshaled.
-func (o *ApiSearchDeployment20261209Response) SetStateNameNil() {
+func (o *ApiSearchDeploymentPreviewResponse) SetStateNameNil() {
 	o.StateName = nil
 	o.NullFields = addNullField(o.NullFields, "StateName")
 }

@@ -13,7 +13,7 @@ type StreamsKafkaAuthentication struct {
 	// List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.
 	// Read only field.
 	Links *[]Link `json:"links,omitempty"`
-	// Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER.
+	// Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, OAUTHBEARER, `AWS_MSK_IAM`, or an empty string for mutual TLS.
 	Mechanism *string `json:"mechanism,omitempty"`
 	// SASL OAUTHBEARER authentication method. Currently, only OIDC is supported.
 	Method *string `json:"method,omitempty"`
