@@ -3,8 +3,8 @@ package test
 import (
 	"testing"
 
+	"github.com/mongodb/atlas-sdk-go/admin"
 	"github.com/stretchr/testify/assert"
-	"go.mongodb.org/atlas-sdk/v20261209001/admin"
 )
 
 func TestFormatErrorMessageWithDetails(t *testing.T) {
