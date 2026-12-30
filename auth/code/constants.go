@@ -16,3 +16,9 @@ package code
 
 // DefaultAuthServerURL is the production OAuth Authorization Server issuer.
 const DefaultAuthServerURL = "https://authorize.mongodb.com"
+
+// Token exchange (RFC 8693) URNs.
+const (
+	GrantTypeTokenExchange = "urn:ietf:params:oauth:grant-type:token-exchange" //nolint:gosec // G101 - protocol identifier, not a credential
+	TokenTypeAccessToken   = "urn:ietf:params:oauth:token-type:access_token"   //nolint:gosec // G101 - protocol identifier, not a credential
+)

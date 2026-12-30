@@ -280,6 +280,65 @@ func (c *Config) RefreshAccessToken(ctx context.Context, metadata *AuthServerMet
 	return token, resp, nil
 }
 
+// TokenExchangeRequest holds the caller-supplied parameters of a token exchange.
+type TokenExchangeRequest struct {
+	// SubjectToken is the access token being exchanged.
+	SubjectToken string
+	// Resource identifies the target service; omitted from the request when empty.
+	Resource string
+}
+
+const tokenExchangeOperation = "token exchange"
+
+// ExchangeToken performs an RFC 8693 token exchange of an access token for another access token,
+// authenticating as a public client. x/oauth2 has no token exchange grant, so the form is posted directly.
+func (c *Config) ExchangeToken(ctx context.Context, metadata *AuthServerMetadata, req TokenExchangeRequest) (*Token, *core.Response, error) {
+	if err := c.validateAuthServerMetadata(metadata); err != nil {
+		return nil, nil, err
+	}
+	if c.ClientID == "" {
+		return nil, nil, errors.New("OAuth client ID is not configured")
+	}
+	if req.SubjectToken == "" {
+		return nil, nil, errors.New("OAuth token exchange subject token is required")
+	}
+
+	form := url.Values{
+		"grant_type":           {GrantTypeTokenExchange},
+		"client_id":            {c.ClientID},
+		"subject_token":        {req.SubjectToken},
+		"subject_token_type":   {TokenTypeAccessToken},
+		"requested_token_type": {TokenTypeAccessToken},
+	}
+	if req.Resource != "" {
+		form.Set("resource", req.Resource)
+	}
+	resp, body, err := c.postOAuthForm(ctx, metadata.TokenEndpoint, tokenExchangeOperation, form)
+	if err != nil {
+		return nil, resp, err
+	}
+	received := time.Now()
+
+	var token Token
+	if err := json.Unmarshal(body, &token); err != nil {
+		return nil, resp, fmt.Errorf("decoding OAuth %s response: %w", tokenExchangeOperation, err)
+	}
+	if token.AccessToken == "" {
+		return nil, resp, fmt.Errorf("decoding OAuth %s response: access_token is missing", tokenExchangeOperation)
+	}
+	if token.IssuedTokenType == "" {
+		return nil, resp, fmt.Errorf("decoding OAuth %s response: issued_token_type is missing", tokenExchangeOperation)
+	}
+	if token.ExpiresIn < 0 {
+		return nil, resp, fmt.Errorf("decoding OAuth %s response: expires_in must not be negative", tokenExchangeOperation)
+	}
+	// expires_in is only RECOMMENDED by RFC 8693; without it the expiry is unknown and left zero.
+	if token.ExpiresIn > 0 {
+		token.Expiry = received.Add(time.Duration(token.ExpiresIn) * time.Second)
+	}
+	return &token, resp, nil
+}
+
 func (c *Config) newOAuth2Config(metadata *AuthServerMetadata) (*oauth2.Config, error) {
 	if err := c.validateAuthServerMetadata(metadata); err != nil {
 		return nil, err
