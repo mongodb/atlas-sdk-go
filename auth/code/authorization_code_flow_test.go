@@ -736,3 +736,190 @@ func TestConfig_RevokeAuthServerTokenErrorResponse(t *testing.T) {
 		t.Errorf("OAuthError = %+v", oauthErr)
 	}
 }
+
+func TestConfig_ExchangeToken(t *testing.T) {
+	for _, test := range []struct {
+		name     string
+		resource string
+	}{
+		{name: "without resource"},
+		{name: "with resource", resource: "https://api.example.com/api/private"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			var gotForm url.Values
+			server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				if r.Method != http.MethodPost {
+					t.Errorf("method = %s, expected POST", r.Method)
+				}
+				if got := r.Header.Get("Content-Type"); got != "application/x-www-form-urlencoded" {
+					t.Errorf("Content-Type = %q", got)
+				}
+				if got := r.Header.Get("Accept"); got != "application/json" {
+					t.Errorf("Accept = %q", got)
+				}
+				if _, _, ok := r.BasicAuth(); ok {
+					t.Error("request carries client authentication, expected a public client")
+				}
+				r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
+				if err := r.ParseForm(); err != nil {
+					t.Errorf("ParseForm() returned error: %v", err)
+				}
+				gotForm = r.PostForm
+				w.Header().Set("Content-Type", "application/json")
+				fmt.Fprint(w, `{"access_token":"exchanged-token","issued_token_type":"urn:ietf:params:oauth:token-type:access_token","token_type":"Bearer","expires_in":900,"scope":"atlas"}`)
+			}))
+			defer server.Close()
+
+			c, err := NewConfigWithOptions(server.Client(), SetClientID("test-client"), SetAuthServerURL(server.URL), SetWithRaw())
+			if err != nil {
+				t.Fatalf("NewConfigWithOptions() returned error: %v", err)
+			}
+			metadata := authServerMetadataForConfig(c, server.URL+"/authorize", server.URL+"/token", server.URL+"/revoke")
+			before := time.Now()
+			token, resp, err := c.ExchangeToken(ctx, metadata, TokenExchangeRequest{SubjectToken: "subject-token", Resource: test.resource})
+			if err != nil {
+				t.Fatalf("ExchangeToken() returned error: %v", err)
+			}
+			if resp == nil || resp.StatusCode != http.StatusOK {
+				t.Fatalf("response = %v, expected HTTP 200", resp)
+			}
+			if !strings.Contains(string(resp.Raw), `"access_token":"exchanged-token"`) {
+				t.Errorf("raw response = %q, expected token response body", resp.Raw)
+			}
+			if token.AccessToken != "exchanged-token" || token.IssuedTokenType != TokenTypeAccessToken || token.TokenType != "Bearer" || token.Scope != "atlas" || token.ExpiresIn != 900 {
+				t.Errorf("token = %+v", token)
+			}
+			if token.RefreshToken != "" {
+				t.Errorf("refresh token = %q, expected none", token.RefreshToken)
+			}
+			if token.Expiry.Before(before.Add(890*time.Second)) || token.Expiry.After(before.Add(910*time.Second)) {
+				t.Errorf("token expiry %v outside expected range", token.Expiry)
+			}
+
+			wantForm := url.Values{
+				"grant_type":           {"urn:ietf:params:oauth:grant-type:token-exchange"},
+				"client_id":            {"test-client"},
+				"subject_token":        {"subject-token"},
+				"subject_token_type":   {"urn:ietf:params:oauth:token-type:access_token"},
+				"requested_token_type": {"urn:ietf:params:oauth:token-type:access_token"},
+			}
+			if test.resource != "" {
+				wantForm.Set("resource", test.resource)
+			}
+			if got, want := gotForm.Encode(), wantForm.Encode(); got != want {
+				t.Errorf("form = %q, expected %q", got, want)
+			}
+			if _, ok := gotForm["resource"]; ok != (test.resource != "") {
+				t.Errorf("resource present = %v, expected %v", ok, test.resource != "")
+			}
+		})
+	}
+}
+
+func TestConfig_ExchangeTokenResponseValidation(t *testing.T) {
+	for _, test := range []struct {
+		name       string
+		body       string
+		wantErr    string
+		wantExpiry bool
+	}{
+		{name: "missing access token", body: `{"issued_token_type":"urn:ietf:params:oauth:token-type:access_token","token_type":"Bearer","expires_in":900}`, wantErr: "access_token is missing"},
+		{name: "missing issued token type", body: `{"access_token":"at","token_type":"Bearer","expires_in":900}`, wantErr: "issued_token_type is missing"},
+		{name: "negative expiry", body: `{"access_token":"at","issued_token_type":"urn:ietf:params:oauth:token-type:access_token","token_type":"Bearer","expires_in":-1}`, wantErr: "expires_in"},
+		{name: "malformed json", body: `{`, wantErr: "decoding OAuth token exchange response"},
+		{name: "expiry omitted", body: `{"access_token":"at","issued_token_type":"urn:ietf:params:oauth:token-type:access_token","token_type":"Bearer"}`},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+				w.Header().Set("Content-Type", "application/json")
+				fmt.Fprint(w, test.body)
+			}))
+			defer server.Close()
+
+			c, _ := NewConfigWithOptions(server.Client(), SetClientID("test-client"), SetAuthServerURL(server.URL))
+			metadata := authServerMetadataForConfig(c, server.URL+"/authorize", server.URL+"/token", server.URL+"/revoke")
+			token, _, err := c.ExchangeToken(ctx, metadata, TokenExchangeRequest{SubjectToken: "subject-token"})
+			if test.wantErr != "" {
+				if err == nil || !strings.Contains(err.Error(), test.wantErr) {
+					t.Fatalf("ExchangeToken() error = %v, expected %q", err, test.wantErr)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("ExchangeToken() returned error: %v", err)
+			}
+			if !token.Expiry.IsZero() {
+				t.Errorf("token expiry = %v, expected zero when expires_in is omitted", token.Expiry)
+			}
+		})
+	}
+}
+
+func TestConfig_ExchangeTokenErrorResponse(t *testing.T) {
+	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		fmt.Fprint(w, `{"error":"invalid_target","error_description":"unknown resource","error_uri":"https://auth.example.com/errors"}`)
+	}))
+	defer server.Close()
+
+	c, _ := NewConfigWithOptions(server.Client(), SetClientID("test-client"), SetAuthServerURL(server.URL))
+	metadata := authServerMetadataForConfig(c, server.URL+"/authorize", server.URL+"/token", server.URL+"/revoke")
+	_, resp, err := c.ExchangeToken(ctx, metadata, TokenExchangeRequest{SubjectToken: "subject-token", Resource: "https://unknown.example.com"})
+	if err == nil {
+		t.Fatal("ExchangeToken() returned nil error for OAuth error response")
+	}
+	if resp == nil || resp.StatusCode != http.StatusBadRequest {
+		t.Errorf("response = %v, expected HTTP 400", resp)
+	}
+	var oauthErr *OAuthError
+	if !errors.As(err, &oauthErr) {
+		t.Fatalf("error type = %T, expected *OAuthError", err)
+	}
+	if oauthErr.Operation != "token exchange" || oauthErr.ErrorCode != "invalid_target" || oauthErr.ErrorDescription != "unknown resource" || oauthErr.ErrorURI != "https://auth.example.com/errors" {
+		t.Errorf("OAuthError = %+v", oauthErr)
+	}
+}
+
+func TestConfig_ExchangeTokenRequiresInputs(t *testing.T) {
+	var requests atomic.Int32
+	server := httptest.NewTLSServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {
+		requests.Add(1)
+	}))
+	defer server.Close()
+
+	withClient, _ := NewConfigWithOptions(server.Client(), SetClientID("test-client"), SetAuthServerURL(server.URL))
+	withoutClient, _ := NewConfigWithOptions(server.Client(), SetAuthServerURL(server.URL))
+	withoutClient.ClientID = ""
+	validMetadata := authServerMetadataForConfig(withClient, server.URL+"/authorize", server.URL+"/token", server.URL+"/revoke")
+	wrongIssuer := authServerMetadataForConfig(withClient, server.URL+"/authorize", server.URL+"/token", server.URL+"/revoke")
+	wrongIssuer.Issuer = "https://other.example.com"
+	httpTokenEndpoint := authServerMetadataForConfig(withClient, server.URL+"/authorize", "http://auth.example.com/token", server.URL+"/revoke")
+
+	for _, test := range []struct {
+		name     string
+		config   *Config
+		metadata *AuthServerMetadata
+		request  TokenExchangeRequest
+		wantErr  string
+	}{
+		{name: "missing subject token", config: withClient, metadata: validMetadata, wantErr: "subject token is required"},
+		{name: "missing client ID", config: withoutClient, metadata: validMetadata, request: TokenExchangeRequest{SubjectToken: "st"}, wantErr: "client ID is not configured"},
+		{name: "nil metadata", config: withClient, request: TokenExchangeRequest{SubjectToken: "st"}, wantErr: "metadata is required"},
+		{name: "issuer mismatch", config: withClient, metadata: wrongIssuer, request: TokenExchangeRequest{SubjectToken: "st"}, wantErr: "does not match configured issuer"},
+		{name: "non-HTTPS token endpoint", config: withClient, metadata: httpTokenEndpoint, request: TokenExchangeRequest{SubjectToken: "st"}, wantErr: "HTTPS"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			_, resp, err := test.config.ExchangeToken(ctx, test.metadata, test.request)
+			if err == nil || !strings.Contains(err.Error(), test.wantErr) {
+				t.Fatalf("ExchangeToken() error = %v, expected %q", err, test.wantErr)
+			}
+			if resp != nil {
+				t.Errorf("response = %v, expected nil", resp)
+			}
+		})
+	}
+	if n := requests.Load(); n != 0 {
+		t.Errorf("token endpoint received %d requests, expected none", n)
+	}
+}

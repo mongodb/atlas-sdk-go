@@ -25,8 +25,10 @@ type Token struct {
 	Scope        string `json:"scope"`
 	IDToken      string `json:"id_token"`
 	TokenType    string `json:"token_type"`
-	ExpiresIn    int    `json:"expires_in"`
-	Expiry       time.Time
+	// IssuedTokenType is set only by token exchange responses.
+	IssuedTokenType string `json:"issued_token_type"`
+	ExpiresIn       int    `json:"expires_in"`
+	Expiry          time.Time
 }
 
 func (t *Token) SetAuthHeader(r *http.Request) {
