@@ -6,8 +6,8 @@ import (
 	"log"
 	"os"
 
-	"go.mongodb.org/atlas-sdk/v20261209001/admin"
-	"go.mongodb.org/atlas-sdk/v20261209001/examples"
+	"github.com/mongodb/atlas-sdk-go/admin"
+	"github.com/mongodb/atlas-sdk-go/examples"
 )
 
 /*

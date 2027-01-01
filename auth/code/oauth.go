@@ -26,7 +26,7 @@ import (
 	"runtime"
 	"strings"
 
-	"go.mongodb.org/atlas-sdk/v20261209001/internal/core"
+	"github.com/mongodb/atlas-sdk-go/internal/core"
 )
 
 const (

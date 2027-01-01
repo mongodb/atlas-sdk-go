@@ -5,7 +5,7 @@ package mockadmin
 import (
 	context "context"
 
-	admin "go.mongodb.org/atlas-sdk/v20261209001/admin"
+	admin "github.com/mongodb/atlas-sdk-go/admin"
 
 	http "net/http"
 
@@ -995,6 +995,166 @@ func (_c *MongoDBCloudUsersAPI_CreateUserWithParams_Call) Return(_a0 admin.Creat
 }
 
 func (_c *MongoDBCloudUsersAPI_CreateUserWithParams_Call) RunAndReturn(run func(context.Context, *admin.CreateUserApiParams) admin.CreateUserApiRequest) *MongoDBCloudUsersAPI_CreateUserWithParams_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetCurrentUser provides a mock function with given fields: ctx
+func (_m *MongoDBCloudUsersAPI) GetCurrentUser(ctx context.Context) admin.GetCurrentUserApiRequest {
+	ret := _m.Called(ctx)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetCurrentUser")
+	}
+
+	var r0 admin.GetCurrentUserApiRequest
+	if rf, ok := ret.Get(0).(func(context.Context) admin.GetCurrentUserApiRequest); ok {
+		r0 = rf(ctx)
+	} else {
+		r0 = ret.Get(0).(admin.GetCurrentUserApiRequest)
+	}
+
+	return r0
+}
+
+// MongoDBCloudUsersAPI_GetCurrentUser_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetCurrentUser'
+type MongoDBCloudUsersAPI_GetCurrentUser_Call struct {
+	*mock.Call
+}
+
+// GetCurrentUser is a helper method to define mock.On call
+//   - ctx context.Context
+func (_e *MongoDBCloudUsersAPI_Expecter) GetCurrentUser(ctx any) *MongoDBCloudUsersAPI_GetCurrentUser_Call {
+	return &MongoDBCloudUsersAPI_GetCurrentUser_Call{Call: _e.mock.On("GetCurrentUser", ctx)}
+}
+
+func (_c *MongoDBCloudUsersAPI_GetCurrentUser_Call) Run(run func(ctx context.Context)) *MongoDBCloudUsersAPI_GetCurrentUser_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(context.Context))
+	})
+	return _c
+}
+
+func (_c *MongoDBCloudUsersAPI_GetCurrentUser_Call) Return(_a0 admin.GetCurrentUserApiRequest) *MongoDBCloudUsersAPI_GetCurrentUser_Call {
+	_c.Call.Return(_a0)
+	return _c
+}
+
+func (_c *MongoDBCloudUsersAPI_GetCurrentUser_Call) RunAndReturn(run func(context.Context) admin.GetCurrentUserApiRequest) *MongoDBCloudUsersAPI_GetCurrentUser_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetCurrentUserExecute provides a mock function with given fields: r
+func (_m *MongoDBCloudUsersAPI) GetCurrentUserExecute(r admin.GetCurrentUserApiRequest) (*admin.CurrentUserResponse, *http.Response, error) {
+	ret := _m.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetCurrentUserExecute")
+	}
+
+	var r0 *admin.CurrentUserResponse
+	var r1 *http.Response
+	var r2 error
+	if rf, ok := ret.Get(0).(func(admin.GetCurrentUserApiRequest) (*admin.CurrentUserResponse, *http.Response, error)); ok {
+		return rf(r)
+	}
+	if rf, ok := ret.Get(0).(func(admin.GetCurrentUserApiRequest) *admin.CurrentUserResponse); ok {
+		r0 = rf(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*admin.CurrentUserResponse)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(admin.GetCurrentUserApiRequest) *http.Response); ok {
+		r1 = rf(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+
+	if rf, ok := ret.Get(2).(func(admin.GetCurrentUserApiRequest) error); ok {
+		r2 = rf(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+
+	return r0, r1, r2
+}
+
+// MongoDBCloudUsersAPI_GetCurrentUserExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetCurrentUserExecute'
+type MongoDBCloudUsersAPI_GetCurrentUserExecute_Call struct {
+	*mock.Call
+}
+
+// GetCurrentUserExecute is a helper method to define mock.On call
+//   - r admin.GetCurrentUserApiRequest
+func (_e *MongoDBCloudUsersAPI_Expecter) GetCurrentUserExecute(r any) *MongoDBCloudUsersAPI_GetCurrentUserExecute_Call {
+	return &MongoDBCloudUsersAPI_GetCurrentUserExecute_Call{Call: _e.mock.On("GetCurrentUserExecute", r)}
+}
+
+func (_c *MongoDBCloudUsersAPI_GetCurrentUserExecute_Call) Run(run func(r admin.GetCurrentUserApiRequest)) *MongoDBCloudUsersAPI_GetCurrentUserExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(admin.GetCurrentUserApiRequest))
+	})
+	return _c
+}
+
+func (_c *MongoDBCloudUsersAPI_GetCurrentUserExecute_Call) Return(_a0 *admin.CurrentUserResponse, _a1 *http.Response, _a2 error) *MongoDBCloudUsersAPI_GetCurrentUserExecute_Call {
+	_c.Call.Return(_a0, _a1, _a2)
+	return _c
+}
+
+func (_c *MongoDBCloudUsersAPI_GetCurrentUserExecute_Call) RunAndReturn(run func(admin.GetCurrentUserApiRequest) (*admin.CurrentUserResponse, *http.Response, error)) *MongoDBCloudUsersAPI_GetCurrentUserExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetCurrentUserWithParams provides a mock function with given fields: ctx, args
+func (_m *MongoDBCloudUsersAPI) GetCurrentUserWithParams(ctx context.Context, args *admin.GetCurrentUserApiParams) admin.GetCurrentUserApiRequest {
+	ret := _m.Called(ctx, args)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetCurrentUserWithParams")
+	}
+
+	var r0 admin.GetCurrentUserApiRequest
+	if rf, ok := ret.Get(0).(func(context.Context, *admin.GetCurrentUserApiParams) admin.GetCurrentUserApiRequest); ok {
+		r0 = rf(ctx, args)
+	} else {
+		r0 = ret.Get(0).(admin.GetCurrentUserApiRequest)
+	}
+
+	return r0
+}
+
+// MongoDBCloudUsersAPI_GetCurrentUserWithParams_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetCurrentUserWithParams'
+type MongoDBCloudUsersAPI_GetCurrentUserWithParams_Call struct {
+	*mock.Call
+}
+
+// GetCurrentUserWithParams is a helper method to define mock.On call
+//   - ctx context.Context
+//   - args *admin.GetCurrentUserApiParams
+func (_e *MongoDBCloudUsersAPI_Expecter) GetCurrentUserWithParams(ctx any, args any) *MongoDBCloudUsersAPI_GetCurrentUserWithParams_Call {
+	return &MongoDBCloudUsersAPI_GetCurrentUserWithParams_Call{Call: _e.mock.On("GetCurrentUserWithParams", ctx, args)}
+}
+
+func (_c *MongoDBCloudUsersAPI_GetCurrentUserWithParams_Call) Run(run func(ctx context.Context, args *admin.GetCurrentUserApiParams)) *MongoDBCloudUsersAPI_GetCurrentUserWithParams_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(context.Context), args[1].(*admin.GetCurrentUserApiParams))
+	})
+	return _c
+}
+
+func (_c *MongoDBCloudUsersAPI_GetCurrentUserWithParams_Call) Return(_a0 admin.GetCurrentUserApiRequest) *MongoDBCloudUsersAPI_GetCurrentUserWithParams_Call {
+	_c.Call.Return(_a0)
+	return _c
+}
+
+func (_c *MongoDBCloudUsersAPI_GetCurrentUserWithParams_Call) RunAndReturn(run func(context.Context, *admin.GetCurrentUserApiParams) admin.GetCurrentUserApiRequest) *MongoDBCloudUsersAPI_GetCurrentUserWithParams_Call {
 	_c.Call.Return(run)
 	return _c
 }
