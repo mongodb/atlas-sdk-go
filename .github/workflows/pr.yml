@@ -70,7 +70,7 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false # see https://github.com/golangci/golangci-lint-action/issues/807
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         if: needs.changes.outputs.generator == 'true'
         with:
           node-version: 24.x
@@ -83,7 +83,7 @@ jobs:
           PATH="${PATH}:$(go env GOPATH)/bin"; export PATH
           make -C tools clean_and_generate
       - name: lint
-        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6
         with:
           version: v2.11.4 # Also update GOLANGCI_VERSION variable in Makefile when updating this version
       - name: tests
@@ -96,7 +96,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24.x
           cache: npm
