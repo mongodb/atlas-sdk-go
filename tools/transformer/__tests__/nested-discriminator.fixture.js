@@ -111,4 +111,53 @@ function buildNestedLogIntegrationApi() {
   };
 }
 
-module.exports = { buildNestedLogIntegrationApi };
+module.exports = { buildNestedLogIntegrationApi, buildDefaultMappingApi };
+
+// Mirrors the Logs integration request with two variants, for defaultMapping
+// tests: S3_LOG_EXPORT -> S3LogIntegrationRequest, OTEL_LOG_EXPORT ->
+// OtelLogIntegrationRequest.
+function buildDefaultMappingApi() {
+  return {
+    components: {
+      schemas: {
+        LogIntegrationRequest: {
+          discriminator: {
+            mapping: {
+              OTEL_LOG_EXPORT: "#/components/schemas/OtelLogIntegrationRequest",
+              S3_LOG_EXPORT: "#/components/schemas/S3LogIntegrationRequest",
+            },
+            propertyName: "type",
+          },
+          oneOf: [
+            { $ref: "#/components/schemas/OtelLogIntegrationRequest" },
+            { $ref: "#/components/schemas/S3LogIntegrationRequest" },
+          ],
+          properties: { type: { type: "string" } },
+          type: "object",
+        },
+        OtelLogIntegrationRequest: {
+          allOf: [
+            { $ref: "#/components/schemas/LogIntegrationRequest" },
+            {
+              properties: { otelEndpoint: { type: "string" } },
+              type: "object",
+            },
+          ],
+          required: ["otelEndpoint"],
+          type: "object",
+        },
+        S3LogIntegrationRequest: {
+          allOf: [
+            { $ref: "#/components/schemas/LogIntegrationRequest" },
+            {
+              properties: { bucketName: { type: "string" } },
+              type: "object",
+            },
+          ],
+          required: ["bucketName"],
+          type: "object",
+        },
+      },
+    },
+  };
+}
