@@ -121,13 +121,15 @@ type OrganizationsAPI interface {
 	DeleteOrgInviteExecute(r DeleteOrgInviteApiRequest) (*http.Response, error)
 
 	/*
-		GetOrg Return One Organization
+			GetOrg Return One Organization
 
-		Returns one organization to which the requesting Service Account or API Key has access.
+			This API is in preview. Breaking changes might be introduced before it is released. Don't use preview APIs in production.
 
-		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@param orgId Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [`/orgs`](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access.
-		@return GetOrgApiRequest
+		 Returns one organization to which the requesting Service Account or API Key has access. Deprecated versions: v2-{2023-01-01}
+
+			@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+			@param orgId Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [`/orgs`](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access.
+			@return GetOrgApiRequest
 	*/
 	GetOrg(ctx context.Context, orgId string) GetOrgApiRequest
 	/*
@@ -300,12 +302,14 @@ type OrganizationsAPI interface {
 	ListOrgInvitesExecute(r ListOrgInvitesApiRequest) ([]OrganizationInvitation, *http.Response, error)
 
 	/*
-		ListOrgs Return All Organizations
+			ListOrgs Return All Organizations
 
-		Returns all organizations to which the requesting Service Account or API Key has access.
+			This API is in preview. Breaking changes might be introduced before it is released. Don't use preview APIs in production.
 
-		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@return ListOrgsApiRequest
+		 Returns all organizations to which the requesting Service Account or API Key has access. Deprecated versions: v2-{2023-01-01}
+
+			@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+			@return ListOrgsApiRequest
 	*/
 	ListOrgs(ctx context.Context) ListOrgsApiRequest
 	/*
@@ -1026,7 +1030,9 @@ func (r GetOrgApiRequest) Execute() (*AtlasOrganization, *http.Response, error) 
 /*
 GetOrg Return One Organization
 
-Returns one organization to which the requesting Service Account or API Key has access.
+This API is in preview. Breaking changes might be introduced before it is released. Don't use preview APIs in production.
+
+	Returns one organization to which the requesting Service Account or API Key has access. Deprecated versions: v2-{2023-01-01}
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param orgId Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [`/orgs`](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access.
@@ -1079,7 +1085,7 @@ func (a *OrganizationsAPIService) GetOrgExecute(r GetOrgApiRequest) (*AtlasOrgan
 	}
 
 	// to determine the Accept header (only first one)
-	localVarHTTPHeaderAccepts := []string{"application/vnd.atlas.2023-01-01+json"}
+	localVarHTTPHeaderAccepts := []string{"application/vnd.atlas.preview+json"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -1236,32 +1242,35 @@ func (a *OrganizationsAPIService) GetOrgDelegationSettingsExecute(r GetOrgDelega
 }
 
 type GetOrgGroupsApiRequest struct {
-	ctx          context.Context
-	ApiService   OrganizationsAPI
-	orgId        string
-	includeCount *bool
-	itemsPerPage *int
-	pageNum      *int
-	name         *string
+	ctx            context.Context
+	ApiService     OrganizationsAPI
+	orgId          string
+	includeCount   *bool
+	itemsPerPage   *int
+	pageNum        *int
+	name           *string
+	nameSearchType *string
 }
 
 type GetOrgGroupsApiParams struct {
-	OrgId        string
-	IncludeCount *bool
-	ItemsPerPage *int
-	PageNum      *int
-	Name         *string
+	OrgId          string
+	IncludeCount   *bool
+	ItemsPerPage   *int
+	PageNum        *int
+	Name           *string
+	NameSearchType *string
 }
 
 func (a *OrganizationsAPIService) GetOrgGroupsWithParams(ctx context.Context, args *GetOrgGroupsApiParams) GetOrgGroupsApiRequest {
 	return GetOrgGroupsApiRequest{
-		ApiService:   a,
-		ctx:          ctx,
-		orgId:        args.OrgId,
-		includeCount: args.IncludeCount,
-		itemsPerPage: args.ItemsPerPage,
-		pageNum:      args.PageNum,
-		name:         args.Name,
+		ApiService:     a,
+		ctx:            ctx,
+		orgId:          args.OrgId,
+		includeCount:   args.IncludeCount,
+		itemsPerPage:   args.ItemsPerPage,
+		pageNum:        args.PageNum,
+		name:           args.Name,
+		nameSearchType: args.NameSearchType,
 	}
 }
 
@@ -1283,9 +1292,15 @@ func (r GetOrgGroupsApiRequest) PageNum(pageNum int) GetOrgGroupsApiRequest {
 	return r
 }
 
-// Human-readable label of the project to use to filter the returned list. Performs a case-insensitive search for a project within the organization which is prefixed by the specified name.
+// Case-insensitive project name filter. By default, Atlas matches the start of project names. Use `nameSearchType` to match a fragment anywhere in the name. An omitted or empty value applies no name filter. Atlas returns `GROUP_NAME_NOT_FOUND` (HTTP 404) if a non-empty value matches no projects you can access in the organization.
 func (r GetOrgGroupsApiRequest) Name(name string) GetOrgGroupsApiRequest {
 	r.name = &name
+	return r
+}
+
+// Controls how Atlas matches the `name` filter. `PREFIX` (default) matches the start of the name. `SUBSTRING` matches a literal sequence of characters anywhere in the name. Atlas returns `INVALID_QUERY_PARAMETER` (HTTP 400) for unsupported values.
+func (r GetOrgGroupsApiRequest) NameSearchType(nameSearchType string) GetOrgGroupsApiRequest {
+	r.nameSearchType = &nameSearchType
 	return r
 }
 
@@ -1367,6 +1382,13 @@ func (a *OrganizationsAPIService) GetOrgGroupsExecute(r GetOrgGroupsApiRequest) 
 	}
 	if r.name != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "name", r.name, "")
+	}
+	if r.nameSearchType != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "nameSearchType", r.nameSearchType, "")
+	} else {
+		var defaultValue string = "PREFIX"
+		r.nameSearchType = &defaultValue
+		parameterAddToHeaderOrQuery(localVarQueryParams, "nameSearchType", r.nameSearchType, "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -1922,29 +1944,32 @@ func (a *OrganizationsAPIService) ListOrgInvitesExecute(r ListOrgInvitesApiReque
 }
 
 type ListOrgsApiRequest struct {
-	ctx          context.Context
-	ApiService   OrganizationsAPI
-	includeCount *bool
-	itemsPerPage *int
-	pageNum      *int
-	name         *string
+	ctx            context.Context
+	ApiService     OrganizationsAPI
+	includeCount   *bool
+	itemsPerPage   *int
+	pageNum        *int
+	name           *string
+	nameSearchType *string
 }
 
 type ListOrgsApiParams struct {
-	IncludeCount *bool
-	ItemsPerPage *int
-	PageNum      *int
-	Name         *string
+	IncludeCount   *bool
+	ItemsPerPage   *int
+	PageNum        *int
+	Name           *string
+	NameSearchType *string
 }
 
 func (a *OrganizationsAPIService) ListOrgsWithParams(ctx context.Context, args *ListOrgsApiParams) ListOrgsApiRequest {
 	return ListOrgsApiRequest{
-		ApiService:   a,
-		ctx:          ctx,
-		includeCount: args.IncludeCount,
-		itemsPerPage: args.ItemsPerPage,
-		pageNum:      args.PageNum,
-		name:         args.Name,
+		ApiService:     a,
+		ctx:            ctx,
+		includeCount:   args.IncludeCount,
+		itemsPerPage:   args.ItemsPerPage,
+		pageNum:        args.PageNum,
+		name:           args.Name,
+		nameSearchType: args.NameSearchType,
 	}
 }
 
@@ -1966,9 +1991,15 @@ func (r ListOrgsApiRequest) PageNum(pageNum int) ListOrgsApiRequest {
 	return r
 }
 
-// Human-readable label of the organization to use to filter the returned list. Performs a case-insensitive search for an organization that starts with the specified name.
+// Case-insensitive organization name filter. By default, Atlas matches the start of organization names. Use `nameSearchType` to match a fragment anywhere in the name. An omitted or empty value applies no name filter. Atlas returns `ORG_NAME_NOT_FOUND` (HTTP 404) if a non-empty value matches no organizations you can access.
 func (r ListOrgsApiRequest) Name(name string) ListOrgsApiRequest {
 	r.name = &name
+	return r
+}
+
+// Controls how Atlas matches the `name` filter. `PREFIX` (default) matches the start of the name. `SUBSTRING` matches a literal sequence of characters anywhere in the name. Atlas returns `INVALID_QUERY_PARAMETER` (HTTP 400) for unsupported values.
+func (r ListOrgsApiRequest) NameSearchType(nameSearchType string) ListOrgsApiRequest {
+	r.nameSearchType = &nameSearchType
 	return r
 }
 
@@ -1979,7 +2010,9 @@ func (r ListOrgsApiRequest) Execute() (*PaginatedOrganization, *http.Response, e
 /*
 ListOrgs Return All Organizations
 
-Returns all organizations to which the requesting Service Account or API Key has access.
+This API is in preview. Breaking changes might be introduced before it is released. Don't use preview APIs in production.
+
+	Returns all organizations to which the requesting Service Account or API Key has access. Deprecated versions: v2-{2023-01-01}
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ListOrgsApiRequest
@@ -2037,6 +2070,13 @@ func (a *OrganizationsAPIService) ListOrgsExecute(r ListOrgsApiRequest) (*Pagina
 	if r.name != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "name", r.name, "")
 	}
+	if r.nameSearchType != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "nameSearchType", r.nameSearchType, "")
+	} else {
+		var defaultValue string = "PREFIX"
+		r.nameSearchType = &defaultValue
+		parameterAddToHeaderOrQuery(localVarQueryParams, "nameSearchType", r.nameSearchType, "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2047,7 +2087,7 @@ func (a *OrganizationsAPIService) ListOrgsExecute(r ListOrgsApiRequest) (*Pagina
 	}
 
 	// to determine the Accept header (only first one)
-	localVarHTTPHeaderAccepts := []string{"application/vnd.atlas.2023-01-01+json"}
+	localVarHTTPHeaderAccepts := []string{"application/vnd.atlas.preview+json"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)

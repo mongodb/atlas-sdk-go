@@ -8,10 +8,6 @@ type ApiSearchComputeAutoScaling struct {
 	Enabled *bool `json:"enabled,omitempty"`
 	// Highest Search Node tier that Atlas can scale up to. Required when `enabled` is `true`. Possible values are `S10`, `S20`, `S30`, `S40`, `S50`, `S60`, `S70`, `S80`, `S90`, `S100`, `S110`, `S120`, `S130`, `S135`, and `S140`.
 	MaxInstanceTier *string `json:"maxInstanceTier,omitempty"`
-	// Lowest Search Node tier that Atlas can scale down to. Required when `scaleDownEnabled` is `true`. Scaling down is not supported yet, so setting this returns an error. Possible values are `S10`, `S20`, `S30`, `S40`, `S50`, `S60`, `S70`, `S80`, `S90`, `S100`, `S110`, `S120`, `S130`, `S135`, and `S140`.
-	MinInstanceTier *string `json:"minInstanceTier,omitempty"`
-	// Flag that indicates whether Atlas lowers the Search Node tier when load drops. Takes effect only when `enabled` is `true`. If set to `true`, you must also set `minInstanceTier`. Scaling down is not supported yet, so setting this to `true` returns an error.
-	ScaleDownEnabled *bool `json:"scaleDownEnabled,omitempty"`
 	// NullFields is an internal field that is never sent as part of the payload (see the `json:"-"` tag below).
 	// It holds a list of field names (e.g. "FieldName") to send as an explicit JSON null instead of their actual value.
 	NullFields []string `json:"-"`
@@ -32,8 +28,6 @@ func NewApiSearchComputeAutoScaling() *ApiSearchComputeAutoScaling {
 	this := ApiSearchComputeAutoScaling{}
 	var enabled bool = false
 	this.Enabled = &enabled
-	var scaleDownEnabled bool = false
-	this.ScaleDownEnabled = &scaleDownEnabled
 	return &this
 }
 
@@ -44,8 +38,6 @@ func NewApiSearchComputeAutoScalingWithDefaults() *ApiSearchComputeAutoScaling {
 	this := ApiSearchComputeAutoScaling{}
 	var enabled bool = false
 	this.Enabled = &enabled
-	var scaleDownEnabled bool = false
-	this.ScaleDownEnabled = &scaleDownEnabled
 	return &this
 }
 
@@ -127,84 +119,4 @@ func (o *ApiSearchComputeAutoScaling) SetMaxInstanceTier(v string) {
 func (o *ApiSearchComputeAutoScaling) SetMaxInstanceTierNil() {
 	o.MaxInstanceTier = nil
 	o.NullFields = addNullField(o.NullFields, "MaxInstanceTier")
-}
-
-// GetMinInstanceTier returns the MinInstanceTier field value if set, zero value otherwise
-func (o *ApiSearchComputeAutoScaling) GetMinInstanceTier() string {
-	if o == nil || IsNil(o.MinInstanceTier) {
-		var ret string
-		return ret
-	}
-	return *o.MinInstanceTier
-}
-
-// GetMinInstanceTierOk returns a tuple with the MinInstanceTier field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ApiSearchComputeAutoScaling) GetMinInstanceTierOk() (*string, bool) {
-	if o == nil || IsNil(o.MinInstanceTier) {
-		return nil, false
-	}
-
-	return o.MinInstanceTier, true
-}
-
-// HasMinInstanceTier returns a boolean if a field has been set.
-func (o *ApiSearchComputeAutoScaling) HasMinInstanceTier() bool {
-	if o != nil && !IsNil(o.MinInstanceTier) {
-		return true
-	}
-
-	return false
-}
-
-// SetMinInstanceTier gets a reference to the given string and assigns it to the MinInstanceTier field.
-func (o *ApiSearchComputeAutoScaling) SetMinInstanceTier(v string) {
-	o.MinInstanceTier = &v
-	o.NullFields = removeNullField(o.NullFields, "MinInstanceTier")
-}
-
-// SetMinInstanceTierNil sets MinInstanceTier to an explicit JSON null when marshaled.
-func (o *ApiSearchComputeAutoScaling) SetMinInstanceTierNil() {
-	o.MinInstanceTier = nil
-	o.NullFields = addNullField(o.NullFields, "MinInstanceTier")
-}
-
-// GetScaleDownEnabled returns the ScaleDownEnabled field value if set, zero value otherwise
-func (o *ApiSearchComputeAutoScaling) GetScaleDownEnabled() bool {
-	if o == nil || IsNil(o.ScaleDownEnabled) {
-		var ret bool
-		return ret
-	}
-	return *o.ScaleDownEnabled
-}
-
-// GetScaleDownEnabledOk returns a tuple with the ScaleDownEnabled field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ApiSearchComputeAutoScaling) GetScaleDownEnabledOk() (*bool, bool) {
-	if o == nil || IsNil(o.ScaleDownEnabled) {
-		return nil, false
-	}
-
-	return o.ScaleDownEnabled, true
-}
-
-// HasScaleDownEnabled returns a boolean if a field has been set.
-func (o *ApiSearchComputeAutoScaling) HasScaleDownEnabled() bool {
-	if o != nil && !IsNil(o.ScaleDownEnabled) {
-		return true
-	}
-
-	return false
-}
-
-// SetScaleDownEnabled gets a reference to the given bool and assigns it to the ScaleDownEnabled field.
-func (o *ApiSearchComputeAutoScaling) SetScaleDownEnabled(v bool) {
-	o.ScaleDownEnabled = &v
-	o.NullFields = removeNullField(o.NullFields, "ScaleDownEnabled")
-}
-
-// SetScaleDownEnabledNil sets ScaleDownEnabled to an explicit JSON null when marshaled.
-func (o *ApiSearchComputeAutoScaling) SetScaleDownEnabledNil() {
-	o.ScaleDownEnabled = nil
-	o.NullFields = addNullField(o.NullFields, "ScaleDownEnabled")
 }
