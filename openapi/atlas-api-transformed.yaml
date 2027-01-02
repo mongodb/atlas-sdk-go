@@ -21968,7 +21968,7 @@ info:
   termsOfService: https://www.mongodb.com/mongodb-management-service-terms-and-conditions
   title: MongoDB Atlas Administration API
   version: "2.0"
-  x-xgen-sha: ae8b31c7e3c048b93d51dc9b22d3c5a256a187c6
+  x-xgen-sha: cc64bdb6ed96890a37bbc06a37dfb2a70357764a
 openapi: 3.0.1
 paths:
   /api/atlas/v2:
@@ -23561,7 +23561,7 @@ paths:
       x-xgen-docs-url: https://mongodb.com/docs/atlas/reference/api-resources-spec/v2/#tag/Federated-Authentication/operation/getFederationSettingIdentityProvider
     patch:
       description: |-
-        Updates one identity provider in the specified federation. The requesting Service Account or API Key must have the Organization Owner role in every organization connected to the identity provider. If the identity provider has no connected organizations, the caller must have this role in at least one organization connected to the federation.
+        Updates one identity provider in the specified federation. To use this resource, the requesting Service Account or API Key must have the Organization Owner role in one of the connected organizations.
 
         **Note**: Changing authorization types and/or updating authorization claims can prevent current users and/or groups from accessing the database.
 
@@ -23667,7 +23667,7 @@ paths:
   /api/atlas/v2/federationSettings/{federationSettingsId}/identityProviders/{identityProviderId}/jwks:
     delete:
       description: |-
-        Revokes the JWKS tokens from the requested OIDC identity provider. To use this resource, the requesting Service Account or API Key must have the Organization Owner role in every organization connected to the identity provider. If the identity provider has no connected organizations, the caller must have this role in at least one organization connected to the federation.
+        Revokes the JWKS tokens from the requested OIDC identity provider. To use this resource, the requesting Service Account or API Key must have the Organization Owner role in one of the connected organizations. 
 
         **Note**: Revoking your JWKS tokens immediately refreshes your IdP public keys from all your Atlas clusters, invalidating previously signed access tokens and logging out all users. You may need to restart your MongoDB clients. All organizations connected to the identity provider will be affected.
       externalDocs:
